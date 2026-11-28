@@ -50,7 +50,7 @@ assert fie_c["url"].startswith("https://fie.org/athletes/detailed-ranking?season
 assert fie_c["url"].endswith("#:~:text=Gamke"), fie_c   # Sprung direkt zu Ellas Zeile
 assert next(c for c in diff(a, b) if c["text"].startswith("Neues Ergebnis"))["url"] == "https://fie.org/athletes/1"
 assert "FIE-Weltrangliste: Platz 312 → 290 ↑ (1,125 → 2 Punkte)" in ch, ch
-assert "Neues Ergebnis: Weltcup Plovdiv: Platz 171" in ch, ch
+assert "Neues Ergebnis: Weltcup Plovdiv: Platz 171 für Ella" in ch, ch
 assert "Shanghai World Cup 2026: Voranmeldung (Ophardt) → Gemeldet (FIE)" in ch, ch
 assert not any("Tbilisi" in c for c in ch), ch
 plov = next(r for r in b["results"] if r["key"] == "fie-2027-127")
@@ -322,4 +322,14 @@ assert parse_dartagnan_place(dbl, "Lucia Acedo Arnela") == 5 and parse_dartagnan
 o = {"updated": "2026-11-28T20:00+00:00", "results": [{"key": "m-2026-11-28-DHM", "date": "2026-11-28", "name": "DHM", "place": 3}]}
 n = {"updated": "2026-11-29T05:00+00:00", "results": [{"key": "da-dhem-2026-54", "date": "2026-11-28", "name": "DHM", "place": 3}]}
 assert diff(o, n) == [], diff(o, n)
+print("ok")
+
+# BREAKING NEWS: national Top 10, international (FIE) Top 32; sonst normal
+o = {"updated": "2026-11-28T20:00+00:00", "results": []}
+def news(**r):
+    return diff(o, {"name": "Ella Gamke", "updated": "2026-11-29T05:00+00:00", "results": [dict({"key": "k", "date": "2026-11-28", "name": "T"}, **r)]})[0]["text"]
+assert news(place=3) == "BREAKING NEWS! Neues Ergebnis: T: Platz 3 für Ella"
+assert news(place=11) == "Neues Ergebnis: T: Platz 11 für Ella"
+assert news(place=32, source="FIE").startswith("BREAKING") and not news(place=33, source="FIE").startswith("BREAKING")
+assert news(place=20, international=True).startswith("BREAKING")
 print("ok")

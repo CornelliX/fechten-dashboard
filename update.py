@@ -556,6 +556,7 @@ def diff(old, new):
 
     fie_n, dfb_n = new.get("fie") or {}, new.get("dfb") or {}
     surname = (new.get("name") or "").split()[-1:]
+    first = (new.get("name") or "Ella").split()[0]
     for label, o, n, url in (("FIE-Weltrangliste", old.get("fie"), fie_n, fie_n.get("ranking_url")),
                              ("DFB-Rangliste", old.get("dfb"), dfb_n, dfb_n.get("url"))):
         c = rank_change(label, o, n)
@@ -572,7 +573,10 @@ def diff(old, new):
         if o is None:
             # gleiches Datum + Platz schon bekannt (anderer Quelle, z. B. erst manuell, dann dartagnan.live): keine Neuigkeit
             if str(r["date"]) >= cutoff and not any((x.get("date"), x.get("place")) == (r["date"], r["place"]) for x in old_r.values()):
-                add(f"Neues Ergebnis: {r['name']}: Platz {r['place']}", r_url)
+                # Top 10 national bzw. Top 32 international (FIE oder "international": true in manual.json)
+                intl = r.get("source") == "FIE" or r.get("international")
+                top = str(r["place"]).isdigit() and int(r["place"]) <= (32 if intl else 10)
+                add(f"{'BREAKING NEWS! ' if top else ''}Neues Ergebnis: {r['name']}: Platz {r['place']} für {first}", r_url)
         elif o.get("place") != r.get("place"):
             add(f"Ergebnis geändert: {r['name']}: Platz {o.get('place')} → {r.get('place')}", r_url)
         if r.get("photos") and r.get("photos") != (o or {}).get("photos") and str(r["date"]) >= cutoff:

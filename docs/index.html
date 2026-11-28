@@ -680,15 +680,19 @@ function render(s, changes, hist, career, jb) {
   // Feed: eigene Änderungen + neueste Meldung von fechten.org (gleiche Form, nur Quelle und Überschrift)
   // "BREAKING NEWS!" als gelbes Label (gelbe Schrift allein wäre auf Weiß kaum lesbar)
   const newsText = t => esc(t).replace(/^BREAKING NEWS!\s*/, '<span class="breaking">BREAKING NEWS!</span> ');
-  const items = changes.slice(0, 20).map(c => ({ date: String(c.date), html: safeUrl(c.url)
+  const items = changes.map(c => ({ date: String(c.date), html: safeUrl(c.url)
     ? `<a href="${safeUrl(c.url)}" target="_blank" rel="noopener">${newsText(c.text)} ${EXT}</a>` : newsText(c.text) }));
   const n = s.dfb_news;
   if (n && safeUrl(n.url)) items.push({ date: String(n.date),
     html: `Deutscher Fechter-Bund: <a href="${safeUrl(n.url)}" target="_blank" rel="noopener">${esc(n.title)} ${EXT}</a>` });
   items.push(...anniversaries(career, s, today));
   items.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));  // stabil: DFB nach eigenen Einträgen vom selben Tag
-  $('#feed').innerHTML = items.map(i => `<li><time>${dmy(i.date)}</time><span>${i.html}</span></li>`).join('')
+  // Nur die 5 neuesten sichtbar, ältere im aufklappbaren Archiv (ponytail: ganzer Feed im DOM, bei Hunderten Einträgen kürzen)
+  const li = i => `<li><time>${dmy(i.date)}</time><span>${i.html}</span></li>`;
+  $('#feed').innerHTML = items.slice(0, 5).map(li).join('')
     || '<li><span></span><span class="sub">Noch keine Änderungen.</span></li>';
+  $('#feed').insertAdjacentHTML('afterend', items.length > 5
+    ? `<details class="more"><summary>News-Archiv (${items.length - 5})</summary><ul class="feed">${items.slice(5).map(li).join('')}</ul></details>` : '');
 
   const ev = s.events.filter(e => (e.end || e.date) >= today && !/Nicht relevant/.test(e.status || ''));
   // Handy: Status unter den Namen statt eigener Spalte, damit nichts seitlich verschwindet

@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28T15:32+00:00",
+ "updated": "2026-11-28T20:00+00:00",
  "name": "Ella Gamke",
  "fie_id": 60886,
  "errors": [],
@@ -265,6 +265,15 @@
   ]
  },
  "results": [
+  {
+   "date": "2026-11-28",
+   "name": "Deutsche Hochschulmeisterschaft",
+   "city": "Göttingen",
+   "place": 3,
+   "url": "https://www.dartagnan.live/turniere/dhem-2026/de/54-rankings.html#:~:text=Gamke",
+   "key": "m-2026-11-28-Deutsche Hochschulmeisterschaft",
+   "source": "Ophardt (manuell)"
+  },
   {
    "key": "fie-2027-127",
    "date": "2026-11-12",

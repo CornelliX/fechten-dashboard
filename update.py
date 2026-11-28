@@ -237,6 +237,66 @@ def fetch_photo_albums(cfg):
     return parse_photo_albums(get(PHOTO_ARCHIVE))
 
 
+# ---------- d'Artagnan LIVE (z. B. Hochschulmeisterschaften) ----------
+DARTAGNAN = "https://www.dartagnan.live/"
+
+
+def _text(x):
+    return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", x or "")).split())
+
+
+def parse_dartagnan_home(page):
+    """Turniere der Startseite: [{"slug", "name", "city", "date", "end"}]."""
+    out = []
+    for box in page.split('compBox')[1:]:
+        m = re.search(r'<h3>(.*?)</h3>(.*?)<a href="turniere/([\w.-]+)/index\.html"', box, re.S)
+        when = m and re.search(r'^(.*?)\s+am\s+(\d\d)\.(\d\d)\.(\d{4})(?:-(\d\d)\.(\d\d)\.(\d{4}))?', _text(m.group(2)))
+        if not when:
+            continue
+        g = when.groups()
+        out.append({"slug": m.group(3), "name": re.sub(r"\s*\d{4}$", "", _text(m.group(1))), "city": g[0],
+                    "date": f"{g[3]}-{g[2]}-{g[1]}", "end": f"{g[6]}-{g[5]}-{g[4]}" if g[4] else None})
+    return out
+
+
+def parse_dartagnan_comps(page):
+    """Damenflorett-Wettbewerbe eines Turniers: [(Bezeichnung, Nummer)]."""
+    out = []
+    for part in page.split("<h3>")[1:]:
+        label, rest = part.split("</h3>", 1)
+        num = re.search(r'href="\.\./de/(\d+)-fencers\.html"', rest)
+        if num and re.search(r"damenflorett|florett damen", _text(label), re.I):
+            out.append((_text(label), num.group(1)))
+    return out
+
+
+def parse_dartagnan_place(page, name):
+    """Platz von "Vorname Nachname" in der Platzierungsliste, sonst None."""
+    first, last = _fold(name).rsplit(" ", 1)
+    for row in page.split("<tr")[1:]:
+        tds = [_fold(_text(td)) for td in re.findall(r"<td[^>]*>(.*?)</td>", row, re.S)]
+        if len(tds) >= 3 and tds[1] == last and tds[2].split()[:1] == first.split()[:1] and tds[0].isdigit():
+            return int(tds[0])
+    return None
+
+
+def fetch_dartagnan(cfg, today):
+    """Ergebnisse der letzten 14 Tage; ältere bleiben über den alten State erhalten."""
+    out = []
+    for t in parse_dartagnan_home(get(DARTAGNAN)):
+        if not (today - timedelta(days=14)).isoformat() <= t["date"] <= today.isoformat():
+            continue
+        base = f"{DARTAGNAN}turniere/{t['slug']}/de/"
+        for label, num in parse_dartagnan_comps(get(base + "index.html")):
+            place = parse_dartagnan_place(get(f"{base}{num}-rankings.html"), cfg["name"])
+            if place:
+                extra = "" if _fold(label) == "damenflorett" else f" ({label})"
+                out.append({"key": f"da-{t['slug']}-{num}", "date": t["date"], "end": t["end"], "name": t["name"] + extra,
+                            "city": t["city"], "place": place, "source": "dartagnan.live",
+                            "url": f"{base}{num}-rankings.html#:~:text={urllib.parse.quote(cfg['name'].split()[-1])}"})
+    return out
+
+
 def _fold(s):
     """Kleinbuchstaben ohne Akzente/Umlaute, für robusten Ortsvergleich."""
     s = unicodedata.normalize("NFKD", str(s or "").lower())
@@ -290,7 +350,7 @@ def event_status(ev, manual):
 def build_state(cfg, manual, old, today, fetchers=None):
     f = {"ranking": fetch_ranking, "profile": fetch_profile, "events": fetch_events, "results": fetch_results,
          "field": fetch_field, "opponents": fetch_opponents, "dfb_news": fetch_dfb_news,
-         "photo_albums": fetch_photo_albums, **(fetchers or {})}
+         "photo_albums": fetch_photo_albums, "dartagnan": fetch_dartagnan, **(fetchers or {})}
     season, errors = season_of(today), []
 
     def attempt(label, fn):
@@ -311,6 +371,7 @@ def build_state(cfg, manual, old, today, fetchers=None):
     opponents = attempt("FIE-Gegnerinnen", lambda: f["opponents"](cfg))
     dfb_news = attempt("DFB-News", lambda: f["dfb_news"](cfg))
     new_albums = attempt("DFB-Fotoarchiv", lambda: f["photo_albums"](cfg))
+    dartagnan = attempt("dartagnan.live", lambda: f["dartagnan"](cfg, today))
 
     fie = dict(old.get("fie") or {}, season=season)
     fie["ranking_url"] = f"{FIE}/athletes/detailed-ranking?" + urllib.parse.urlencode(
@@ -335,6 +396,8 @@ def build_state(cfg, manual, old, today, fetchers=None):
             except Exception:  # Nebeninfo, kein Fehlerbanner; nächster Lauf versucht es erneut
                 field = None
         results[r["key"]] = dict(r, points=pts if pts is not None else prev.get("points"), field=field)
+    results.update({r["key"]: r for r in old.get("results", []) if r.get("source") == "dartagnan.live"})
+    results.update({r["key"]: r for r in dartagnan or []})
     for m in manual.get("results", []):
         results[f"m-{m['date']}-{m['name']}"] = dict(m, key=f"m-{m['date']}-{m['name']}", source="Ophardt (manuell)")
 
@@ -505,7 +568,8 @@ def diff(old, new):
         o = old_r.get(r["key"])
         r_url = r.get("url") or (athlete if r.get("source") == "FIE" else None)
         if o is None:
-            if str(r["date"]) >= cutoff:
+            # gleiches Datum + Platz schon bekannt (anderer Quelle, z. B. erst manuell, dann dartagnan.live): keine Neuigkeit
+            if str(r["date"]) >= cutoff and not any((x.get("date"), x.get("place")) == (r["date"], r["place"]) for x in old_r.values()):
                 add(f"Neues Ergebnis: {r['name']}: Platz {r['place']}", r_url)
         elif o.get("place") != r.get("place"):
             add(f"Ergebnis geändert: {r['name']}: Platz {o.get('place')} → {r.get('place')}", r_url)

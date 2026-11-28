@@ -22,6 +22,7 @@ def fake(rank=312, points=1.125, entered=False, results=(), more=(), field=230):
         "opponents": lambda c: [],
         "dfb_news": lambda c: {"date": "2026-11-16", "title": "T", "url": "https://www.fechten.org/n/t"},
         "photo_albums": lambda c: [],
+        "dartagnan": lambda c, t: [],
     }
 
 
@@ -290,4 +291,32 @@ m = {"news": [{"text": "Händel-Cup: Morandi storniert", "url": "https://x"}, {"
 n = manual_news([], m)
 assert n == [{"text": "Händel-Cup: Morandi storniert", "url": "https://x"}]
 assert manual_news([{"date": "2026-11-21", **n[0]}], m) == [] and manual_news([], {}) == []
+print("ok")
+
+# d'Artagnan LIVE: Startseite, Wettbewerbe, Platz (Ausschnitte der echten Seiten)
+from update import parse_dartagnan_home, parse_dartagnan_comps, parse_dartagnan_place
+home = """<div class="linkBox hoverBox compBox">
+<h3>Deutsche Hochschulmeisterschaften Einzel 2026</h3>
+Göttingen am 28.11.2026-29.11.2026<br>
+<a href="turniere/dhem-2026/index.html"></a>
+</div>
+<div class="linkBox hoverBox compBox"><h3>31. Alpe Adria Pokal 2026</h3>
+Graz am 21.11.2026<br>
+<a href="turniere/AlpeAdria_2026/index.html"></a></div>"""
+h = parse_dartagnan_home(home)
+assert h[0] == {"slug": "dhem-2026", "name": "Deutsche Hochschulmeisterschaften Einzel", "city": "Göttingen",
+                "date": "2026-11-28", "end": "2026-11-29"}, h
+assert h[1]["date"] == "2026-11-21" and h[1]["end"] is None, h
+comps = """<h3>Herrendegen</h3>männlich<a href="../de/34-fencers.html"></a>
+<h3>Damenflorett</h3>weiblich, Florett <br><a href="../de/54-fencers.html"></a>
+<h3>Herrenflorett</h3><a href="../de/94-fencers.html"></a>"""
+assert parse_dartagnan_comps(comps) == [("Damenflorett", "54")], parse_dartagnan_comps(comps)
+rank = """<tr class="hoverBox"><td>2</td><td><div class="linkBox"><a href="x"></a>Kothieringer<img></div></td><td>Anna</td></tr>
+<tr class="hoverBox"><td>3</td><td><div class="linkBox"><a href="../de/1791-participant.html"></a>Gamke<img class="linkPic"></div>
+</td><td>Ella</td><td>UNI Würzburg</td></tr>"""
+assert parse_dartagnan_place(rank, "Ella Gamke") == 3 and parse_dartagnan_place(rank, "Lara Witt") is None
+# Quelle gewechselt (manuell -> dartagnan.live), gleiches Datum + Platz: keine zweite News
+o = {"updated": "2026-11-28T20:00+00:00", "results": [{"key": "m-2026-11-28-DHM", "date": "2026-11-28", "name": "DHM", "place": 3}]}
+n = {"updated": "2026-11-29T05:00+00:00", "results": [{"key": "da-dhem-2026-54", "date": "2026-11-28", "name": "DHM", "place": 3}]}
+assert diff(o, n) == [], diff(o, n)
 print("ok")

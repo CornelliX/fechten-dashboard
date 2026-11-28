@@ -3,6 +3,7 @@
 Statische Seite (`docs/`), die ein GitHub-Workflow jeden Morgen neu befüllt:
 
 - **Automatisch von fie.org:** Weltranglistenplatz und Punkte, Ergebnisse mit FIE-Punkten, Einzelgefechte, Saisonkalender Damen-Florett Senior, Meldestatus in den FIE-Meldelisten, deutsche Konkurrenz in der Weltrangliste.
+- **Automatisch von dartagnan.live:** Ellas Platz im Damenflorett bei Turnieren, die dort laufen (z. B. Deutsche Hochschulmeisterschaften). Geprüft werden Turniere der letzten 14 Tage.
 - **Von Hand in `manual.json`:** DFB-Rangliste, nationale Turniere und Meldestatus bei Ophardt. Ophardt sperrt automatische Abrufe per Cloudflare-Bot-Schutz, deshalb dieser Weg.
 
 Jede Änderung (Platz, Punkte, neues Ergebnis, neuer Termin, Meldestatus, Terminverschiebung) landet im Feed „Letzte News“ und in `docs/data/history.csv`. Mails gibt es nur für Turnier-Tage, den Weihnachtsgruß (24.12., 10 Uhr) und die Silvester-Bilanz.

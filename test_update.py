@@ -315,6 +315,9 @@ rank = """<tr class="hoverBox"><td>2</td><td><div class="linkBox"><a href="x"></
 <tr class="hoverBox"><td>3</td><td><div class="linkBox"><a href="../de/1791-participant.html"></a>Gamke<img class="linkPic"></div>
 </td><td>Ella</td><td>UNI Würzburg</td></tr>"""
 assert parse_dartagnan_place(rank, "Ella Gamke") == 3 and parse_dartagnan_place(rank, "Lara Witt") is None
+dbl = """<tr><td>5</td><td><div><a href="x"></a>Acedo Arnela<img></div></td><td>Lucia</td></tr>
+<tr><td>9</td><td><div><a href="x"></a>Arnela<img></div></td><td>Lucia</td></tr>"""
+assert parse_dartagnan_place(dbl, "Lucia Acedo Arnela") == 5 and parse_dartagnan_place(dbl, "Lucia Arnela") == 9  # Doppelname komplett
 # Quelle gewechselt (manuell -> dartagnan.live), gleiches Datum + Platz: keine zweite News
 o = {"updated": "2026-11-28T20:00+00:00", "results": [{"key": "m-2026-11-28-DHM", "date": "2026-11-28", "name": "DHM", "place": 3}]}
 n = {"updated": "2026-11-29T05:00+00:00", "results": [{"key": "da-dhem-2026-54", "date": "2026-11-28", "name": "DHM", "place": 3}]}

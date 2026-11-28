@@ -271,11 +271,13 @@ def parse_dartagnan_comps(page):
 
 
 def parse_dartagnan_place(page, name):
-    """Platz von "Vorname Nachname" in der Platzierungsliste, sonst None."""
-    first, last = _fold(name).rsplit(" ", 1)
+    """Platz von "Vorname Nachname" in der Platzierungsliste, sonst None.
+    Ganzer Nachname zählt, auch Doppelnamen ohne Bindestrich ("Lucia Acedo Arnela" ≠ "… Arnela")."""
+    full = _fold(name).split()
     for row in page.split("<tr")[1:]:
         tds = [_fold(_text(td)) for td in re.findall(r"<td[^>]*>(.*?)</td>", row, re.S)]
-        if len(tds) >= 3 and tds[1] == last and tds[2].split()[:1] == first.split()[:1] and tds[0].isdigit():
+        if (len(tds) >= 3 and tds[0].isdigit() and tds[1] and tds[2]
+                and full[-len(tds[1].split()):] == tds[1].split() and full[0] == tds[2].split()[0]):
             return int(tds[0])
     return None
 

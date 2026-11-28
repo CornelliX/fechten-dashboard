@@ -191,8 +191,7 @@ footer { color: var(--muted); font-size: 12px; margin-top: 24px; }
   h1 { font-size: 32px; } .kpi .num { font-size: 44px; }
   .card { padding: 14px; } td, th { padding-inline: 4px; }
 }
-.breaking { display: inline-block; padding: 1px 6px; border-radius: 4px; background: #ffd400; color: #16191d;
-  font-weight: 800; letter-spacing: .02em; text-decoration: none; }
+.breaking { color: var(--accent); font-weight: 800; letter-spacing: .02em; }
 .ptr { position: fixed; top: calc(env(safe-area-inset-top) + 8px); left: 50%; z-index: 9; padding: 6px 14px;
   border-radius: 999px; background: var(--card); color: var(--muted); border: 1px solid var(--line);
   font: 600 13px/1.2 Inter, system-ui, sans-serif; box-shadow: 0 2px 10px rgb(0 0 0 / .12);
@@ -678,7 +677,7 @@ function render(s, changes, hist, career, jb) {
     .forEach(d => { d.open = false; d.querySelector('summary').focus(); }); });
 
   // Feed: eigene Änderungen + neueste Meldung von fechten.org (gleiche Form, nur Quelle und Überschrift)
-  // "BREAKING NEWS!" als gelbes Label (gelbe Schrift allein wäre auf Weiß kaum lesbar)
+  // "BREAKING NEWS!" in Rot (Akzentfarbe, hell und dunkel lesbar)
   const newsText = t => esc(t).replace(/^BREAKING NEWS!\s*/, '<span class="breaking">BREAKING NEWS!</span> ');
   const items = changes.map(c => ({ date: String(c.date), html: safeUrl(c.url)
     ? `<a href="${safeUrl(c.url)}" target="_blank" rel="noopener">${newsText(c.text)} ${EXT}</a>` : newsText(c.text) }));

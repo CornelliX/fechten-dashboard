@@ -135,11 +135,18 @@ def item(d, href, title, cls=""):
     return (f'<div class="row news-list-item mb-3"><div class="col-md-9 {cls}"><h3 itemprop="headline">'
             f'<a itemprop="url" href="{href}">\n {title}\n</a></h3><time datetime="{d}">x</time>'
             f'<span class="label label-info">Sport</span><div class="lead"><p>Kurz &amp; gut…</p></div></div></div>')
-page = (item("2026-10-01", "/n/alt", "Alte Topnews", "topnews") + item("2026-11-16", "/n/neu", "Neu &quot;heute&quot;")
-        + item("2026-12-31", "https://evil.example/x", "Fremd"))
+page = (item("2026-10-01", "/n/alt", "Damenflorett: Alte Topnews", "topnews") + item("2026-11-16", "/n/neu", "Damenflorett &quot;heute&quot;")
+        + item("2026-11-20", "/n/sabel", "Säbelfechterinnen holen Medaillen") + item("2026-11-21", "/n/hf", "Herrenflorett-Team gewinnt Silber")
+        + item("2026-12-31", "https://evil.example/x", "Damenflorett fremd"))
 n = parse_dfb_news(page)
-assert n == {"date": "2026-11-16", "title": 'Neu "heute"', "url": "https://www.fechten.org/n/neu",
+assert n == {"date": "2026-11-16", "title": 'Damenflorett "heute"', "url": "https://www.fechten.org/n/neu",
              "category": "Sport", "teaser": "Kurz & gut…"}, n
+# nur Damenflorett/Ella: Säbel und Herrenflorett fallen raus; nichts Passendes → {} (leerer Stand, kein Fehler)
+from update import dfb_news_relevant
+assert dfb_news_relevant({"title": "CC in Budapest: Damenflorett-Team holt Bronze"})
+assert dfb_news_relevant({"title": "EM", "teaser": "Ella Gamke erreicht das Viertelfinale"})
+assert dfb_news_relevant({"title": "Florett-Damen siegen"}) and not dfb_news_relevant({"title": "Weltcup: Säbelfechterinnen holen Medaillen"})
+assert parse_dfb_news(item("2026-11-20", "/n/s", "Säbel-Weltmeisterin geehrt")) == {}
 
 # 10. DFB-Fotoarchiv: Titel+Datum ohne Links, Zuordnung über Datum, Ort und Waffe
 arch = ('<div class="news-list-item"><h3 itemprop="headline"><a itemprop="url" title="Weltcup Plovdiv Florett" '

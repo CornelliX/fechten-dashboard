@@ -212,7 +212,16 @@ def parse_dfb_news(page):
                       "category": clean(cat.group(1)) if cat else "", "teaser": clean(lead.group(1)) if lead else ""})
     if not items:
         raise ValueError("keine Meldungen gefunden, Seitenstruktur geändert?")
-    return max(items, key=lambda i: i["date"])  # bei gleichem Datum gewinnt die erste in der Liste
+    relevant = [i for i in items if dfb_news_relevant(i)]
+    # {} = gelesen, aber nichts zu Damenflorett/Ella (≠ None = Abruf fehlgeschlagen, alter Stand bleibt)
+    return max(relevant, key=lambda i: i["date"]) if relevant else {}  # bei gleichem Datum gewinnt die erste
+
+
+def dfb_news_relevant(item):
+    """Nur Meldungen zu Ella oder Damenflorett (Florett + Damen/Frauen/Fechterinnen), nicht Herren/Säbel/Degen."""
+    t = _fold(" ".join((item.get("title", ""), item.get("teaser", ""))))
+    return ("gamke" in t or "damenflorett" in t or "florettfechterin" in t
+            or ("florett" in t and re.search(r"\b(damen|frauen|fechterinnen)\b", t) and "herrenflorett" not in t))
 
 
 def fetch_dfb_news(cfg):
@@ -441,7 +450,7 @@ def build_state(cfg, manual, old, today, fetchers=None):
         "results": sorted(results.values(), key=lambda r: str(r["date"]), reverse=True),
         "bouts": prof["bouts"] if prof else old.get("bouts", []),
         "opponents": opponents if opponents is not None else old.get("opponents", []),
-        "dfb_news": dfb_news or old.get("dfb_news"),
+        "dfb_news": dfb_news if dfb_news is not None else old.get("dfb_news"),
         "photo_albums": photo_albums,
         "events": sorted(all_events, key=lambda e: e["date"]),
     }

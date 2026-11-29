@@ -5,7 +5,9 @@ Nur Standardbibliothek. Aufruf: python update.py"""
 import csv
 import html
 import json
+import os
 import re
+import secrets
 import time
 import unicodedata
 import urllib.parse
@@ -551,8 +553,8 @@ def diff(old, new):
     """Änderungen als [{"text": ..., "url": ...}]; url nur, wenn es ein direktes Ziel gibt."""
     out = []
 
-    def add(text, url=None):
-        out.append({"text": text, **({"url": url} if url else {})})
+    def add(text, url=None, ella=False):  # ella: betrifft Ella direkt → Mail an alle (main)
+        out.append({"text": text, **({"url": url} if url else {}), **({"ella": True} if ella else {})})
 
     fie_n, dfb_n = new.get("fie") or {}, new.get("dfb") or {}
     surname = (new.get("name") or "").split()[-1:]
@@ -561,7 +563,7 @@ def diff(old, new):
                              ("DFB-Rangliste", old.get("dfb"), dfb_n, dfb_n.get("url"))):
         c = rank_change(label, o, n)
         if c:
-            add(c, at(url, surname[0]) if url and surname else url)
+            add(c, at(url, surname[0]) if url and surname else url, ella=True)
 
     athlete = f"{FIE}/athletes/{new['fie_id']}" if new.get("fie_id") else None
     old_r = {r["key"]: r for r in old.get("results", [])}
@@ -576,9 +578,9 @@ def diff(old, new):
                 # Top 10 national bzw. Top 32 international (FIE oder "international": true in manual.json)
                 intl = r.get("source") == "FIE" or r.get("international")
                 top = str(r["place"]).isdigit() and int(r["place"]) <= (32 if intl else 10)
-                add(f"{'BREAKING NEWS! ' if top else ''}Neues Ergebnis: {r['name']}: Platz {r['place']} für {first}", r_url)
+                add(f"{'BREAKING NEWS! ' if top else ''}Neues Ergebnis: {r['name']}: Platz {r['place']} für {first}", r_url, ella=True)
         elif o.get("place") != r.get("place"):
-            add(f"Ergebnis geändert: {r['name']}: Platz {o.get('place')} → {r.get('place')}", r_url)
+            add(f"Ergebnis geändert: {r['name']}: Platz {o.get('place')} → {r.get('place')}", r_url, ella=True)
         if r.get("photos") and r.get("photos") != (o or {}).get("photos") and str(r["date"]) >= cutoff:
             # Turnier nur nennen, wenn es nicht schon im Albumtitel steht (keine Dopplung)
             same = _fold(r.get("city")) and _fold(r.get("city")) in _fold(r["photos"])
@@ -589,10 +591,11 @@ def diff(old, new):
     for e in new.get("events", []):
         o = old_e.get(e["key"])
         if o is None:
-            add(f"Neuer Termin: {e['name']} ({dmy(e['date'])}), {e.get('status')}", e.get("url"))
+            add(f"Neuer Termin: {e['name']} ({dmy(e['date'])}), {e.get('status')}", e.get("url"),
+                ella=str(e.get("status") or "").startswith("Gemeldet"))
             continue
         if o.get("status") != e.get("status"):
-            add(f"{e['name']}: {o.get('status')} → {e.get('status')}", e.get("url"))
+            add(f"{e['name']}: {o.get('status')} → {e.get('status')}", e.get("url"), ella=True)
         if o.get("date") != e.get("date"):
             add(f"{e['name']} verschoben: {dmy(o['date'])} → {dmy(e['date'])}", e.get("url"))
     return out
@@ -679,6 +682,7 @@ def main():
     state_path.write_text(json.dumps(new, ensure_ascii=False, indent=1), encoding="utf-8")
     feed = json.loads(changes_path.read_text(encoding="utf-8")) if changes_path.exists() else []
     changes = xmas(feed, today) + manual_news(feed, manual) + changes
+    ella = [c for c in changes if c.pop("ella", False)]  # Flag nicht in den Feed schreiben
     feed = [{"date": today.isoformat(), **c} for c in changes] + feed
     changes_path.write_text(json.dumps(feed, ensure_ascii=False, indent=1), encoding="utf-8")
     append_history(DATA / "history.csv", new, today)
@@ -689,6 +693,21 @@ def main():
         print("•", c["text"])
     for e in new["errors"]:
         print("FEHLER", e)
+    if ella and os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+            fh.write(mail_output(ella))
+
+
+def mail_output(ella):
+    """GITHUB_OUTPUT für die Mail an alle: Betreff + Text. Texte stammen teils von fremden Seiten:
+    Zeilenumbrüche raus, zufälliger Begrenzer gegen eingeschleuste Outputs."""
+    one = lambda x: " ".join(str(x).split())
+    lines = [f"• {one(c['text'])}" + (f"\n  {''.join(c['url'].split())}" if c.get("url") else "") for c in ella]
+    body = "\n".join(lines + ["", "Dashboard: https://cornellix.github.io/fechten-dashboard/"])
+    first = one(ella[0]["text"])
+    subject = f"Ella: {first}" if len(ella) == 1 else f"Ella: {len(ella)} Neuigkeiten"
+    delim = f"EOF_{secrets.token_hex(16)}"
+    return f"send=true\nsubject={subject[:150]}\nbody<<{delim}\n{body}\n{delim}\n"
 
 
 if __name__ == "__main__":

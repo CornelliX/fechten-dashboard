@@ -6,7 +6,7 @@ Statische Seite (`docs/`), die ein GitHub-Workflow jeden Morgen neu befüllt:
 - **Automatisch von dartagnan.live:** Ellas Platz im Damenflorett bei Turnieren, die dort laufen (z. B. Deutsche Hochschulmeisterschaften). Geprüft werden Turniere der letzten 14 Tage.
 - **Von Hand in `manual.json`:** DFB-Rangliste, nationale Turniere und Meldestatus bei Ophardt. Ophardt sperrt automatische Abrufe per Cloudflare-Bot-Schutz, deshalb dieser Weg.
 
-Jede Änderung (Platz, Punkte, neues Ergebnis, neuer Termin, Meldestatus, Terminverschiebung) landet im Feed „Letzte News“ und in `docs/data/history.csv`. Mails gibt es nur für Turnier-Tage, den Weihnachtsgruß (24.12., 10 Uhr) und die Silvester-Bilanz.
+Jede Änderung (Platz, Punkte, neues Ergebnis, neuer Termin, Meldestatus, Terminverschiebung) landet im Feed „Letzte News“ und in `docs/data/history.csv`. Mails an alle Adressen in `MAIL_TO` gibt es bei Ella-News (neuer Meldestatus, neues oder geändertes Ergebnis, neuer Ranglistenplatz), an Turnier-Tagen, zum Weihnachtsgruß (24.12., 10 Uhr) und zur Silvester-Bilanz. Fotos, Konkurrenz-News und neue FIE-Termine stehen nur im Dashboard.
 
 ## Einrichtung (einmalig, ca. 10 Minuten)
 

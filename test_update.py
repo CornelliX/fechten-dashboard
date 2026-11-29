@@ -333,3 +333,19 @@ assert news(place=11) == "Neues Ergebnis: T: Platz 11 für Ella"
 assert news(place=32, source="FIE").startswith("BREAKING") and not news(place=33, source="FIE").startswith("BREAKING")
 assert news(place=20, international=True).startswith("BREAKING")
 print("ok")
+
+# Mail an alle nur bei Ella-News (Rangliste, Ergebnis, Meldestatus), nicht bei Fotos/Konkurrenz/neuen FIE-Terminen
+from update import mail_output
+o = {"updated": "2026-11-28T20:00+00:00", "results": [], "events": [{"key": "e1", "name": "Händel-Cup", "date": "2026-12-05", "status": "Voranmeldung"}]}
+n = {"name": "Ella Gamke", "updated": "2026-11-29T05:00+00:00",
+     "results": [{"key": "k", "date": "2026-11-28", "name": "T", "place": 3}],
+     "events": [{"key": "e1", "name": "Händel-Cup", "date": "2026-12-05", "status": "Gemeldet"},
+                {"key": "e2", "name": "Weltcup X", "date": "2027-01-05", "status": "Keine Meldung bekannt"}]}
+d = diff(o, n)
+assert [c["text"] for c in d if c.get("ella")] == ["BREAKING NEWS! Neues Ergebnis: T: Platz 3 für Ella",
+                                                  "Händel-Cup: Voranmeldung → Gemeldet"], d
+assert not next(c for c in d if c["text"].startswith("Neuer Termin")).get("ella")
+out = mail_output([{"text": "Neues\nErgebnis: T", "url": "https://x/a b"}])
+assert out.startswith("send=true\nsubject=Ella: Neues Ergebnis: T\nbody<<EOF_") and "• Neues Ergebnis: T\n  https://x/ab" in out, out
+assert "subject=Ella: 2 Neuigkeiten" in mail_output([{"text": "a"}, {"text": "b"}])
+print("ok")

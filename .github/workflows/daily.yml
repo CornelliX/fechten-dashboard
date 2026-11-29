@@ -3,7 +3,7 @@ name: Täglich aktualisieren
 on:
   schedule:
     # Nicht zur vollen Stunde: GitHub verwirft geplante Läufe bei hoher Last (am 16.11.2026 um 05:00 UTC passiert).
-    # Zweiter Lauf als Absicherung. Keine Mail: Neuigkeiten stehen nur im Dashboard unter „Letzte News“.
+    # Zweiter Lauf als Absicherung. Mail an alle (MAIL_TO) nur bei Ella-News: Meldestatus, Ergebnis, Ranglistenplatz.
     - cron: "23 4 * * *"       # 5:23 Uhr MEZ / 6:23 Uhr MESZ
     - cron: "41 15 * * *"      # 16:41 Uhr MEZ / 17:41 Uhr MESZ
   workflow_dispatch:            # manuell starten: Actions → "Täglich aktualisieren" → Run workflow
@@ -18,6 +18,8 @@ concurrency: update
 jobs:
   update:
     runs-on: ubuntu-latest
+    env:
+      MAIL_USER: ${{ secrets.MAIL_USER }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -39,3 +41,15 @@ jobs:
           # Falls doch jemand dazwischen gepusht hat: rebasen; bei Konflikt abbrechen statt überschreiben
           git pull --rebase || { git rebase --abort; exit 1; }
           git push
+      - name: Mail an alle (Ella-News)
+        if: steps.u.outputs.send == 'true' && env.MAIL_USER != ''
+        uses: dawidd6/action-send-mail@4226df7daafa6fc901a43789c49bf7ab309066e7 # v3.11.0
+        with:
+          server_address: ${{ secrets.MAIL_SERVER }}
+          server_port: ${{ secrets.MAIL_PORT }}
+          username: ${{ secrets.MAIL_USER }}
+          password: ${{ secrets.MAIL_PASS }}
+          from: Ellas Fecht-Dashboard <${{ secrets.MAIL_USER }}>
+          to: ${{ secrets.MAIL_TO }}
+          subject: ${{ steps.u.outputs.subject }}
+          body: ${{ steps.u.outputs.body }}

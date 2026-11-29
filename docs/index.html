@@ -377,7 +377,7 @@ function newsId(i) {  // FNV-1a über Datum + reinen Text: stabil, solange die M
 }
 const photoBtn = id => store.get('gh-token') ? ` <button class="nphoto" data-id="${id}" aria-label="Foto zur News hochladen" title="Foto hochladen">`
   + '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5h2.5l1.2-1.8h4.6L11.5 5H14v8H2z"/><circle cx="8" cy="9" r="2.3"/></svg></button>' : '';
-async function uploadNewsPhoto(id, file) {
+async function uploadNewsPhoto(id, file, text) {
   const bmp = await createImageBitmap(file);  // dreht iPhone-Fotos nach EXIF richtig
   const k = Math.min(1, 1200 / Math.max(bmp.width, bmp.height));
   const c = Object.assign(document.createElement('canvas'), { width: Math.round(bmp.width * k), height: Math.round(bmp.height * k) });
@@ -390,7 +390,8 @@ async function uploadNewsPhoto(id, file) {
   const sha = old.ok ? (await old.json()).sha : undefined;
   const who = { name: 'CornelliX', email: '263962593+CornelliX@users.noreply.github.com' };  // keine private Mail im Commit
   const r = await fetch(api, { method: 'PUT', headers: h, body: JSON.stringify(
-    { message: `News-Foto ${id}`, content: b64, sha, branch: 'main', author: who, committer: who }) });
+    // Meldungstext in der Commit-Nachricht: daraus baut news-foto.yml den Betreff der Mail
+    { message: `News-Foto: ${text.split(/\s+/).join(' ').slice(0, 140)}`, content: b64, sha, branch: 'main', author: who, committer: who }) });
   if (!r.ok) throw new Error(r.status === 401 ? 'Token ungültig oder abgelaufen' : `GitHub ${r.status}`);
   return URL.createObjectURL(blob);
 }
@@ -410,7 +411,7 @@ async function uploadNewsPhoto(id, file) {
     if (!file || !b) return;
     b.disabled = true; b.title = 'Lädt hoch …'; b.style.opacity = 1;
     try {
-      const url = await uploadNewsPhoto(b.dataset.id, file);
+      const url = await uploadNewsPhoto(b.dataset.id, file, b.parentElement.textContent.trim());
       const span = b.parentElement;
       span.querySelector('.nimg')?.remove();
       span.append(Object.assign(document.createElement('img'), { className: 'nimg', src: url, alt: '' }));

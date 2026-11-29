@@ -1,0 +1,44 @@
+name: News-Foto
+
+# Neues oder ersetztes Foto in „Letzte News“ (Upload über das Kamera-Symbol im Dashboard) → Mail an alle (MAIL_TO), Foto im Anhang.
+on:
+  push:
+    branches: [main]
+    paths: ["docs/news-img/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  mail:
+    runs-on: ubuntu-latest
+    env:
+      MAIL_USER: ${{ secrets.MAIL_USER }}
+      MSG: ${{ github.event.head_commit.message }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: f
+        run: |
+          set -euo pipefail
+          files=$(git diff --name-only --diff-filter=AM "${{ github.event.before }}" "${{ github.sha }}" -- docs/news-img | paste -sd, -)
+          text=$(printf '%s' "$MSG" | head -n1 | sed 's/^News-Foto:\? *//')
+          echo "files=$files" >> "$GITHUB_OUTPUT"
+          echo "text=${text:-Letzte News}" >> "$GITHUB_OUTPUT"
+      - name: Mail an alle (neues News-Foto)
+        if: steps.f.outputs.files != '' && env.MAIL_USER != ''
+        uses: dawidd6/action-send-mail@4226df7daafa6fc901a43789c49bf7ab309066e7 # v3.11.0
+        with:
+          server_address: ${{ secrets.MAIL_SERVER }}
+          server_port: ${{ secrets.MAIL_PORT }}
+          username: ${{ secrets.MAIL_USER }}
+          password: ${{ secrets.MAIL_PASS }}
+          from: Ellas Fecht-Dashboard <${{ secrets.MAIL_USER }}>
+          to: ${{ secrets.MAIL_TO }}
+          subject: "Neues Foto: ${{ steps.f.outputs.text }}"
+          body: |
+            Neues Foto in „Letzte News“ zu: ${{ steps.f.outputs.text }}
+
+            Dashboard: https://cornellix.github.io/fechten-dashboard/#news
+          attachments: ${{ steps.f.outputs.files }}

@@ -192,6 +192,10 @@ footer { color: var(--muted); font-size: 12px; margin-top: 24px; }
   .card { padding: 14px; } td, th { padding-inline: 4px; }
 }
 .breaking { color: var(--accent); font-weight: 800; letter-spacing: .02em; }
+.nimg { display: block; max-width: 100%; max-height: 240px; margin-top: 6px; border-radius: 8px; object-fit: cover; }
+.nphoto { background: none; border: 0; padding: 0 4px; min-width: 32px; min-height: 32px; color: var(--muted); opacity: .6; cursor: pointer; vertical-align: middle; }
+.nphoto svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
+.nphoto:hover, .nphoto:focus-visible { opacity: 1; }
 .ptr { position: fixed; top: calc(env(safe-area-inset-top) + 8px); left: 50%; z-index: 9; padding: 6px 14px;
   border-radius: 999px; background: var(--card); color: var(--muted); border: 1px solid var(--line);
   font: 600 13px/1.2 Inter, system-ui, sans-serif; box-shadow: 0 2px 10px rgb(0 0 0 / .12);
@@ -344,6 +348,59 @@ Promise.all([
   fetch('data/jahresbilanz.json', nocache).then(r => r.ok ? r.json() : {}).catch(() => ({})),
 ]).then(([s, changes, csv, career, jb]) => render(s, changes, parseCsv(csv), career, jb))
   .catch(e => { $('#meta').textContent = 'Daten konnten nicht geladen werden: ' + e.message; });
+
+// News-Fotos hochladen: nur auf Geräten mit hinterlegtem GitHub-Token (einmalig über ?upload). Das Foto wird
+// verkleinert und per GitHub-API nach docs/news-img/ committet; GitHub Pages zeigt es allen nach ca. 1 Minute.
+const REPO = 'CornelliX/fechten-dashboard';
+const store = { get: k => { try { return localStorage.getItem(k); } catch { return null; } },
+  set: (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch {} } };
+if (new URLSearchParams(location.search).has('upload')) {
+  const t = prompt('GitHub-Token für News-Fotos (leer lassen = Upload auf diesem Gerät abschalten):', '');
+  if (t !== null) store.set('gh-token', t.trim());
+  history.replaceState(null, '', location.pathname);
+}
+function newsId(i) {  // FNV-1a über Datum + reinen Text: stabil, solange die Meldung gleich bleibt
+  let h = 0x811c9dc5;
+  for (const ch of i.date + '|' + i.html.replace(/<[^>]+>/g, '').trim()) h = Math.imul(h ^ ch.codePointAt(0), 16777619);
+  return (h >>> 0).toString(16).padStart(8, '0');
+}
+const photoBtn = id => store.get('gh-token') ? ` <button class="nphoto" data-id="${id}" aria-label="Foto zur News hochladen" title="Foto hochladen">`
+  + '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5h2.5l1.2-1.8h4.6L11.5 5H14v8H2z"/><circle cx="8" cy="9" r="2.3"/></svg></button>' : '';
+async function uploadNewsPhoto(id, file) {
+  const bmp = await createImageBitmap(file);  // dreht iPhone-Fotos nach EXIF richtig
+  const k = Math.min(1, 1200 / Math.max(bmp.width, bmp.height));
+  const c = Object.assign(document.createElement('canvas'), { width: Math.round(bmp.width * k), height: Math.round(bmp.height * k) });
+  c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+  const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.82));
+  const b64 = await new Promise(r => { const f = new FileReader(); f.onload = () => r(f.result.split(',')[1]); f.readAsDataURL(blob); });
+  const api = `https://api.github.com/repos/${REPO}/contents/docs/news-img/${id}.jpg`;
+  const h = { Authorization: `Bearer ${store.get('gh-token')}`, Accept: 'application/vnd.github+json' };
+  const old = await fetch(api + '?ref=main', { headers: h, cache: 'no-store' });  // vorhandenes Foto ersetzen braucht dessen sha
+  const sha = old.ok ? (await old.json()).sha : undefined;
+  const who = { name: 'CornelliX', email: '263962593+CornelliX@users.noreply.github.com' };  // keine private Mail im Commit
+  const r = await fetch(api, { method: 'PUT', headers: h, body: JSON.stringify(
+    { message: `News-Foto ${id}`, content: b64, sha, branch: 'main', author: who, committer: who }) });
+  if (!r.ok) throw new Error(r.status === 401 ? 'Token ungültig oder abgelaufen' : `GitHub ${r.status}`);
+  return URL.createObjectURL(blob);
+}
+{ const pick = Object.assign(document.createElement('input'), { type: 'file', accept: 'image/*', hidden: true });
+  document.body.append(pick);
+  let btn = null;
+  document.addEventListener('click', e => { btn = e.target.closest('.nphoto'); if (btn) pick.click(); });
+  pick.addEventListener('change', async () => {
+    const file = pick.files[0], b = btn; pick.value = '';
+    if (!file || !b) return;
+    b.disabled = true; b.title = 'Lädt hoch …'; b.style.opacity = 1;
+    try {
+      const url = await uploadNewsPhoto(b.dataset.id, file);
+      const span = b.parentElement;
+      span.querySelector('.nimg')?.remove();
+      span.append(Object.assign(document.createElement('img'), { className: 'nimg', src: url, alt: '' }));
+      b.title = 'Foto ersetzen';
+    } catch (err) { alert('Foto-Upload fehlgeschlagen: ' + err.message); b.title = 'Foto hochladen'; }
+    b.disabled = false; b.style.opacity = '';
+  });
+}
 
 // Aktualisieren: oben herunterziehen (auch als Home-Bildschirm-App, wo iOS kein eigenes Pull-to-Refresh hat)
 // und automatisch beim Zurückkehren, wenn die Seite länger als 5 Minuten im Hintergrund lag.
@@ -687,7 +744,9 @@ function render(s, changes, hist, career, jb) {
   items.push(...anniversaries(career, s, today));
   items.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));  // stabil: DFB nach eigenen Einträgen vom selben Tag
   // Nur die 5 neuesten sichtbar, ältere im aufklappbaren Archiv (ponytail: ganzer Feed im DOM, bei Hunderten Einträgen kürzen)
-  const li = i => `<li><time>${dmy(i.date)}</time><span>${i.html}</span></li>`;
+  // Foto pro News: docs/news-img/<id>.jpg, id aus Datum + Text. Kein Foto → 404, Bild verschwindet still.
+  const li = i => { const id = newsId(i);
+    return `<li><time>${dmy(i.date)}</time><span>${i.html}${photoBtn(id)}<img class="nimg" src="news-img/${id}.jpg" alt="" loading="lazy" onerror="this.remove()"></span></li>`; };
   $('#feed').innerHTML = items.slice(0, 5).map(li).join('')
     || '<li><span></span><span class="sub">Noch keine Änderungen.</span></li>';
   $('#feed').insertAdjacentHTML('afterend', items.length > 5

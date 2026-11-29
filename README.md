@@ -62,3 +62,12 @@ An Wettkampftagen, für die Ella gemeldet ist, kommt gegen 9 Uhr eine Mail „Tu
 Jedes Jahr am 31.12. um 16 Uhr erscheint Ellas Fecht-Jahresbilanz auf `silvester.html` (vorher Countdown, Vorschau mit `?vorschau`). Workflow `silvester.yml` rechnet sie mit `jahresbilanz.py --silvester` aus, setzt einen Eintrag mit Link in „Letzte News“ und schickt Mail und ntfy-Push (gleiche Secrets wie oben). Danach steht jedes Jahr zugeklappt unter Statistik → Jahresbilanzen. Gefechte zählen nur von FIE-Turnieren; der beste DFB-Rang stammt aus `history.csv` (seit Oktober 2026).
 
 Fällt fie.org aus oder ändert die Seitenstruktur, bleibt der letzte Stand stehen und die Seite zeigt oben einen gelben Hinweis mit der Fehlermeldung. GitHub pausiert geplante Workflows nach 60 Tagen ohne Commits; der tägliche Commit (Zeitstempel in `state.json`) verhindert das. Falls die Mails trotzdem ausbleiben: unter Actions nachsehen, ob der Workflow deaktiviert wurde.
+
+## News-Fotos
+
+Zu jeder Meldung in „Letzte News“ lässt sich ein Foto hochladen (kleines Kamera-Symbol neben der Meldung). Das Symbol erscheint nur auf Geräten, auf denen einmalig ein GitHub-Token hinterlegt wurde:
+
+1. github.com → Settings → Developer settings → Fine-grained tokens → Generate new token. Repository access: nur `fechten-dashboard`. Permissions: Contents „Read and write“. Ablaufdatum nach Wunsch.
+2. Auf dem Handy das Dashboard mit `?upload` am Ende öffnen (`…/fechten-dashboard/?upload`) und den Token einfügen. Er bleibt nur auf diesem Gerät gespeichert. Leer abschicken schaltet den Upload dort wieder ab.
+
+Das Foto wird auf 1200 px verkleinert und als `docs/news-img/<id>.jpg` committet; alle sehen es nach etwa einer Minute. Nochmal hochladen ersetzt es. Ändert sich der Text einer Meldung, ist das Foto nicht mehr zugeordnet.

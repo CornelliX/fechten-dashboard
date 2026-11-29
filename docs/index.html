@@ -192,7 +192,10 @@ footer { color: var(--muted); font-size: 12px; margin-top: 24px; }
   .card { padding: 14px; } td, th { padding-inline: 4px; }
 }
 .breaking { color: var(--accent); font-weight: 800; letter-spacing: .02em; }
-.nimg { display: block; max-width: 100%; max-height: 240px; margin-top: 6px; border-radius: 8px; object-fit: cover; }
+.nimg { display: block; max-width: 100%; max-height: 240px; margin-top: 6px; border-radius: 8px; object-fit: cover; cursor: zoom-in; }
+dialog.zoom { padding: 0; border: 0; background: none; max-width: 100vw; max-height: 100vh; cursor: zoom-out; }
+dialog.zoom::backdrop { background: rgba(0, 0, 0, .88); }
+dialog.zoom img { display: block; max-width: 96vw; max-height: 92vh; border-radius: 8px; }
 .nphoto { background: none; border: 0; padding: 0 4px; min-width: 32px; min-height: 32px; color: var(--muted); opacity: .6; cursor: pointer; vertical-align: middle; }
 .nphoto svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
 .nphoto:hover, .nphoto:focus-visible { opacity: 1; }
@@ -394,6 +397,12 @@ async function uploadNewsPhoto(id, file) {
 { const pick = Object.assign(document.createElement('input'), { type: 'file', accept: 'image/*', hidden: true });
   document.body.append(pick);
   let btn = null;
+  // Vorschaufoto antippen: groß anzeigen; Tippen irgendwo oder Escape schließt (natives <dialog>)
+  const zoom = document.body.appendChild(Object.assign(document.createElement('dialog'), { className: 'zoom' }));
+  zoom.append(Object.assign(document.createElement('img'), { alt: '' }));
+  zoom.addEventListener('click', () => zoom.close());
+  document.addEventListener('click', e => { const img = e.target.closest('.nimg');
+    if (img) { zoom.firstChild.src = img.src; zoom.showModal(); } });
   // pick.click() löst selbst einen Klick aus, der hochblubbert: btn nur bei Treffer setzen, sonst geht die Zuordnung verloren
   document.addEventListener('click', e => { const b = e.target.closest('.nphoto'); if (b) { btn = b; pick.click(); } });
   pick.addEventListener('change', async () => {

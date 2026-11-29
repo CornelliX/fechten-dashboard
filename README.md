@@ -68,6 +68,6 @@ Fällt fie.org aus oder ändert die Seitenstruktur, bleibt der letzte Stand steh
 Zu jeder Meldung in „Letzte News“ lässt sich ein Foto hochladen (kleines Kamera-Symbol neben der Meldung). Das Symbol erscheint nur auf Geräten, auf denen einmalig ein GitHub-Token hinterlegt wurde:
 
 1. github.com → Settings → Developer settings → Fine-grained tokens → Generate new token. Repository access: nur `fechten-dashboard`. Permissions: Contents „Read and write“. Ablaufdatum nach Wunsch.
-2. Auf dem Handy das Dashboard mit `?upload` am Ende öffnen (`…/fechten-dashboard/?upload`) und den Token einfügen. Er bleibt nur auf diesem Gerät gespeichert. Leer abschicken schaltet den Upload dort wieder ab.
+2. Auf dem Handy in Safari das Dashboard mit `?upload` am Ende öffnen (`…/fechten-dashboard/?upload`) und den Token einfügen. In der Homescreen-App (eigener Speicher, keine Adresszeile): 5× schnell auf „Letzte News“ tippen. Der Token bleibt nur auf diesem Gerät gespeichert. Leer abschicken schaltet den Upload dort wieder ab.
 
 Das Foto wird auf 1200 px verkleinert und als `docs/news-img/<id>.jpg` committet; alle sehen es nach etwa einer Minute. Nochmal hochladen ersetzt es. Ändert sich der Text einer Meldung, ist das Foto nicht mehr zugeordnet.

@@ -354,11 +354,19 @@ Promise.all([
 const REPO = 'CornelliX/fechten-dashboard';
 const store = { get: k => { try { return localStorage.getItem(k); } catch { return null; } },
   set: (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch {} } };
-if (new URLSearchParams(location.search).has('upload')) {
+const askToken = () => {
   const t = prompt('GitHub-Token für News-Fotos (leer lassen = Upload auf diesem Gerät abschalten):', '');
   if (t !== null) store.set('gh-token', t.trim());
-  history.replaceState(null, '', location.pathname);
-}
+  return t !== null;
+};
+if (new URLSearchParams(location.search).has('upload')) { askToken(); history.replaceState(null, '', location.pathname); }
+// Homescreen-App hat eigenen Speicher und keine Adresszeile: 5× schnell auf „Letzte News“ tippen öffnet die Token-Eingabe
+{ let taps = [];
+  document.addEventListener('click', e => {
+    if (!e.target.closest('#news > h2')) return;
+    taps = [...taps.filter(t => e.timeStamp - t < 3000), e.timeStamp];
+    if (taps.length >= 5) { taps = []; if (askToken()) location.reload(); }
+  }); }
 function newsId(i) {  // FNV-1a über Datum + reinen Text: stabil, solange die Meldung gleich bleibt
   let h = 0x811c9dc5;
   for (const ch of i.date + '|' + i.html.replace(/<[^>]+>/g, '').trim()) h = Math.imul(h ^ ch.codePointAt(0), 16777619);
@@ -386,7 +394,8 @@ async function uploadNewsPhoto(id, file) {
 { const pick = Object.assign(document.createElement('input'), { type: 'file', accept: 'image/*', hidden: true });
   document.body.append(pick);
   let btn = null;
-  document.addEventListener('click', e => { btn = e.target.closest('.nphoto'); if (btn) pick.click(); });
+  // pick.click() löst selbst einen Klick aus, der hochblubbert: btn nur bei Treffer setzen, sonst geht die Zuordnung verloren
+  document.addEventListener('click', e => { const b = e.target.closest('.nphoto'); if (b) { btn = b; pick.click(); } });
   pick.addEventListener('change', async () => {
     const file = pick.files[0], b = btn; pick.value = '';
     if (!file || !b) return;

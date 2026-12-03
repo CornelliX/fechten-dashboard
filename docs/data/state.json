@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T13:15+00:00",
+ "updated": "2026-12-03T04:02+00:00",
  "name": "Ella Gamke",
  "fie_id": 60886,
  "errors": [],
@@ -3005,10 +3005,10 @@
    "city": "Shanghai",
    "country": "CHN",
    "type": "World Cup",
-   "entered": false,
+   "entered": true,
    "url": "https://fie.org/tournaments/2027/131",
    "source": "FIE",
-   "status": "Voranmeldung (Ophardt)"
+   "status": "Gemeldet (FIE)"
   },
   {
    "key": "fie-171",

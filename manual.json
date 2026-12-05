@@ -92,7 +92,9 @@
         "2026-12-05": "Herren-Einzel",
         "2026-12-06": "Damen-Einzel"
       },
-      "live": "https://www.fencingworldwide.com/de/34853-2026/tournament/"
+      "live": "https://www.fencingworldwide.com/de/34853-2026/tournament/",
+      "venue": "Sporthalle Brandberge, Kreuzvorwerk, Halle (Saale)",
+      "start": "09:00"
     },
     {
       "date": "2027-04-03",

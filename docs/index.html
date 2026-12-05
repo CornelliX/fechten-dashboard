@@ -156,7 +156,10 @@ details.jb > a { display: inline-block; margin: 8px 0 14px; font-size: 14px; }
 .next-meta { color: var(--muted); }
 .next-meta b { color: var(--ink); }
 .live { color: var(--accent); }
-.next-now { margin-top: 6px; font-weight: 600; font-size: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.next-now { margin-top: 6px; font-weight: 600; font-size: 17px; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.next-now > span { overflow: hidden; text-overflow: ellipsis; }
+.next-now.two > span { display: block; }  /* zu lang für eine Zeile: Satz für Satz auf zwei Zeilen */
+.next-now.two > span:only-child { white-space: normal; text-wrap: balance; }  /* ein Satz: gleichmäßig auf zwei Zeilen */
 .btn.icon { padding: 8px 10px; }
 .menu.cal-menu > summary::after { content: none; }
 .menu.cal-menu[open] > summary::after { content: none; }
@@ -533,7 +536,7 @@ function startAt(e, day, word = 'um') {
 function runningText(e) {
   const plan = ellaPlan(e);
   const p = e.program && e.program[today];
-  const heute = p ? `Heute: ${p}${startAt(e, today, 'ab')}.` : 'Läuft gerade.';
+  const heute = p ? `Heute: ${p.replace(/^Herren-(\S+), Damen-\1$/, 'Herren- und Damen-$1')}${startAt(e, today, 'ab')}.` : 'Läuft gerade.';
   if (!plan) return heute;
   const einzelStart = plan.einzel[0], teamToday = plan.team.includes(today);
   const teamName = e.team && typeof e.team === 'string' ? ` ${e.team}` : '';
@@ -553,11 +556,23 @@ function runningText(e) {
 }
 
 // Text in einer Zeile halten: Schrift verkleinern, bis er passt (min. 12 px)
+// Statuszeile: eine Zeile, wenn sie bei mindestens 15 px passt; sonst zwei Zeilen (Satz für Satz bzw. ausgewogen umbrochen)
 function fitLine(el) {
   if (!el) return;
-  el.style.fontSize = '';
-  let size = parseFloat(getComputedStyle(el).fontSize);
-  while (el.scrollWidth > el.clientWidth && size > 12) el.style.fontSize = (size -= 0.5) + 'px';
+  el.style.fontSize = ''; el.classList.remove('two');
+  const full = parseFloat(getComputedStyle(el).fontSize);
+  const over = () => [...el.children].some(s => s.scrollWidth > s.clientWidth + 1) || el.scrollWidth > el.clientWidth + 1;
+  const lines = () => el.children.length === 1 ? Math.round(el.firstElementChild.getBoundingClientRect().height / parseFloat(getComputedStyle(el).lineHeight || 20)) : 0;
+  let size = full;
+  while (over() && size > 15) el.style.fontSize = (size -= 0.5) + 'px';
+  if (!over()) return;
+  el.style.fontSize = ''; el.classList.add('two'); size = full;
+  while ((over() || lines() > 2) && size > 12) el.style.fontSize = (size -= 0.5) + 'px';
+}
+// Statuszeile in Sätze teilen: "Heute: Herren-Einzel ab 9 Uhr." | "Ella startet morgen um 9 Uhr"
+function nowParts(txt) {
+  const i = /^(Heute:|Läuft gerade\.)/.test(txt) ? txt.indexOf('. ') : -1;
+  return (i > 0 ? [txt.slice(0, i + 1), txt.slice(i + 2)] : [txt]).map(t => `<span>${esc(t)}</span>`).join(' ');
 }
 
 // Homescreen-App auf dem iPhone: Links öffnen sonst im eingebetteten Fenster, das Cookies (z. B. die
@@ -592,7 +607,7 @@ function renderNext(s) {
     const running = days <= 0;
     const ella = ellaDays(e);
     const when = running ? '' : ` · <b>${days === 1 ? 'morgen' : `in ${days} Tagen`}</b>`;
-    const now = running ? `<div class="next-now live">${esc(runningText(e))}</div>` : '';
+    const now = running ? `<div class="next-now live">${nowParts(runningText(e))}</div>` : '';
     // Team-Meldung noch offen: Hinweis mit Link zur Team-Meldeseite (ab 7 Tagen vorher und während des Turniers)
     const teamHint = days <= 7 && teamOpen(e) && String(e.team_days.at(-1)) >= today && safeUrl(e.team_url)
       ? `<div class="sub">Team: noch keine Teamliste für Ellas Nation. <a href="${inSafari(safeUrl(e.team_url))}">Team-Meldungen ansehen</a></div>` : '';

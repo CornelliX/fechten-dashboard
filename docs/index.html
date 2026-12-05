@@ -515,6 +515,10 @@ function runningText(e, ella) {
   return `${heute}, Ellas Start war ${dayName(ella[ella.length - 1])}`;
 }
 
+// Homescreen-App auf dem iPhone: Links öffnen sonst im eingebetteten Fenster, das Cookies (z. B. die
+// Cookie-Zustimmung bei Fencing Worldwide) beim Schließen vergisst. "x-safari-https://" öffnet sie in Safari (ab iOS 17).
+const inSafari = url => navigator.standalone === true && /^https:\/\//.test(url) ? 'x-safari-' + url : url;
+
 let countdownTimer;
 function tickCountdown(start) {
   const el = $('#countdown');
@@ -546,14 +550,14 @@ function renderNext(s) {
     const start = new Date(`${e.date}T${/^\d\d:\d\d$/.test(e.start || '') ? e.start : '00:00'}`);
     const countdown = !running && days <= 7 ? `<div class="countdown" id="countdown" aria-live="off"></div>` : '';
     const ellaNote = !running && ella && ella.length && ella[0] !== e.date ? `<div class="sub">Ella ficht ${esc(dayName(ella[0]))}</div>` : '';
-    const live = safeUrl(e.live) || 'https://www.fencingtimelive.com/';
+    const live = inSafari(safeUrl(e.live) || 'https://www.fencingtimelive.com/');
     $('#next').innerHTML = `<div class="lbl">Nächstes Turnier</div>
       <div class="next-title">${esc(e.name)}</div>
       <div class="next-meta">${range(e.date, e.end).replace('<br>', ' ')}${e.city ? ' · ' + esc(e.city) : ''}${when}</div>
       ${now}${countdown}${ellaNote}
       <div style="margin-top:8px">${badge(e.status)}</div>
       <div class="actions">${running ? `<a class="btn" href="${live}">Live-Ergebnisse</a>` : ''}
-        ${safeUrl(e.url) ? `<a class="btn ghost" href="${safeUrl(e.url)}">Details</a>` : ''}${cal}</div>`;
+        ${safeUrl(e.url) ? `<a class="btn ghost" href="${inSafari(safeUrl(e.url))}">Details</a>` : ''}${cal}</div>`;
     if (countdown) tickCountdown(start);
   }
   // Menü schließen bei Klick daneben oder Esc

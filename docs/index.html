@@ -533,8 +533,11 @@ function runningText(e) {
   if (teamToday) return `Ella startet heute im Team${teamName}!`;
   const next = [[einzelStart, ''], [plan.team[0], ' im Team']].filter(([d]) => d && d > today).sort()[0];
   const when = next && (n => n === 1 ? 'morgen' : `in ${n} Tagen`)(Math.round((Date.parse(next[0] + 'T12:00') - Date.parse(today + 'T12:00')) / 864e5));
-  if (plan.einzel.includes(today))  // weiterer Tag ihres Einzels: dabei nur, wenn sie sich qualifiziert hat
+  if (plan.einzel.includes(today)) {  // weiterer Tag ihres Einzels: dabei nur, wenn sie sich qualifiziert hat
+    if (e.qualified === true) return teamToday ? 'Ella startet heute im Einzel und im Team!' : 'Ella startet heute!';
+    if (e.qualified === false) return `Ella hat sich für heute nicht qualifiziert${next ? `, ${when}${next[1]}` : ''}`;
     return `${heute} Ella nur bei Quali dabei${next ? `, ${when}${next[1]}` : ''}`;
+  }
   if (next) return `${heute} Ella startet ${when}${next[1]}`;
   if (teamOpen(e) && (e.team_days || []).includes(today)) return `${heute} Ellas Team-Meldung offen`;
   return `${heute} Ella nicht dabei`;

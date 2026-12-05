@@ -282,6 +282,12 @@ assert team_check(lambda q: [] if q == "X" else [f_(cc="AUT"), f_(g="M")], cfg1,
 assert tb("2026-12-13", {"events": [dict(fie_ev, team_entered=True)]})[0][1] == "Team"
 assert tb("2026-12-13", {"events": [dict(fie_ev, team_entered=False)]}) == []
 
+# 9e. Qualifikation für den zweiten Einzeltag: steht sie im Haupttableau?
+from update import qualified
+assert qualified('<a href="/athletes/12590">A</a><a href="/athletes/60886">G</a>', 60886) is True
+assert qualified('<a href="/athletes/12590">A</a>', 60886) is False
+assert qualified('<h1>Tableau</h1>', 60886) is None
+
 # 10. Jahresbilanz: nur Gefechte des Jahres, höchster Sieg nach Differenz (dann Treffer), Einzel national/international getrennt, Team 1-3
 from jahresbilanz import bilanz
 b = lambda d, w, sc, ev="Weltcup X": {"date": d, "win": w, "score": sc, "event": ev}

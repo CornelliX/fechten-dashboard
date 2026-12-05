@@ -354,6 +354,12 @@ def fetch_events(cfg):
         except Exception:
             pass
         me = next((e["fencer"] for e in entries if e["fencer"]["id"] == cfg["fie_id"]), None)
+        days = ev.get("ella_days") or []
+        if me and ev.get("live") and len(days) > 1 and days[0] <= date.today().isoformat() <= days[-1]:
+            try:  # Für den zweiten Einzeltag qualifiziert? Steht sie im Haupttableau (T64)?
+                ev["qualified"] = qualified(get(ev["live"] + "/tableau"), cfg["fie_id"])
+            except Exception:
+                pass
         if ev.get("team_days") and me and start <= date.today() + timedelta(days=45):
             try:  # Team-Meldung: Ella in der Teamliste ihrer Nation? (nur für nahe Turniere, spart Abrufe)
                 ev.update(team_check(lambda search: json.loads(get(f"{FIE}/api/fie/tournaments/{int(t['id'])}/event-entries?"
@@ -393,6 +399,12 @@ def fie_program(comps, cfg, tid):
     if program:
         out["program"] = {k: ", ".join(v) for k, v in sorted(program.items())}
     return out
+
+
+def qualified(tableau_html, fid):
+    """Haupttableau (T64, zweiter Einzeltag): True = Ella steht drin, False = Tableau steht ohne sie, None = noch leer."""
+    ids = set(re.findall(r'/athletes/(\d+)', tableau_html))
+    return (str(int(fid)) in ids) if ids else None
 
 
 COUNTRY_DE = {"GER": "Deutschland"}

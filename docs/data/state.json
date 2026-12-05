@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T22:43+00:00",
+ "updated": "2026-12-05T12:03+00:00",
  "name": "Ella Gamke",
  "fie_id": 60886,
  "errors": [],
@@ -2925,6 +2925,10 @@
  },
  "photo_albums": [
   {
+   "title": "QB Halle Florett",
+   "date": "2026-12-05"
+  },
+  {
    "title": "Grand Prix Orléans Säbel",
    "date": "2026-12-03"
   },
@@ -3008,6 +3012,10 @@
    "days": [
     "2026-12-06"
    ],
+   "program": {
+    "2026-12-05": "Herren-Einzel",
+    "2026-12-06": "Damen-Einzel"
+   },
    "live": "https://www.fencingworldwide.com/de/34853-2026/tournament/",
    "key": "m-2026-12-05-21. Händel-Cup (DFB-Qualifikation)",
    "source": "Ophardt (manuell)"
@@ -3024,6 +3032,19 @@
    "entered": true,
    "url": "https://fie.org/tournaments/2027/131",
    "source": "FIE",
+   "ella_days": [
+    "2026-12-11"
+   ],
+   "live": "https://fie.org/tournaments/2027/131/event/118",
+   "team_days": [
+    "2026-12-13"
+   ],
+   "program": {
+    "2026-12-10": "Herren-Florett-Einzel",
+    "2026-12-11": "Herren-Florett-Einzel, Damen-Florett-Einzel",
+    "2026-12-12": "Herren-Florett-Einzel, Damen-Florett-Einzel",
+    "2026-12-13": "Herren-Florett-Team, Damen-Florett-Team"
+   },
    "status": "Gemeldet (FIE)"
   },
   {
@@ -3038,6 +3059,18 @@
    "entered": false,
    "url": "https://fie.org/tournaments/2027/171",
    "source": "FIE",
+   "ella_days": [
+    "2027-01-15"
+   ],
+   "live": "https://fie.org/tournaments/2027/171/event/125",
+   "team_days": [
+    "2027-01-17"
+   ],
+   "program": {
+    "2027-01-15": "Damen-Florett-Einzel",
+    "2027-01-16": "Damen-Florett-Einzel",
+    "2027-01-17": "Damen-Florett-Team"
+   },
    "status": "Voranmeldung (Ophardt)"
   },
   {
@@ -3052,6 +3085,15 @@
    "entered": false,
    "url": "https://fie.org/tournaments/2027/155",
    "source": "FIE",
+   "ella_days": [
+    "2027-02-26"
+   ],
+   "live": "https://fie.org/tournaments/2027/155/event/458",
+   "program": {
+    "2027-02-26": "Damen-Florett-Einzel, Herren-Florett-Einzel",
+    "2027-02-27": "Damen-Florett-Einzel, Herren-Florett-Einzel",
+    "2027-02-28": "Damen-Florett-Einzel, Herren-Florett-Einzel"
+   },
    "status": "Keine Meldung bekannt"
   },
   {
@@ -3066,6 +3108,19 @@
    "entered": false,
    "url": "https://fie.org/tournaments/2027/156",
    "source": "FIE",
+   "ella_days": [
+    "2027-03-11"
+   ],
+   "live": "https://fie.org/tournaments/2027/156/event/122",
+   "team_days": [
+    "2027-03-14"
+   ],
+   "program": {
+    "2027-03-11": "Herren-Florett-Einzel, Damen-Florett-Einzel",
+    "2027-03-12": "Herren-Florett-Einzel, Damen-Florett-Einzel",
+    "2027-03-13": "Herren-Florett-Einzel, Damen-Florett-Einzel",
+    "2027-03-14": "Herren-Florett-Team, Damen-Florett-Team"
+   },
    "status": "Nicht gemeldet"
   },
   {
@@ -3080,6 +3135,15 @@
    "entered": false,
    "url": "https://fie.org/tournaments/2027/160",
    "source": "FIE",
+   "ella_days": [
+    "2027-03-26"
+   ],
+   "live": "https://fie.org/tournaments/2027/160/event/121",
+   "program": {
+    "2027-03-26": "Herren-Florett-Einzel, Damen-Florett-Einzel",
+    "2027-03-27": "Herren-Florett-Einzel, Damen-Florett-Einzel",
+    "2027-03-28": "Herren-Florett-Einzel, Damen-Florett-Einzel"
+   },
    "status": "Keine Meldung bekannt"
   },
   {
@@ -3104,6 +3168,15 @@
    "entered": false,
    "url": "https://fie.org/tournaments/2027/163",
    "source": "FIE",
+   "ella_days": [
+    "2027-05-07"
+   ],
+   "live": "https://fie.org/tournaments/2027/163/event/457",
+   "program": {
+    "2027-05-07": "Damen-Florett-Einzel, Herren-Florett-Einzel",
+    "2027-05-08": "Damen-Florett-Einzel, Herren-Florett-Einzel",
+    "2027-05-09": "Damen-Florett-Einzel, Herren-Florett-Einzel"
+   },
    "status": "Keine Meldung bekannt"
   },
   {
@@ -3118,6 +3191,38 @@
    "entered": false,
    "url": "https://fie.org/tournaments/2027/165",
    "source": "FIE",
+   "ella_days": [
+    "2027-05-29"
+   ],
+   "live": "https://fie.org/tournaments/2027/165/event/740",
+   "team_days": [
+    "2027-05-29",
+    "2027-05-30",
+    "2027-05-31",
+    "2027-06-01",
+    "2027-06-02",
+    "2027-06-03",
+    "2027-06-04",
+    "2027-06-05",
+    "2027-06-06",
+    "2027-06-07",
+    "2027-06-08",
+    "2027-06-09"
+   ],
+   "program": {
+    "2027-05-29": "Herren-Säbel-Einzel, Damen-Säbel-Einzel, Herren-Florett-Einzel, Damen-Florett-Einzel, Herren-Degen-Einzel, Damen-Degen-Einzel, Herren-Säbel-Team, Damen-Säbel-Team, Herren-Florett-Team, Damen-Florett-Team, Herren-Degen-Team, Damen-Degen-Team",
+    "2027-05-30": "Herren-Säbel-Einzel, Damen-Säbel-Einzel, Herren-Florett-Einzel, Damen-Florett-Einzel, Herren-Degen-Einzel, Damen-Degen-Einzel, Herren-Säbel-Team, Damen-Säbel-Team, Herren-Florett-Team, Damen-Florett-Team, Herren-Degen-Team, Damen-Degen-Team",
+    "2027-05-31": "Herren-Säbel-Einzel, Damen-Säbel-Einzel, Herren-Florett-Einzel, Damen-Florett-Einzel, Herren-Degen-Einzel, Damen-Degen-Einzel, Herren-Säbel-Team, Damen-Säbel-Team, Herren-Florett-Team, Damen-Florett-Team, Herren-Degen-Team, Damen-Degen-Team",
+    "2027-06-01": "Herren-Säbel-Einzel, Damen-Säbel-Einzel, Herren-Florett-Einzel, Damen-Florett-Einzel, Herren-Degen-Einzel, Damen-Degen-Einzel, Herren-Säbel-Team, Damen-Säbel-Team, Herren-Florett-Team, Damen-Florett-Team, Herren-Degen-Team, Damen-Degen-Team",
+    "2027-06-02": "Herren-Säbel-Einzel, Damen-Säbel-Einzel, Herren-Florett-Einzel, Damen-Florett-Einzel, Herren-Degen-Einzel, Damen-Degen-Einzel, Herren-Säbel-Team, Damen-Säbel-Team, Herren-Florett-Team, Damen-Florett-Team, Herren-Degen-Team, Damen-Degen-Team",
+    "2027-06-03": "Herren-Säbel-Einzel, Damen-Säbel-Einzel, Herren-Florett-Einzel, Damen-Florett-Einzel, Herren-Degen-Einzel, Damen-Degen-Einzel, Herren-Säbel-Team, Damen-Säbel-Team, Herren-Florett-Team, Damen-Florett-Team, Herren-Degen-Team, Damen-Degen-Team",
+    "2027-06-04": "Herren-Säbel-Einzel, Damen-Säbel-Einzel, Herren-Florett-Einzel, Damen-Florett-Einzel, Herren-Degen-Einzel, Damen-Degen-Einzel, Herren-Säbel-Team, Damen-Säbel-Team, Herren-Florett-Team, Damen-Florett-Team, Herren-Degen-Team, Damen-Degen-Team",
+    "2027-06-05": "Herren-Säbel-Einzel, Damen-Säbel-Einzel, Herren-Florett-Einzel, Damen-Florett-Einzel, Herren-Degen-Einzel, Damen-Degen-Einzel, Herren-Säbel-Team, Damen-Säbel-Team, Herren-Florett-Team, Damen-Florett-Team, Herren-Degen-Team, Damen-Degen-Team",
+    "2027-06-06": "Herren-Säbel-Einzel, Damen-Säbel-Einzel, Herren-Florett-Einzel, Damen-Florett-Einzel, Herren-Degen-Einzel, Damen-Degen-Einzel, Herren-Säbel-Team, Damen-Säbel-Team, Herren-Florett-Team, Damen-Florett-Team, Herren-Degen-Team, Damen-Degen-Team",
+    "2027-06-07": "Herren-Säbel-Einzel, Damen-Säbel-Einzel, Herren-Florett-Einzel, Damen-Florett-Einzel, Herren-Degen-Einzel, Damen-Degen-Einzel, Herren-Säbel-Team, Damen-Säbel-Team, Herren-Florett-Team, Damen-Florett-Team, Herren-Degen-Team, Damen-Degen-Team",
+    "2027-06-08": "Herren-Säbel-Einzel, Damen-Säbel-Einzel, Herren-Florett-Einzel, Damen-Florett-Einzel, Herren-Degen-Einzel, Damen-Degen-Einzel, Herren-Säbel-Team, Damen-Säbel-Team, Herren-Florett-Team, Damen-Florett-Team, Herren-Degen-Team, Damen-Degen-Team",
+    "2027-06-09": "Herren-Säbel-Einzel, Damen-Säbel-Einzel, Herren-Florett-Einzel, Damen-Florett-Einzel, Herren-Degen-Einzel, Damen-Degen-Einzel, Herren-Säbel-Team, Damen-Säbel-Team, Herren-Florett-Team, Damen-Florett-Team, Herren-Degen-Team, Damen-Degen-Team"
+   },
    "status": "Keine Meldung bekannt"
   },
   {
@@ -3132,6 +3237,32 @@
    "entered": false,
    "url": "https://fie.org/tournaments/2027/169",
    "source": "FIE",
+   "ella_days": [
+    "2027-07-20"
+   ],
+   "live": "https://fie.org/tournaments/2027/169/event/243",
+   "team_days": [
+    "2027-07-20",
+    "2027-07-21",
+    "2027-07-22",
+    "2027-07-23",
+    "2027-07-24",
+    "2027-07-25",
+    "2027-07-26",
+    "2027-07-27",
+    "2027-07-28"
+   ],
+   "program": {
+    "2027-07-20": "Herren-Säbel-Einzel, Damen-Säbel-Einzel, Herren-Florett-Einzel, Damen-Florett-Einzel, Herren-Degen-Einzel, Damen-Degen-Einzel, Herren-Säbel-Team, Damen-Säbel-Team, Herren-Florett-Team, Damen-Florett-Team, Herren-Degen-Team, Damen-Degen-Team",
+    "2027-07-21": "Herren-Säbel-Einzel, Damen-Säbel-Einzel, Herren-Florett-Einzel, Damen-Florett-Einzel, Herren-Degen-Einzel, Damen-Degen-Einzel, Herren-Säbel-Team, Damen-Säbel-Team, Herren-Florett-Team, Damen-Florett-Team, Herren-Degen-Team, Damen-Degen-Team",
+    "2027-07-22": "Herren-Säbel-Einzel, Damen-Säbel-Einzel, Herren-Florett-Einzel, Damen-Florett-Einzel, Herren-Degen-Einzel, Damen-Degen-Einzel, Herren-Säbel-Team, Damen-Säbel-Team, Herren-Florett-Team, Damen-Florett-Team, Herren-Degen-Team, Damen-Degen-Team",
+    "2027-07-23": "Herren-Säbel-Einzel, Damen-Säbel-Einzel, Herren-Florett-Einzel, Damen-Florett-Einzel, Herren-Degen-Einzel, Damen-Degen-Einzel, Herren-Säbel-Team, Damen-Säbel-Team, Herren-Florett-Team, Damen-Florett-Team, Herren-Degen-Team, Damen-Degen-Team",
+    "2027-07-24": "Herren-Säbel-Einzel, Damen-Säbel-Einzel, Herren-Florett-Einzel, Damen-Florett-Einzel, Herren-Degen-Einzel, Damen-Degen-Einzel, Herren-Säbel-Team, Damen-Säbel-Team, Herren-Florett-Team, Damen-Florett-Team, Herren-Degen-Team, Damen-Degen-Team",
+    "2027-07-25": "Herren-Säbel-Einzel, Damen-Säbel-Einzel, Herren-Florett-Einzel, Damen-Florett-Einzel, Herren-Degen-Einzel, Damen-Degen-Einzel, Herren-Säbel-Team, Damen-Säbel-Team, Herren-Florett-Team, Damen-Florett-Team, Herren-Degen-Team, Damen-Degen-Team",
+    "2027-07-26": "Herren-Säbel-Einzel, Damen-Säbel-Einzel, Herren-Florett-Einzel, Damen-Florett-Einzel, Herren-Degen-Einzel, Damen-Degen-Einzel, Herren-Säbel-Team, Damen-Säbel-Team, Herren-Florett-Team, Damen-Florett-Team, Herren-Degen-Team, Damen-Degen-Team",
+    "2027-07-27": "Herren-Säbel-Einzel, Damen-Säbel-Einzel, Herren-Florett-Einzel, Damen-Florett-Einzel, Herren-Degen-Einzel, Damen-Degen-Einzel, Herren-Säbel-Team, Damen-Säbel-Team, Herren-Florett-Team, Damen-Florett-Team, Herren-Degen-Team, Damen-Degen-Team",
+    "2027-07-28": "Herren-Säbel-Einzel, Damen-Säbel-Einzel, Herren-Florett-Einzel, Damen-Florett-Einzel, Herren-Degen-Einzel, Damen-Degen-Einzel, Herren-Säbel-Team, Damen-Säbel-Team, Herren-Florett-Team, Damen-Florett-Team, Herren-Degen-Team, Damen-Degen-Team"
+   },
    "status": "Keine Meldung bekannt"
   }
  ]

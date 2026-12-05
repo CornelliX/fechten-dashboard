@@ -361,7 +361,7 @@ WEAPON_DE = {"F": "Florett", "E": "Degen", "S": "Säbel"}
 
 
 def fie_program(comps, cfg, tid):
-    """Tagesprogramm eines FIE-Turniers ({Datum: "Herren-Florett-Einzel, …"}), Ellas Wettkampftage und Live-Link.
+    """Tagesprogramm eines FIE-Turniers ({Datum: "Herren-Einzel, …"}), Ellas Wettkampftage und Live-Link.
 
     Ellas Einzel-Tag ist der erste Tag ihres Einzels (wie in turniertag.py); Team-Tage zählen im Dashboard nur,
     wenn der Meldestatus "Team" oder "Mannschaft" enthält.
@@ -370,7 +370,9 @@ def fie_program(comps, cfg, tid):
     for c in sorted(comps, key=lambda c: (c["startDate"], c["isTeam"])):
         if c["category"] != cfg["category"]:
             continue
-        label = f"{'Damen' if c['gender'] == 'F' else 'Herren'}-{WEAPON_DE.get(c['weapon'], c['weapon'])}-{'Team' if c['isTeam'] else 'Einzel'}"
+        # Kurz wie "Herren-Einzel" (passt in eine Zeile); die Waffe nur, wenn sie nicht Ellas ist
+        weapon = "" if c["weapon"] == cfg["weapon"] else f"{WEAPON_DE.get(c['weapon'], c['weapon'])}-"
+        label = f"{'Damen' if c['gender'] == 'F' else 'Herren'}-{weapon}{'Team' if c['isTeam'] else 'Einzel'}"
         for d in program_days(c):
             if label not in program.setdefault(d, []):
                 program[d].append(label)

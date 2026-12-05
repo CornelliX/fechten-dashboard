@@ -156,7 +156,11 @@ details.jb > a { display: inline-block; margin: 8px 0 14px; font-size: 14px; }
 .next-meta { color: var(--muted); }
 .next-meta b { color: var(--ink); }
 .live { color: var(--accent); }
-.next-now { margin-top: 6px; font-weight: 600; font-size: 17px; }
+.next-now { margin-top: 6px; font-weight: 600; font-size: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.btn.icon { padding: 8px 10px; }
+.menu.cal-menu > summary::after { content: none; }
+.menu.cal-menu[open] > summary::after { content: none; }
+.cal-menu .menu-pop.flip { left: auto; right: 0; }
 .countdown { margin-top: 8px; font: 500 22px/1.2 "Barlow Condensed", Inter, sans-serif; font-variant-numeric: tabular-nums; }
 .countdown b { font-weight: 700; font-size: 28px; }
 .countdown .cd-lbl { font: 500 12px/1 Inter, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-right: 6px; }
@@ -504,15 +508,24 @@ function dayName(iso) {
   return 'am ' + d.toLocaleDateString('de-DE', { weekday: 'long' }) + ', ' + d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' });
 }
 
-// Statuszeile während des Turniers, z. B. "Heute Herren-Einzel, Ella ist morgen dran"
+// Statuszeile während des Turniers, eine Zeile: "Heute: Herren-Einzel. Ella startet morgen" bzw. "Ella startet heute!"
+// Maßgeblich ist der erste Tag von Ellas Einzel (FIE: ella_days, eigene Termine: erster Eintrag in "days").
 function runningText(e, ella) {
   const p = e.program && e.program[today];
-  const heute = p ? `Heute ${p}` : 'Läuft gerade';
-  if (!ella) return heute;
-  if (ella.includes(today)) return 'Heute ficht Ella!';
-  const next = ella.find(d => d > today);
-  if (next) return `${heute}, Ella ist ${dayName(next)} dran`;
-  return `${heute}, Ellas Start war ${dayName(ella[ella.length - 1])}`;
+  const start = e.source === 'FIE' ? (e.ella_days || [])[0] : ella && ella[0];
+  if (ella && start === today) return 'Ella startet heute!';
+  const heute = p ? `Heute: ${p}.` : 'Läuft gerade.';
+  if (!ella || !start || start < today) return heute;
+  const n = Math.round((Date.parse(start + 'T12:00') - Date.parse(today + 'T12:00')) / 864e5);
+  return `${heute} Ella startet ${n === 1 ? 'morgen' : `in ${n} Tagen`}`;
+}
+
+// Text in einer Zeile halten: Schrift verkleinern, bis er passt (min. 12 px)
+function fitLine(el) {
+  if (!el) return;
+  el.style.fontSize = '';
+  let size = parseFloat(getComputedStyle(el).fontSize);
+  while (el.scrollWidth > el.clientWidth && size > 12) el.style.fontSize = (size -= 0.5) + 'px';
 }
 
 // Homescreen-App auf dem iPhone: Links öffnen sonst im eingebetteten Fenster, das Cookies (z. B. die
@@ -534,7 +547,9 @@ function tickCountdown(start) {
 }
 
 function renderNext(s) {
-  const cal = `<details class="menu"><summary class="btn ghost">Kalender-Optionen</summary>
+  const cal = `<details class="menu cal-menu"><summary class="btn ghost icon" aria-label="Kalender-Optionen" title="Kalender-Optionen">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="4.5" width="18" height="16.5" rx="2"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg></summary>
     <div class="menu-pop"><a href="${esc(calWebcal)}">Termine im Kalender abonnieren</a>
       <button type="button" id="cal-copy">Kalender-Link kopieren</button></div></details>`;
   const e = s.events.find(e => String(e.end || e.date) >= today && !/Nicht relevant/.test(e.status || ''));
@@ -559,9 +574,16 @@ function renderNext(s) {
       <div class="actions">${running ? `<a class="btn" href="${live}">Live-Ergebnisse</a>` : ''}
         ${safeUrl(e.url) ? `<a class="btn ghost" href="${inSafari(safeUrl(e.url))}">Details</a>` : ''}${cal}</div>`;
     if (countdown) tickCountdown(start);
+    if (running) { const el = $('#next .next-now'); fitLine(el); addEventListener('resize', () => fitLine(el)); }
   }
   // Menü schließen bei Klick daneben oder Esc
   const menu = $('#next details.menu');
+  // Popup nicht über den Rand hinaus: bei Bedarf rechtsbündig am Icon ausrichten
+  menu.addEventListener('toggle', () => {
+    const pop = menu.querySelector('.menu-pop');
+    pop.classList.remove('flip');
+    if (menu.open && pop.getBoundingClientRect().right > document.documentElement.clientWidth - 8) pop.classList.add('flip');
+  });
   document.addEventListener('click', ev => { if (menu.open && !menu.contains(ev.target)) menu.open = false; });
   document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); } });
   $('#cal-copy').addEventListener('click', async ev => {

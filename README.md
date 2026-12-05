@@ -52,7 +52,8 @@ Nur Python-Standardbibliothek, nichts zu installieren.
 ## Karte „Nächstes Turnier“
 
 - Ab 7 Tagen vor Turnierbeginn läuft ein Countdown (Tage, Stunden, Minuten; Ziel: `date` plus optional `start`, sonst Tagesbeginn). Liegt Ellas erster Wettkampftag später als der Turnierbeginn, steht darunter „Ella ficht am …“.
-- Während des Turniers steht dort statt „läuft gerade“, was heute läuft und wann Ella dran ist, z. B. „Heute Herren-Einzel, Ella ist morgen dran“ oder „Heute ficht Ella!“. Quelle: `days`/`program` aus `manual.json`, bei FIE-Turnieren automatisch aus dem FIE-Wettkampfplan (`program`, `ella_days`, `team_days`; Team-Tage nur mit „Team“/„Mannschaft“ im Status).
+- Während des Turniers steht dort statt „läuft gerade“, in einer Zeile, was heute läuft und wann Ellas Einzel beginnt: „Heute: Herren-Einzel. Ella startet morgen“ (bzw. „in X Tagen“), am Starttag nur „Ella startet heute!“. Wird es eng, verkleinert sich die Schrift. Quelle: `days`/`program` aus `manual.json`, bei FIE-Turnieren automatisch aus dem FIE-Wettkampfplan (`program`, `ella_days`, `team_days`; Team-Tage nur mit „Team“/„Mannschaft“ im Status).
+- Die Kalender-Optionen stecken hinter dem Kalender-Symbol.
 - „Live-Ergebnisse“ führt zu `live` (national: Fencing Worldwide, FIE: Live-Seite von Ellas Einzel), „Details“ zu `url`.
 
 ## Turnier-Tag-Mail

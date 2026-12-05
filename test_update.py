@@ -256,8 +256,8 @@ from update import fie_program
 pg = fie_program(comps["events"] + [dict(comps["events"][0], category="J", competitionId=1)], cfg, 131)
 assert pg["ella_days"] == ["2026-12-11"] and pg["team_days"] == ["2026-12-13"], pg
 assert pg["live"] == "https://fie.org/tournaments/2027/131/event/118", pg
-assert pg["program"] == {"2026-12-10": "Herren-Florett-Einzel", "2026-12-11": "Herren-Florett-Einzel, Damen-Florett-Einzel",
-                         "2026-12-12": "Herren-Florett-Einzel, Damen-Florett-Einzel", "2026-12-13": "Damen-Florett-Team"}, pg
+assert pg["program"] == {"2026-12-10": "Herren-Einzel", "2026-12-11": "Herren-Einzel, Damen-Einzel",
+                         "2026-12-12": "Herren-Einzel, Damen-Einzel", "2026-12-13": "Damen-Team"}, pg
 assert fie_program([], cfg, 131) == {}
 
 # 10. Jahresbilanz: nur Gefechte des Jahres, höchster Sieg nach Differenz (dann Treffer), Einzel national/international getrennt, Team 1-3

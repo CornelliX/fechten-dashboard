@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T12:41+00:00",
+ "updated": "2026-12-05T13:03+00:00",
  "name": "Ella Gamke",
  "fie_id": 60886,
  "errors": [],
@@ -3017,6 +3017,8 @@
     "2026-12-06": "Damen-Einzel"
    },
    "live": "https://www.fencingworldwide.com/de/34853-2026/tournament/",
+   "venue": "Sporthalle Brandberge, Kreuzvorwerk, Halle (Saale)",
+   "start": "09:00",
    "key": "m-2026-12-05-21. Händel-Cup (DFB-Qualifikation)",
    "source": "Ophardt (manuell)"
   },

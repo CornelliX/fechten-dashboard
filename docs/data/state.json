@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T12:32+00:00",
+ "updated": "2026-12-05T12:41+00:00",
  "name": "Ella Gamke",
  "fie_id": 60886,
  "errors": [],
@@ -3033,18 +3033,21 @@
    "url": "https://fie.org/tournaments/2027/131",
    "source": "FIE",
    "ella_days": [
-    "2026-12-11"
+    "2026-12-11",
+    "2026-12-12"
    ],
    "live": "https://fie.org/tournaments/2027/131/event/118",
    "team_days": [
     "2026-12-13"
    ],
+   "team_url": "https://fie.org/tournaments/2027/131/event/755",
    "program": {
     "2026-12-10": "Herren-Einzel",
     "2026-12-11": "Herren-Einzel, Damen-Einzel",
     "2026-12-12": "Herren-Einzel, Damen-Einzel",
     "2026-12-13": "Herren-Team, Damen-Team"
    },
+   "team_entered": false,
    "status": "Gemeldet (FIE)"
   },
   {
@@ -3060,12 +3063,14 @@
    "url": "https://fie.org/tournaments/2027/171",
    "source": "FIE",
    "ella_days": [
-    "2027-01-15"
+    "2027-01-15",
+    "2027-01-16"
    ],
    "live": "https://fie.org/tournaments/2027/171/event/125",
    "team_days": [
     "2027-01-17"
    ],
+   "team_url": "https://fie.org/tournaments/2027/171/event/492",
    "program": {
     "2027-01-15": "Damen-Einzel",
     "2027-01-16": "Damen-Einzel",
@@ -3086,7 +3091,9 @@
    "url": "https://fie.org/tournaments/2027/155",
    "source": "FIE",
    "ella_days": [
-    "2027-02-26"
+    "2027-02-26",
+    "2027-02-27",
+    "2027-02-28"
    ],
    "live": "https://fie.org/tournaments/2027/155/event/458",
    "program": {
@@ -3109,12 +3116,15 @@
    "url": "https://fie.org/tournaments/2027/156",
    "source": "FIE",
    "ella_days": [
-    "2027-03-11"
+    "2027-03-11",
+    "2027-03-12",
+    "2027-03-13"
    ],
    "live": "https://fie.org/tournaments/2027/156/event/122",
    "team_days": [
     "2027-03-14"
    ],
+   "team_url": "https://fie.org/tournaments/2027/156/event/201",
    "program": {
     "2027-03-11": "Herren-Einzel, Damen-Einzel",
     "2027-03-12": "Herren-Einzel, Damen-Einzel",
@@ -3136,7 +3146,9 @@
    "url": "https://fie.org/tournaments/2027/160",
    "source": "FIE",
    "ella_days": [
-    "2027-03-26"
+    "2027-03-26",
+    "2027-03-27",
+    "2027-03-28"
    ],
    "live": "https://fie.org/tournaments/2027/160/event/121",
    "program": {
@@ -3169,7 +3181,9 @@
    "url": "https://fie.org/tournaments/2027/163",
    "source": "FIE",
    "ella_days": [
-    "2027-05-07"
+    "2027-05-07",
+    "2027-05-08",
+    "2027-05-09"
    ],
    "live": "https://fie.org/tournaments/2027/163/event/457",
    "program": {
@@ -3192,7 +3206,18 @@
    "url": "https://fie.org/tournaments/2027/165",
    "source": "FIE",
    "ella_days": [
-    "2027-05-29"
+    "2027-05-29",
+    "2027-05-30",
+    "2027-05-31",
+    "2027-06-01",
+    "2027-06-02",
+    "2027-06-03",
+    "2027-06-04",
+    "2027-06-05",
+    "2027-06-06",
+    "2027-06-07",
+    "2027-06-08",
+    "2027-06-09"
    ],
    "live": "https://fie.org/tournaments/2027/165/event/740",
    "team_days": [
@@ -3209,6 +3234,7 @@
     "2027-06-08",
     "2027-06-09"
    ],
+   "team_url": "https://fie.org/tournaments/2027/165/event/746",
    "program": {
     "2027-05-29": "Herren-Säbel-Einzel, Damen-Säbel-Einzel, Herren-Einzel, Damen-Einzel, Herren-Degen-Einzel, Damen-Degen-Einzel, Herren-Säbel-Team, Damen-Säbel-Team, Herren-Team, Damen-Team, Herren-Degen-Team, Damen-Degen-Team",
     "2027-05-30": "Herren-Säbel-Einzel, Damen-Säbel-Einzel, Herren-Einzel, Damen-Einzel, Herren-Degen-Einzel, Damen-Degen-Einzel, Herren-Säbel-Team, Damen-Säbel-Team, Herren-Team, Damen-Team, Herren-Degen-Team, Damen-Degen-Team",
@@ -3238,7 +3264,15 @@
    "url": "https://fie.org/tournaments/2027/169",
    "source": "FIE",
    "ella_days": [
-    "2027-07-20"
+    "2027-07-20",
+    "2027-07-21",
+    "2027-07-22",
+    "2027-07-23",
+    "2027-07-24",
+    "2027-07-25",
+    "2027-07-26",
+    "2027-07-27",
+    "2027-07-28"
    ],
    "live": "https://fie.org/tournaments/2027/169/event/243",
    "team_days": [
@@ -3252,6 +3286,7 @@
     "2027-07-27",
     "2027-07-28"
    ],
+   "team_url": "https://fie.org/tournaments/2027/169/event/249",
    "program": {
     "2027-07-20": "Herren-Säbel-Einzel, Damen-Säbel-Einzel, Herren-Einzel, Damen-Einzel, Herren-Degen-Einzel, Damen-Degen-Einzel, Herren-Säbel-Team, Damen-Säbel-Team, Herren-Team, Damen-Team, Herren-Degen-Team, Damen-Degen-Team",
     "2027-07-21": "Herren-Säbel-Einzel, Damen-Säbel-Einzel, Herren-Einzel, Damen-Einzel, Herren-Degen-Einzel, Damen-Degen-Einzel, Herren-Säbel-Team, Damen-Säbel-Team, Herren-Team, Damen-Team, Herren-Degen-Team, Damen-Degen-Team",

@@ -288,6 +288,12 @@ assert qualified('<a href="/athletes/12590">A</a><a href="/athletes/60886">G</a>
 assert qualified('<a href="/athletes/12590">A</a>', 60886) is False
 assert qualified('<h1>Tableau</h1>', 60886) is None
 
+# 9f. Startzeiten je Tag in deutscher Zeit (Ortszeit + Zeitzone → Europe/Berlin)
+from update import german_times
+assert german_times({"tz": "Asia/Shanghai", "2026-12-11": "09:00"}) == {"2026-12-11": "2026-12-11T02:00"}
+assert german_times({"2026-12-05": "9:00", "kaputt": "x"}) == {"2026-12-05": "2026-12-05T09:00"}
+assert german_times({"tz": "America/New_York", "2026-12-11": "19:00"}) == {"2026-12-11": "2026-12-12T01:00"}
+
 # 10. Jahresbilanz: nur Gefechte des Jahres, höchster Sieg nach Differenz (dann Treffer), Einzel national/international getrennt, Team 1-3
 from jahresbilanz import bilanz
 b = lambda d, w, sc, ev="Weltcup X": {"date": d, "win": w, "score": sc, "event": ev}

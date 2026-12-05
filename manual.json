@@ -74,6 +74,9 @@
     "171": "Voranmeldung (Ophardt)",
     "156": "Nicht gemeldet"
   },
+  "fie_times": {
+    "_hinweis": "FIE-Turnier-ID → Startzeiten je Tag in ORTSZEIT plus Zeitzone, z. B. {\"tz\": \"Asia/Shanghai\", \"2026-12-11\": \"09:00\"}. Das Update rechnet in deutsche Zeit um. Nationale Turniere: \"times\" im Event (deutsche Zeit)."
+  },
   "fie_team": {
     "_hinweis": "FIE-Turnier-ID → Team, für das Ella im Team-Wettbewerb gemeldet ist (z. B. \"Deutschland\"). Dann zeigt das Dashboard an den Team-Tagen 'Ella startet heute im Team …'."
   },
@@ -94,7 +97,8 @@
       },
       "live": "https://www.fencingworldwide.com/de/34853-2026/tournament/",
       "venue": "Sporthalle Brandberge, Kreuzvorwerk, 06122 Halle (Saale)",
-      "start": "09:00"
+      "start": "09:00",
+      "times": {"2026-12-05": "09:00", "2026-12-06": "09:00"}
     },
     {
       "date": "2027-04-03",

@@ -522,24 +522,32 @@ function dayName(iso) {
 // Statuszeile während des Turniers, eine Zeile. Sagt immer, ob Ella heute ficht:
 // "Ella startet heute!" · "Ella startet heute im Team!" · "Heute: Herren-Einzel. Ella startet morgen"
 // "Heute: Damen-Einzel. Noch offen, ob Ella sich qualifiziert hat" · "Heute: Damen-Team. Ella nicht dabei"
+// Startzeit eines Turniertags in deutscher Zeit (e.times: {Turniertag: "JJJJ-MM-TTTHH:MM"}), z. B. " um 9 Uhr"
+function startAt(e, day, word = 'um') {
+  const t = e.times && e.times[day];
+  if (!/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(t || '')) return '';
+  const [d, hm] = t.split('T'), [hh, mm] = hm.split(':');
+  return ` ${word} ${+hh}${mm !== '00' ? ':' + mm : ''} Uhr${d !== day ? ` (${d.slice(8)}.${d.slice(5, 7)}.)` : ''}`;
+}
+
 function runningText(e) {
   const plan = ellaPlan(e);
   const p = e.program && e.program[today];
-  const heute = p ? `Heute: ${p}.` : 'Läuft gerade.';
+  const heute = p ? `Heute: ${p}${startAt(e, today, 'ab')}.` : 'Läuft gerade.';
   if (!plan) return heute;
   const einzelStart = plan.einzel[0], teamToday = plan.team.includes(today);
   const teamName = e.team && typeof e.team === 'string' ? ` ${e.team}` : '';
-  if (einzelStart === today && teamToday) return 'Ella startet heute im Einzel und im Team!';
-  if (einzelStart === today) return 'Ella startet heute!';
-  if (teamToday) return `Ella startet heute im Team${teamName}!`;
+  if (einzelStart === today && teamToday) return `Ella startet heute${startAt(e, today)} im Einzel und im Team!`;
+  if (einzelStart === today) return `Ella startet heute${startAt(e, today)}!`;
+  if (teamToday) return `Ella startet heute im Team${teamName}${startAt(e, today)}!`;
   const next = [[einzelStart, ''], [plan.team[0], ' im Team']].filter(([d]) => d && d > today).sort()[0];
   const when = next && (n => n === 1 ? 'morgen' : `in ${n} Tagen`)(Math.round((Date.parse(next[0] + 'T12:00') - Date.parse(today + 'T12:00')) / 864e5));
   if (plan.einzel.includes(today)) {  // weiterer Tag ihres Einzels: dabei nur, wenn sie sich qualifiziert hat
-    if (e.qualified === true) return teamToday ? 'Ella startet heute im Einzel und im Team!' : 'Ella startet heute!';
+    if (e.qualified === true) return `Ella startet heute${startAt(e, today)}${teamToday ? ' im Einzel und im Team' : ''}!`;
     if (e.qualified === false) return `Ella hat sich für heute nicht qualifiziert${next ? `, ${when}${next[1]}` : ''}`;
     return `${heute} Noch offen, ob Ella sich qualifiziert hat`;
   }
-  if (next) return `${heute} Ella startet ${when}${next[1]}`;
+  if (next) return `${heute} Ella startet ${when}${next[1]}${startAt(e, next[0])}`;
   if (teamOpen(e) && (e.team_days || []).includes(today)) return `${heute} Ellas Team-Meldung offen`;
   return `${heute} Ella nicht dabei`;
 }
@@ -589,9 +597,10 @@ function renderNext(s) {
     const teamHint = days <= 7 && teamOpen(e) && String(e.team_days.at(-1)) >= today && safeUrl(e.team_url)
       ? `<div class="sub">Team: noch keine Teamliste für Ellas Nation. <a href="${inSafari(safeUrl(e.team_url))}">Team-Meldungen ansehen</a></div>` : '';
     // Countdown ab 7 Tagen vor Turnierbeginn; Uhrzeit aus "start" (HH:MM), sonst Tagesbeginn
-    const start = new Date(`${e.date}T${/^\d\d:\d\d$/.test(e.start || '') ? e.start : '00:00'}`);
+    const t0 = startAt(e, e.date) && e.times[e.date];  // Startzeit des ersten Tages (deutsche Zeit), sonst "start"
+    const start = new Date(t0 || `${e.date}T${/^\d\d:\d\d$/.test(e.start || '') ? e.start : '00:00'}`);
     const countdown = !running && days <= 7 ? `<div class="countdown" id="countdown" aria-live="off"></div>` : '';
-    const ellaNote = !running && ella && ella.length && ella[0] !== e.date ? `<div class="sub">Ella ficht ${esc(dayName(ella[0]))}</div>` : '';
+    const ellaNote = !running && ella && ella.length && (ella[0] !== e.date || startAt(e, ella[0])) ? `<div class="sub">Ella ficht ${esc(dayName(ella[0]) + startAt(e, ella[0]))}</div>` : '';
     const live = inSafari(safeUrl(e.live) || 'https://www.fencingtimelive.com/');
     // Route per Auto vom aktuellen Standort (ohne origin nimmt Google Maps den Standort)
     const maps = e.venue ? `<a class="btn ghost icon" aria-label="Route mit Google Maps" title="Route: ${esc(e.venue)}" target="_blank" rel="noopener"

@@ -407,6 +407,25 @@ def qualified(tableau_html, fid):
     return (str(int(fid)) in ids) if ids else None
 
 
+BERLIN = "Europe/Berlin"
+
+
+def german_times(times):
+    """Startzeiten je Turniertag ({"tz": Ortszeitzone, "2026-12-11": "09:00"}) → deutsche Zeit {Turniertag: "JJJJ-MM-TTTHH:MM"}.
+
+    Der Schlüssel bleibt der Turniertag vor Ort; das Datum im Wert zeigt, ob es in Deutschland schon/noch ein anderer Tag ist.
+    """
+    from zoneinfo import ZoneInfo
+    tz = ZoneInfo(times.get("tz") or BERLIN)
+    out = {}
+    for day, hm in times.items():
+        if day == "tz" or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", day) or not re.fullmatch(r"\d{1,2}:\d{2}", str(hm)):
+            continue
+        local = datetime.fromisoformat(f"{day}T{int(hm.split(':')[0]):02d}:{hm.split(':')[1]}").replace(tzinfo=tz)
+        out[day] = local.astimezone(ZoneInfo(BERLIN)).strftime("%Y-%m-%dT%H:%M")
+    return out
+
+
 COUNTRY_DE = {"GER": "Deutschland"}
 
 
@@ -498,9 +517,13 @@ def build_state(cfg, manual, old, today, fetchers=None):
 
     fie_events = events if events is not None else [e for e in old.get("events", []) if e.get("source") == "FIE"]
     fie_team = manual.get("fie_team", {})  # FIE-Turnier-ID → Team, für das Ella gemeldet ist (z. B. "Deutschland")
-    all_events = [dict(e, status=event_status(e, manual), **({"team": fie_team[str(e["fie_id"])]} if fie_team.get(str(e["fie_id"])) else {}))
+    fie_times = manual.get("fie_times", {})  # FIE-Turnier-ID → {"tz": Ortszeitzone, Datum: "HH:MM" Ortszeit}
+    all_events = [dict(e, status=event_status(e, manual), **({"team": fie_team[str(e["fie_id"])]} if fie_team.get(str(e["fie_id"])) else {}),
+                       **({"times": german_times(fie_times[str(e["fie_id"])])} if isinstance(fie_times.get(str(e["fie_id"])), dict) else {}))
                   for e in fie_events]
-    all_events += [dict(m, key=f"m-{m['date']}-{m['name']}", source="Ophardt (manuell)") for m in manual.get("events", [])]
+    all_events += [dict(m, key=f"m-{m['date']}-{m['name']}", source="Ophardt (manuell)",
+                        **({"times": german_times(dict(m["times"], tz=m.get("tz", BERLIN)))} if isinstance(m.get("times"), dict) else {}))
+                   for m in manual.get("events", [])]
 
     dfb = manual.get("dfb", {})
     # Vorheriger Stand je Rangliste: wird bei jeder Platz-/Punkteänderung durch den alten Stand ersetzt

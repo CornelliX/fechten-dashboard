@@ -520,7 +520,7 @@ function dayName(iso) {
 
 // Statuszeile während des Turniers, eine Zeile. Sagt immer, ob Ella heute ficht:
 // "Ella startet heute!" · "Ella startet heute im Team!" · "Heute: Herren-Einzel. Ella startet morgen"
-// "Heute: Damen-Einzel. Ella nur bei Quali dabei, morgen im Team" · "Heute: Damen-Team. Ella nicht dabei"
+// "Heute: Damen-Einzel. Noch offen, ob Ella sich qualifiziert hat" · "Heute: Damen-Team. Ella nicht dabei"
 function runningText(e) {
   const plan = ellaPlan(e);
   const p = e.program && e.program[today];
@@ -536,7 +536,7 @@ function runningText(e) {
   if (plan.einzel.includes(today)) {  // weiterer Tag ihres Einzels: dabei nur, wenn sie sich qualifiziert hat
     if (e.qualified === true) return teamToday ? 'Ella startet heute im Einzel und im Team!' : 'Ella startet heute!';
     if (e.qualified === false) return `Ella hat sich für heute nicht qualifiziert${next ? `, ${when}${next[1]}` : ''}`;
-    return `${heute} Ella nur bei Quali dabei${next ? `, ${when}${next[1]}` : ''}`;
+    return `${heute} Noch offen, ob Ella sich qualifiziert hat`;
   }
   if (next) return `${heute} Ella startet ${when}${next[1]}`;
   if (teamOpen(e) && (e.team_days || []).includes(today)) return `${heute} Ellas Team-Meldung offen`;

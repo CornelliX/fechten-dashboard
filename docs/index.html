@@ -490,12 +490,12 @@ function ellaDays(e) {
   return d.length ? [...new Set(d)].sort() : null;
 }
 
-// Ellas Starts: einzel = Tage des Einzels (erster = Start), team = Team-Tage (nur wenn sie fürs Team gemeldet ist:
-// eigene Termine mit "team_days", FIE mit "team" aus manual.json "fie_team" oder "Team"/"Mannschaft" im Status).
+// Ellas Starts: einzel = Tage ihres Einzels (erster = Start, weitere nur nach Qualifikation), team = Team-Tage, nur wenn
+// sie fürs Team gemeldet ist: eigene Termine mit "team_days", FIE laut Teamliste (team_entered), "fie_team" oder Status.
 function ellaPlan(e) {
   const st = String(e.status || '');
   if (!(e.entered || /^Gemeldet/.test(st))) return null;
-  const inTeam = !!e.team || /Team|Mannschaft/.test(st);
+  const inTeam = !!e.team || e.team_entered === true || /Team|Mannschaft/.test(st);
   if (e.source === 'FIE') return { einzel: e.ella_days || [], team: inTeam ? e.team_days || [] : [] };
   let einzel = Array.isArray(e.days) && e.days.length ? [...e.days].sort() : [];
   if (!einzel.length && !(e.team_days || []).length)
@@ -503,6 +503,9 @@ function ellaPlan(e) {
       einzel.push(d.toLocaleDateString('sv-SE'));
   return { einzel, team: [...(e.team_days || [])].sort() };
 }
+
+// Team-Meldung offen: FIE-Turnier mit Team-Wettbewerb, aber keine Teamliste ihrer Nation und nichts von Hand eingetragen
+const teamOpen = e => e.source === 'FIE' && (e.team_days || []).length && e.team_entered == null && !e.team && !/Team|Mannschaft/.test(e.status || '');
 
 // "morgen", "übermorgen", "am Sonntag, 06.12."; Vergangenheit: "gestern", "am Samstag, 05.12."
 function dayName(iso) {
@@ -515,8 +518,9 @@ function dayName(iso) {
   return 'am ' + d.toLocaleDateString('de-DE', { weekday: 'long' }) + ', ' + d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' });
 }
 
-// Statuszeile während des Turniers, eine Zeile: "Heute: Herren-Einzel. Ella startet morgen" bzw. "Ella startet heute!",
-// mit Team-Meldung auch "Ella startet heute im Team!" / "… Ella startet morgen im Team".
+// Statuszeile während des Turniers, eine Zeile. Sagt immer, ob Ella heute ficht:
+// "Ella startet heute!" · "Ella startet heute im Team!" · "Heute: Herren-Einzel. Ella startet morgen"
+// "Heute: Damen-Einzel. Ella nur bei Quali dabei, morgen im Team" · "Heute: Damen-Team. Ella nicht dabei"
 function runningText(e) {
   const plan = ellaPlan(e);
   const p = e.program && e.program[today];
@@ -528,9 +532,12 @@ function runningText(e) {
   if (einzelStart === today) return 'Ella startet heute!';
   if (teamToday) return `Ella startet heute im Team${teamName}!`;
   const next = [[einzelStart, ''], [plan.team[0], ' im Team']].filter(([d]) => d && d > today).sort()[0];
-  if (!next) return heute;
-  const n = Math.round((Date.parse(next[0] + 'T12:00') - Date.parse(today + 'T12:00')) / 864e5);
-  return `${heute} Ella startet ${n === 1 ? 'morgen' : `in ${n} Tagen`}${next[1]}`;
+  const when = next && (n => n === 1 ? 'morgen' : `in ${n} Tagen`)(Math.round((Date.parse(next[0] + 'T12:00') - Date.parse(today + 'T12:00')) / 864e5));
+  if (plan.einzel.includes(today))  // weiterer Tag ihres Einzels: dabei nur, wenn sie sich qualifiziert hat
+    return `${heute} Ella nur bei Quali dabei${next ? `, ${when}${next[1]}` : ''}`;
+  if (next) return `${heute} Ella startet ${when}${next[1]}`;
+  if (teamOpen(e) && (e.team_days || []).includes(today)) return `${heute} Ellas Team-Meldung offen`;
+  return `${heute} Ella nicht dabei`;
 }
 
 // Text in einer Zeile halten: Schrift verkleinern, bis er passt (min. 12 px)
@@ -574,6 +581,9 @@ function renderNext(s) {
     const ella = ellaDays(e);
     const when = running ? '' : ` · <b>${days === 1 ? 'morgen' : `in ${days} Tagen`}</b>`;
     const now = running ? `<div class="next-now live">${esc(runningText(e))}</div>` : '';
+    // Team-Meldung noch offen: Hinweis mit Link zur Team-Meldeseite (ab 7 Tagen vorher und während des Turniers)
+    const teamHint = days <= 7 && teamOpen(e) && String(e.team_days.at(-1)) >= today && safeUrl(e.team_url)
+      ? `<div class="sub">Team: noch keine Teamliste für Ellas Nation. <a href="${inSafari(safeUrl(e.team_url))}">Team-Meldungen ansehen</a></div>` : '';
     // Countdown ab 7 Tagen vor Turnierbeginn; Uhrzeit aus "start" (HH:MM), sonst Tagesbeginn
     const start = new Date(`${e.date}T${/^\d\d:\d\d$/.test(e.start || '') ? e.start : '00:00'}`);
     const countdown = !running && days <= 7 ? `<div class="countdown" id="countdown" aria-live="off"></div>` : '';
@@ -582,7 +592,7 @@ function renderNext(s) {
     $('#next').innerHTML = `<div class="lbl">Nächstes Turnier</div>
       <div class="next-title">${esc(e.name)}</div>
       <div class="next-meta">${range(e.date, e.end).replace('<br>', ' ')}${e.city ? ' · ' + esc(e.city) : ''}${when}</div>
-      ${now}${countdown}${ellaNote}
+      ${now}${countdown}${ellaNote}${teamHint}
       <div style="margin-top:8px">${badge(e.status)}</div>
       <div class="actions">${running ? `<a class="btn" href="${live}">Live-Ergebnisse</a>` : ''}
         ${safeUrl(e.url) ? `<a class="btn ghost" href="${inSafari(safeUrl(e.url))}">Details</a>` : ''}${cal}</div>`;

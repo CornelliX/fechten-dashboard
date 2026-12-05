@@ -43,7 +43,8 @@ def todays_bouts(state, cfg, today, fetch=lambda tid: json.loads(get(f"{FIE}/api
             if today in team_days:
                 out.append((e["name"], "Team", link))
             continue
-        team = bool(e.get("team")) or any(w in status for w in ("Team", "Mannschaft"))
+        # Team-Tag nur, wenn Ella fürs Team gemeldet ist (FIE-Teamliste, fie_team oder Status)
+        team = bool(e.get("team") or e.get("team_entered")) or any(w in status for w in ("Team", "Mannschaft"))
         tid = int(e["fie_id"])  # nur numerische IDs in URLs
         for c in fetch(tid).get("events", []):
             if (c["weapon"], c["gender"], c["category"]) != (cfg["weapon"], cfg["gender"], cfg["category"]):

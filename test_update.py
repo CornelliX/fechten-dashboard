@@ -254,7 +254,8 @@ assert "Let's go, Ella!" in turniertag.message(tb("2026-12-11"))
 # 9b. Tagesprogramm eines FIE-Turniers: Labels pro Tag, Ellas Einzel-Tag (erster Tag), Team-Tage, Live-Link zum Einzel
 from update import fie_program
 pg = fie_program(comps["events"] + [dict(comps["events"][0], category="J", competitionId=1)], cfg, 131)
-assert pg["ella_days"] == ["2026-12-11"] and pg["team_days"] == ["2026-12-13"], pg
+assert pg["ella_days"] == ["2026-12-11", "2026-12-12"] and pg["team_days"] == ["2026-12-13"], pg
+assert pg["team_url"] == "https://fie.org/tournaments/2027/131/event/755", pg
 assert pg["live"] == "https://fie.org/tournaments/2027/131/event/118", pg
 assert pg["program"] == {"2026-12-10": "Herren-Einzel", "2026-12-11": "Herren-Einzel, Damen-Einzel",
                          "2026-12-12": "Herren-Einzel, Damen-Einzel", "2026-12-13": "Damen-Team"}, pg
@@ -269,6 +270,17 @@ assert tb("2026-12-13", tt) == [("Weltcup Shanghai", "Team", "https://fie.org/to
 ft = build(dict(MANUAL, fie_team={"131": "Deutschland"}), {}, fake())
 assert next(e for e in ft["events"] if e["key"] == "fie-131")["team"] == "Deutschland"
 assert "team" not in next(e for e in a["events"] if e["key"] == "fie-131")
+
+# 9d. Team-Check über die FIE-Teamlisten (Typ "E"): drin / Nation gemeldet, Ella nicht / noch keine Liste
+from update import team_check
+me = {"countryCode": "GER", "country": "GERMANY"}
+f_ = lambda cc="GER", g="F", i=2: {"fencer": {"id": i, "countryCode": cc, "gender": g, "weapon": "F"}}
+cfg1 = dict(CFG, fie_id=1)
+assert team_check(lambda q: [f_(i=1)], cfg1, me) == {"team_entered": True, "team": "Deutschland"}
+assert team_check(lambda q: [] if q == "X" else [f_(), f_(g="M")], cfg1, me) == {"team_entered": False}
+assert team_check(lambda q: [] if q == "X" else [f_(cc="AUT"), f_(g="M")], cfg1, me) == {"team_entered": None}
+assert tb("2026-12-13", {"events": [dict(fie_ev, team_entered=True)]})[0][1] == "Team"
+assert tb("2026-12-13", {"events": [dict(fie_ev, team_entered=False)]}) == []
 
 # 10. Jahresbilanz: nur Gefechte des Jahres, höchster Sieg nach Differenz (dann Treffer), Einzel national/international getrennt, Team 1-3
 from jahresbilanz import bilanz

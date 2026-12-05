@@ -353,6 +353,13 @@ def fetch_events(cfg):
             ev.update(fie_program(json.loads(get(f"{FIE}/api/fie/tournaments/{int(t['id'])}")).get("events", []), cfg, t["id"]))
         except Exception:
             pass
+        me = next((e["fencer"] for e in entries if e["fencer"]["id"] == cfg["fie_id"]), None)
+        if ev.get("team_days") and me and start <= date.today() + timedelta(days=45):
+            try:  # Team-Meldung: Ella in der Teamliste ihrer Nation? (nur für nahe Turniere, spart Abrufe)
+                ev.update(team_check(lambda search: json.loads(get(f"{FIE}/api/fie/tournaments/{int(t['id'])}/event-entries?"
+                    + urllib.parse.urlencode({"page": 1, "pageSize": 50, "search": search, "type": "E"}))).get("entries", []), cfg, me))
+            except Exception:
+                pass
         events.append(ev)
     return events
 
@@ -363,8 +370,8 @@ WEAPON_DE = {"F": "Florett", "E": "Degen", "S": "Säbel"}
 def fie_program(comps, cfg, tid):
     """Tagesprogramm eines FIE-Turniers ({Datum: "Herren-Einzel, …"}), Ellas Wettkampftage und Live-Link.
 
-    Ellas Einzel-Tag ist der erste Tag ihres Einzels (wie in turniertag.py); Team-Tage zählen im Dashboard nur,
-    wenn der Meldestatus "Team" oder "Mannschaft" enthält.
+    ella_days sind alle Tage ihres Einzels (am ersten startet sie, an den weiteren nur nach Qualifikation).
+    Team-Tage zählen im Dashboard nur, wenn sie fürs Team gemeldet ist (team_entered, fie_team oder Status).
     """
     program, out = {}, {}
     for c in sorted(comps, key=lambda c: (c["startDate"], c["isTeam"])):
@@ -379,12 +386,25 @@ def fie_program(comps, cfg, tid):
         if (c["weapon"], c["gender"]) == (cfg["weapon"], cfg["gender"]):
             if c["isTeam"]:
                 out["team_days"] = program_days(c)
+                out["team_url"] = f"{FIE}/tournaments/{int(c['season'])}/{int(tid)}/event/{int(c['competitionId'])}"
             else:
-                out["ella_days"] = [c["startDate"]]
+                out["ella_days"] = program_days(c)  # erster Tag = Start, weitere Tage nur nach Qualifikation
                 out["live"] = f"{FIE}/tournaments/{int(c['season'])}/{int(tid)}/event/{int(c['competitionId'])}"
     if program:
         out["program"] = {k: ", ".join(v) for k, v in sorted(program.items())}
     return out
+
+
+COUNTRY_DE = {"GER": "Deutschland"}
+
+
+def team_check(entries_for, cfg, me):
+    """FIE-Teammeldung (Einträge vom Typ "E"): team_entered True/False, None = für ihre Nation noch keine Teamliste."""
+    if any(e["fencer"]["id"] == cfg["fie_id"] for e in entries_for(cfg["fie_search"])):
+        return {"team_entered": True, "team": COUNTRY_DE.get(me["countryCode"], me["country"].title())}
+    mates = [e for e in entries_for(me["country"]) if e["fencer"]["countryCode"] == me["countryCode"]
+             and e["fencer"]["gender"] == cfg["gender"] and e["fencer"]["weapon"] == cfg["weapon"]]
+    return {"team_entered": False if mates else None}
 
 
 def program_days(c):

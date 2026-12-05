@@ -251,6 +251,15 @@ team = {"events": [dict(fie_ev, status="Gemeldet (Einzel + Team)")]}
 assert tb("2026-12-13", team) == [("Weltcup Shanghai", "Team", "https://fie.org/tournaments/2027/131/event/755")]
 assert "Let's go, Ella!" in turniertag.message(tb("2026-12-11"))
 
+# 9b. Tagesprogramm eines FIE-Turniers: Labels pro Tag, Ellas Einzel-Tag (erster Tag), Team-Tage, Live-Link zum Einzel
+from update import fie_program
+pg = fie_program(comps["events"] + [dict(comps["events"][0], category="J", competitionId=1)], cfg, 131)
+assert pg["ella_days"] == ["2026-12-11"] and pg["team_days"] == ["2026-12-13"], pg
+assert pg["live"] == "https://fie.org/tournaments/2027/131/event/118", pg
+assert pg["program"] == {"2026-12-10": "Herren-Florett-Einzel", "2026-12-11": "Herren-Florett-Einzel, Damen-Florett-Einzel",
+                         "2026-12-12": "Herren-Florett-Einzel, Damen-Florett-Einzel", "2026-12-13": "Damen-Florett-Team"}, pg
+assert fie_program([], cfg, 131) == {}
+
 # 10. Jahresbilanz: nur Gefechte des Jahres, höchster Sieg nach Differenz (dann Treffer), Einzel national/international getrennt, Team 1-3
 from jahresbilanz import bilanz
 b = lambda d, w, sc, ev="Weltcup X": {"date": d, "win": w, "score": sc, "event": ev}

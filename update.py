@@ -345,11 +345,49 @@ def fetch_events(cfg):
         q = urllib.parse.urlencode({"page": 1, "pageSize": 24, "search": cfg["fie_search"], "type": "I"})
         entries = json.loads(get(f"{FIE}/api/fie/tournaments/{t['id']}/event-entries?{q}")).get("entries", [])
         start = date.fromisoformat(t["startDate"])
-        events.append({"key": f"fie-{t['id']}", "fie_id": t["id"], "date": t["startDate"], "end": t["endDate"],
-                       "name": f"{event_de(t['type'])} {t['startDate'][:4] if t['city'] in ('', 'TBD') else t['city']}", "city": t["city"], "country": t["country"], "type": t["type"],
-                       "entered": any(e["fencer"]["id"] == cfg["fie_id"] for e in entries),
-                       "url": f"{FIE}/tournaments/{season_of(start)}/{t['id']}", "source": "FIE"})
+        ev = {"key": f"fie-{t['id']}", "fie_id": t["id"], "date": t["startDate"], "end": t["endDate"],
+              "name": f"{event_de(t['type'])} {t['startDate'][:4] if t['city'] in ('', 'TBD') else t['city']}", "city": t["city"], "country": t["country"], "type": t["type"],
+              "entered": any(e["fencer"]["id"] == cfg["fie_id"] for e in entries),
+              "url": f"{FIE}/tournaments/{season_of(start)}/{t['id']}", "source": "FIE"}
+        try:  # Tagesprogramm: Nebeninfo, ein Fehler hier darf den Kalender nicht kippen
+            ev.update(fie_program(json.loads(get(f"{FIE}/api/fie/tournaments/{int(t['id'])}")).get("events", []), cfg, t["id"]))
+        except Exception:
+            pass
+        events.append(ev)
     return events
+
+
+WEAPON_DE = {"F": "Florett", "E": "Degen", "S": "Säbel"}
+
+
+def fie_program(comps, cfg, tid):
+    """Tagesprogramm eines FIE-Turniers ({Datum: "Herren-Florett-Einzel, …"}), Ellas Wettkampftage und Live-Link.
+
+    Ellas Einzel-Tag ist der erste Tag ihres Einzels (wie in turniertag.py); Team-Tage zählen im Dashboard nur,
+    wenn der Meldestatus "Team" oder "Mannschaft" enthält.
+    """
+    program, out = {}, {}
+    for c in sorted(comps, key=lambda c: (c["startDate"], c["isTeam"])):
+        if c["category"] != cfg["category"]:
+            continue
+        label = f"{'Damen' if c['gender'] == 'F' else 'Herren'}-{WEAPON_DE.get(c['weapon'], c['weapon'])}-{'Team' if c['isTeam'] else 'Einzel'}"
+        for d in program_days(c):
+            if label not in program.setdefault(d, []):
+                program[d].append(label)
+        if (c["weapon"], c["gender"]) == (cfg["weapon"], cfg["gender"]):
+            if c["isTeam"]:
+                out["team_days"] = program_days(c)
+            else:
+                out["ella_days"] = [c["startDate"]]
+                out["live"] = f"{FIE}/tournaments/{int(c['season'])}/{int(tid)}/event/{int(c['competitionId'])}"
+    if program:
+        out["program"] = {k: ", ".join(v) for k, v in sorted(program.items())}
+    return out
+
+
+def program_days(c):
+    d, e = date.fromisoformat(c["startDate"]), date.fromisoformat(c["endDate"] or c["startDate"])
+    return [(d + timedelta(days=i)).isoformat() for i in range((e - d).days + 1)]
 
 
 # ---------- Zusammenbau ----------

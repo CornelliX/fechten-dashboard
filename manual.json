@@ -85,6 +85,10 @@
       "days": [
         "2026-12-06"
       ],
+      "program": {
+        "2026-12-05": "Herren-Einzel",
+        "2026-12-06": "Damen-Einzel"
+      },
       "live": "https://www.fencingworldwide.com/de/34853-2026/tournament/"
     },
     {

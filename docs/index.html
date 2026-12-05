@@ -156,6 +156,10 @@ details.jb > a { display: inline-block; margin: 8px 0 14px; font-size: 14px; }
 .next-meta { color: var(--muted); }
 .next-meta b { color: var(--ink); }
 .live { color: var(--accent); }
+.next-now { margin-top: 6px; font-weight: 600; font-size: 17px; }
+.countdown { margin-top: 8px; font: 500 22px/1.2 "Barlow Condensed", Inter, sans-serif; font-variant-numeric: tabular-nums; }
+.countdown b { font-weight: 700; font-size: 28px; }
+.countdown .cd-lbl { font: 500 12px/1 Inter, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-right: 6px; }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .btn { display: inline-flex; align-items: center; min-height: 40px; padding: 8px 14px; border-radius: 8px;
        background: var(--brand); color: #fff; font-weight: 600; font-size: 15px; text-decoration: none; border: 0; cursor: pointer; font-family: inherit; }
@@ -473,6 +477,58 @@ function placeCell(r) {
     <div class="bar" aria-hidden="true"><i style="width:${(100 * (f - p + 1) / f).toFixed(1)}%"></i></div>`;
 }
 
+// Ellas Wettkampftage: eigene Termine aus "days" (sonst alle Turniertage), FIE aus dem Tagesprogramm.
+// null = unbekannt oder nicht gemeldet.
+function ellaDays(e) {
+  const st = String(e.status || '');
+  if (!(e.entered || /^Gemeldet/.test(st))) return null;
+  if (e.source === 'FIE') {
+    const d = [...(e.ella_days || []), ...(/Team|Mannschaft/.test(st) ? e.team_days || [] : [])];
+    return d.length ? [...new Set(d)].sort() : null;
+  }
+  if (Array.isArray(e.days) && e.days.length) return [...e.days].sort();
+  const out = [];
+  for (let d = new Date(e.date + 'T12:00'); d.toLocaleDateString('sv-SE') <= (e.end || e.date); d.setDate(d.getDate() + 1))
+    out.push(d.toLocaleDateString('sv-SE'));
+  return out;
+}
+
+// "morgen", "übermorgen", "am Sonntag, 06.12."; Vergangenheit: "gestern", "am Samstag, 05.12."
+function dayName(iso) {
+  const diff = Math.round((Date.parse(iso + 'T12:00') - Date.parse(today + 'T12:00')) / 864e5);
+  if (diff === 0) return 'heute';
+  if (diff === 1) return 'morgen';
+  if (diff === -1) return 'gestern';
+  if (diff === 2) return 'übermorgen';
+  const d = new Date(iso + 'T12:00');
+  return 'am ' + d.toLocaleDateString('de-DE', { weekday: 'long' }) + ', ' + d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' });
+}
+
+// Statuszeile während des Turniers, z. B. "Heute Herren-Einzel, Ella ist morgen dran"
+function runningText(e, ella) {
+  const p = e.program && e.program[today];
+  const heute = p ? `Heute ${p}` : 'Läuft gerade';
+  if (!ella) return heute;
+  if (ella.includes(today)) return 'Heute ficht Ella!';
+  const next = ella.find(d => d > today);
+  if (next) return `${heute}, Ella ist ${dayName(next)} dran`;
+  return `${heute}, Ellas Start war ${dayName(ella[ella.length - 1])}`;
+}
+
+let countdownTimer;
+function tickCountdown(start) {
+  const el = $('#countdown');
+  const draw = () => {
+    const ms = start - Date.now();
+    if (ms <= 0) { clearInterval(countdownTimer); el.textContent = 'Turnier beginnt jetzt'; return; }
+    const m = Math.floor(ms / 6e4), d = Math.floor(m / 1440), h = Math.floor(m % 1440 / 60), min = m % 60;
+    el.innerHTML = `<span class="cd-lbl">Countdown</span> ${d ? `<b>${d}</b> ${d === 1 ? 'Tag' : 'Tage'} ` : ''}<b>${h}</b> Std <b>${min}</b> Min`;
+  };
+  clearInterval(countdownTimer);
+  draw();
+  countdownTimer = setInterval(draw, 30e3);
+}
+
 function renderNext(s) {
   const cal = `<details class="menu"><summary class="btn ghost">Kalender-Optionen</summary>
     <div class="menu-pop"><a href="${esc(calWebcal)}">Termine im Kalender abonnieren</a>
@@ -483,13 +539,22 @@ function renderNext(s) {
   } else {
     const days = Math.round((Date.parse(e.date + 'T12:00') - Date.parse(today + 'T12:00')) / 864e5);
     const running = days <= 0;
-    const when = running ? '<span class="live">läuft gerade</span>' : days === 1 ? 'morgen' : `in ${days} Tagen`;
+    const ella = ellaDays(e);
+    const when = running ? '' : ` · <b>${days === 1 ? 'morgen' : `in ${days} Tagen`}</b>`;
+    const now = running ? `<div class="next-now live">${esc(runningText(e, ella))}</div>` : '';
+    // Countdown ab 7 Tagen vor Turnierbeginn; Uhrzeit aus "start" (HH:MM), sonst Tagesbeginn
+    const start = new Date(`${e.date}T${/^\d\d:\d\d$/.test(e.start || '') ? e.start : '00:00'}`);
+    const countdown = !running && days <= 7 ? `<div class="countdown" id="countdown" aria-live="off"></div>` : '';
+    const ellaNote = !running && ella && ella.length && ella[0] !== e.date ? `<div class="sub">Ella ficht ${esc(dayName(ella[0]))}</div>` : '';
+    const live = safeUrl(e.live) || 'https://www.fencingtimelive.com/';
     $('#next').innerHTML = `<div class="lbl">Nächstes Turnier</div>
       <div class="next-title">${esc(e.name)}</div>
-      <div class="next-meta">${range(e.date, e.end).replace('<br>', ' ')}${e.city ? ' · ' + esc(e.city) : ''} · <b>${when}</b></div>
+      <div class="next-meta">${range(e.date, e.end).replace('<br>', ' ')}${e.city ? ' · ' + esc(e.city) : ''}${when}</div>
+      ${now}${countdown}${ellaNote}
       <div style="margin-top:8px">${badge(e.status)}</div>
-      <div class="actions">${running ? '<a class="btn" href="https://www.fencingtimelive.com/">Live-Ergebnisse</a>' : ''}
+      <div class="actions">${running ? `<a class="btn" href="${live}">Live-Ergebnisse</a>` : ''}
         ${safeUrl(e.url) ? `<a class="btn ghost" href="${safeUrl(e.url)}">Details</a>` : ''}${cal}</div>`;
+    if (countdown) tickCountdown(start);
   }
   // Menü schließen bei Klick daneben oder Esc
   const menu = $('#next details.menu');

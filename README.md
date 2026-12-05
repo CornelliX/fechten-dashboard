@@ -32,6 +32,7 @@ Jede Änderung (Platz, Punkte, neues Ergebnis, neuer Termin, Meldestatus, Termin
 - `dfb`: Platz, Punkte, Berechnungsdatum und Top 10 der DFB-Rangliste.
 - `fie_status`: Ophardt-Status für FIE-Turniere, Schlüssel ist die FIE-Turnier-ID aus der URL (`fie.org/tournaments/2027/131` → `"131"`). Steht Ella in der FIE-Meldeliste, zeigt das Dashboard automatisch „Gemeldet (FIE)“.
 - `events` / `results`: nationale Turniere und Ergebnisse. Ein internationales Ergebnis bekommt `"international": true`. Neue Ergebnisse in den Top 10 (national) bzw. Top 32 (international, FIE automatisch) erscheinen als „BREAKING NEWS!“.
+- **Nationale Turniere (Regel für alle Einträge in `events`):** `url` = Turnier-Übersicht bei Ophardt (`https://fencing.ophardt.online/de/widget/event/<ID>`, Button „Details“), `live` = Live-Ergebnisse bei Fencing Worldwide (`https://www.fencingworldwide.com/de/<ID>-<Jahr>/tournament/`, Button „Live-Ergebnisse“), `days` = Ellas Wettkampftag(e), `program` = was an welchem Tag läuft, z. B. `{"2026-12-05": "Herren-Einzel", "2026-12-06": "Damen-Einzel"}`. Optional `start` (`"09:00"`) als Uhrzeit für den Countdown.
 - `news`: eigene Meldungen für „Letzte News“, z. B. Neuigkeiten von direkten Konkurrentinnen (`{"text": "…", "url": "…"}`). Jede erscheint einmal, am Tag des nächsten Laufs. Mit `#:~:text=NAME` am Ende der URL springt die verlinkte Seite direkt zu dieser Stelle (ohne Treffer: Seitenanfang). Ranglisten-News bekommen das automatisch.
 
 Die Startwerte stammen aus dem Grok-Dashboard vom 13.11.2026. Einige ältere Ergebnisse haben dort kein genaues Datum.
@@ -47,6 +48,12 @@ python -m http.server 8765 -d docs
 Nur Python-Standardbibliothek, nichts zu installieren.
 
 ## Wenn etwas nicht stimmt
+
+## Karte „Nächstes Turnier“
+
+- Ab 7 Tagen vor Turnierbeginn läuft ein Countdown (Tage, Stunden, Minuten; Ziel: `date` plus optional `start`, sonst Tagesbeginn). Liegt Ellas erster Wettkampftag später als der Turnierbeginn, steht darunter „Ella ficht am …“.
+- Während des Turniers steht dort statt „läuft gerade“, was heute läuft und wann Ella dran ist, z. B. „Heute Herren-Einzel, Ella ist morgen dran“ oder „Heute ficht Ella!“. Quelle: `days`/`program` aus `manual.json`, bei FIE-Turnieren automatisch aus dem FIE-Wettkampfplan (`program`, `ella_days`, `team_days`; Team-Tage nur mit „Team“/„Mannschaft“ im Status).
+- „Live-Ergebnisse“ führt zu `live` (national: Fencing Worldwide, FIE: Live-Seite von Ellas Einzel), „Details“ zu `url`.
 
 ## Turnier-Tag-Mail
 

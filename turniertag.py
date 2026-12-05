@@ -7,7 +7,8 @@ Welche Tage zählen:
 - FIE-Turniere mit Meldung ("Gemeldet …" oder in der FIE-Meldeliste): erster Tag des Einzels (Damenflorett,
   Senioren); der Team-Tag nur, wenn der Status "Team" oder "Mannschaft" enthält. Link: Live-Seite des Wettbewerbs.
 - Eigene Termine aus manual.json mit Status "Gemeldet …": jeder Tag von date bis end, oder nur die Tage in
-  "days" (z. B. ["2026-12-05"]). Link: "live", sonst "url" des Termins.
+  "days" (z. B. ["2026-12-05"]) plus Team-Tage in "team_days". Link: "live", sonst "url" des Termins.
+- FIE-Team-Tage auch, wenn manual.json "fie_team" für das Turnier ein Team nennt.
 """
 import json, os, secrets, sys
 from datetime import date, datetime, timedelta
@@ -35,10 +36,14 @@ def todays_bouts(state, cfg, today, fetch=lambda tid: json.loads(get(f"{FIE}/api
         if not (e.get("entered") or status.startswith("Gemeldet")) or not e["date"] <= today <= (e.get("end") or e["date"]):
             continue
         if e.get("source") != "FIE":
-            if today in (e.get("days") or list(_days(e["date"], e.get("end")))):
-                out.append((e["name"], "", e.get("live") or e.get("url") or DASHBOARD))
+            link = e.get("live") or e.get("url") or DASHBOARD
+            team_days = e.get("team_days") or []
+            if today in (e.get("days") or ([] if team_days else list(_days(e["date"], e.get("end"))))):
+                out.append((e["name"], "Einzel" if team_days else "", link))
+            if today in team_days:
+                out.append((e["name"], "Team", link))
             continue
-        team = any(w in status for w in ("Team", "Mannschaft"))
+        team = bool(e.get("team")) or any(w in status for w in ("Team", "Mannschaft"))
         tid = int(e["fie_id"])  # nur numerische IDs in URLs
         for c in fetch(tid).get("events", []):
             if (c["weapon"], c["gender"], c["category"]) != (cfg["weapon"], cfg["gender"], cfg["category"]):

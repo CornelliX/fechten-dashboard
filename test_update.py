@@ -260,6 +260,16 @@ assert pg["program"] == {"2026-12-10": "Herren-Einzel", "2026-12-11": "Herren-Ei
                          "2026-12-12": "Herren-Einzel, Damen-Einzel", "2026-12-13": "Damen-Team"}, pg
 assert fie_program([], cfg, 131) == {}
 
+# 9c. Team-Meldung: eigene Termine mit team_days, FIE über "team" (aus manual.json fie_team)
+tt = {"events": [{"source": "Ophardt (manuell)", "name": "Cup", "date": "2027-01-09", "end": "2027-01-10", "status": "Gemeldet",
+                  "url": "https://o.example/e", "days": ["2027-01-09"], "team_days": ["2027-01-10"]},
+                 dict(fie_ev, team="Deutschland")]}
+assert tb("2027-01-09", tt) == [("Cup", "Einzel", "https://o.example/e")] and tb("2027-01-10", tt) == [("Cup", "Team", "https://o.example/e")]
+assert tb("2026-12-13", tt) == [("Weltcup Shanghai", "Team", "https://fie.org/tournaments/2027/131/event/755")]
+ft = build(dict(MANUAL, fie_team={"131": "Deutschland"}), {}, fake())
+assert next(e for e in ft["events"] if e["key"] == "fie-131")["team"] == "Deutschland"
+assert "team" not in next(e for e in a["events"] if e["key"] == "fie-131")
+
 # 10. Jahresbilanz: nur Gefechte des Jahres, höchster Sieg nach Differenz (dann Treffer), Einzel national/international getrennt, Team 1-3
 from jahresbilanz import bilanz
 b = lambda d, w, sc, ev="Weltcup X": {"date": d, "win": w, "score": sc, "event": ev}

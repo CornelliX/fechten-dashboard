@@ -484,17 +484,24 @@ function placeCell(r) {
 // Ellas Wettkampftage: eigene Termine aus "days" (sonst alle Turniertage), FIE aus dem Tagesprogramm.
 // null = unbekannt oder nicht gemeldet.
 function ellaDays(e) {
+  const { einzel, team } = ellaPlan(e) || {};
+  if (!einzel) return null;
+  const d = [...einzel, ...team];
+  return d.length ? [...new Set(d)].sort() : null;
+}
+
+// Ellas Starts: einzel = Tage des Einzels (erster = Start), team = Team-Tage (nur wenn sie fürs Team gemeldet ist:
+// eigene Termine mit "team_days", FIE mit "team" aus manual.json "fie_team" oder "Team"/"Mannschaft" im Status).
+function ellaPlan(e) {
   const st = String(e.status || '');
   if (!(e.entered || /^Gemeldet/.test(st))) return null;
-  if (e.source === 'FIE') {
-    const d = [...(e.ella_days || []), ...(/Team|Mannschaft/.test(st) ? e.team_days || [] : [])];
-    return d.length ? [...new Set(d)].sort() : null;
-  }
-  if (Array.isArray(e.days) && e.days.length) return [...e.days].sort();
-  const out = [];
-  for (let d = new Date(e.date + 'T12:00'); d.toLocaleDateString('sv-SE') <= (e.end || e.date); d.setDate(d.getDate() + 1))
-    out.push(d.toLocaleDateString('sv-SE'));
-  return out;
+  const inTeam = !!e.team || /Team|Mannschaft/.test(st);
+  if (e.source === 'FIE') return { einzel: e.ella_days || [], team: inTeam ? e.team_days || [] : [] };
+  let einzel = Array.isArray(e.days) && e.days.length ? [...e.days].sort() : [];
+  if (!einzel.length && !(e.team_days || []).length)
+    for (let d = new Date(e.date + 'T12:00'); d.toLocaleDateString('sv-SE') <= (e.end || e.date); d.setDate(d.getDate() + 1))
+      einzel.push(d.toLocaleDateString('sv-SE'));
+  return { einzel, team: [...(e.team_days || [])].sort() };
 }
 
 // "morgen", "übermorgen", "am Sonntag, 06.12."; Vergangenheit: "gestern", "am Samstag, 05.12."
@@ -508,16 +515,22 @@ function dayName(iso) {
   return 'am ' + d.toLocaleDateString('de-DE', { weekday: 'long' }) + ', ' + d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' });
 }
 
-// Statuszeile während des Turniers, eine Zeile: "Heute: Herren-Einzel. Ella startet morgen" bzw. "Ella startet heute!"
-// Maßgeblich ist der erste Tag von Ellas Einzel (FIE: ella_days, eigene Termine: erster Eintrag in "days").
-function runningText(e, ella) {
+// Statuszeile während des Turniers, eine Zeile: "Heute: Herren-Einzel. Ella startet morgen" bzw. "Ella startet heute!",
+// mit Team-Meldung auch "Ella startet heute im Team!" / "… Ella startet morgen im Team".
+function runningText(e) {
+  const plan = ellaPlan(e);
   const p = e.program && e.program[today];
-  const start = e.source === 'FIE' ? (e.ella_days || [])[0] : ella && ella[0];
-  if (ella && start === today) return 'Ella startet heute!';
   const heute = p ? `Heute: ${p}.` : 'Läuft gerade.';
-  if (!ella || !start || start < today) return heute;
-  const n = Math.round((Date.parse(start + 'T12:00') - Date.parse(today + 'T12:00')) / 864e5);
-  return `${heute} Ella startet ${n === 1 ? 'morgen' : `in ${n} Tagen`}`;
+  if (!plan) return heute;
+  const einzelStart = plan.einzel[0], teamToday = plan.team.includes(today);
+  const teamName = e.team && typeof e.team === 'string' ? ` ${e.team}` : '';
+  if (einzelStart === today && teamToday) return 'Ella startet heute im Einzel und im Team!';
+  if (einzelStart === today) return 'Ella startet heute!';
+  if (teamToday) return `Ella startet heute im Team${teamName}!`;
+  const next = [[einzelStart, ''], [plan.team[0], ' im Team']].filter(([d]) => d && d > today).sort()[0];
+  if (!next) return heute;
+  const n = Math.round((Date.parse(next[0] + 'T12:00') - Date.parse(today + 'T12:00')) / 864e5);
+  return `${heute} Ella startet ${n === 1 ? 'morgen' : `in ${n} Tagen`}${next[1]}`;
 }
 
 // Text in einer Zeile halten: Schrift verkleinern, bis er passt (min. 12 px)
@@ -560,7 +573,7 @@ function renderNext(s) {
     const running = days <= 0;
     const ella = ellaDays(e);
     const when = running ? '' : ` · <b>${days === 1 ? 'morgen' : `in ${days} Tagen`}</b>`;
-    const now = running ? `<div class="next-now live">${esc(runningText(e, ella))}</div>` : '';
+    const now = running ? `<div class="next-now live">${esc(runningText(e))}</div>` : '';
     // Countdown ab 7 Tagen vor Turnierbeginn; Uhrzeit aus "start" (HH:MM), sonst Tagesbeginn
     const start = new Date(`${e.date}T${/^\d\d:\d\d$/.test(e.start || '') ? e.start : '00:00'}`);
     const countdown = !running && days <= 7 ? `<div class="countdown" id="countdown" aria-live="off"></div>` : '';

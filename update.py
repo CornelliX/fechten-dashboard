@@ -465,7 +465,9 @@ def build_state(cfg, manual, old, today, fetchers=None):
             results[k] = {x: v for x, v in r.items() if x != "photos"}
 
     fie_events = events if events is not None else [e for e in old.get("events", []) if e.get("source") == "FIE"]
-    all_events = [dict(e, status=event_status(e, manual)) for e in fie_events]
+    fie_team = manual.get("fie_team", {})  # FIE-Turnier-ID → Team, für das Ella gemeldet ist (z. B. "Deutschland")
+    all_events = [dict(e, status=event_status(e, manual), **({"team": fie_team[str(e["fie_id"])]} if fie_team.get(str(e["fie_id"])) else {}))
+                  for e in fie_events]
     all_events += [dict(m, key=f"m-{m['date']}-{m['name']}", source="Ophardt (manuell)") for m in manual.get("events", [])]
 
     dfb = manual.get("dfb", {})

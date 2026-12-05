@@ -74,6 +74,9 @@
     "171": "Voranmeldung (Ophardt)",
     "156": "Nicht gemeldet"
   },
+  "fie_team": {
+    "_hinweis": "FIE-Turnier-ID → Team, für das Ella im Team-Wettbewerb gemeldet ist (z. B. \"Deutschland\"). Dann zeigt das Dashboard an den Team-Tagen 'Ella startet heute im Team …'."
+  },
   "events": [
     {
       "date": "2026-12-05",

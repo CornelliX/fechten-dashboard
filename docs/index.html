@@ -571,6 +571,7 @@ function fitLine(el) {
 }
 // Statuszeile in Sätze teilen: "Heute: Herren-Einzel ab 9 Uhr." | "Ella startet morgen um 9 Uhr"
 function nowParts(txt) {
+  if (!/[.!?]$/.test(txt)) txt += '.';  // jeder Satz endet mit Punkt
   const i = /^(Heute:|Läuft gerade\.)/.test(txt) ? txt.indexOf('. ') : -1;
   return (i > 0 ? [txt.slice(0, i + 1), txt.slice(i + 2)] : [txt]).map(t => `<span>${esc(t)}</span>`).join(' ');
 }

@@ -678,6 +678,8 @@ def diff(old, new):
     for r in new.get("results", []):
         o = old_r.get(r["key"])
         r_url = r.get("url") or (athlete if r.get("source") == "FIE" else None)
+        if not r_url:  # Ergebnis-News immer mit Direktlink: sonst Live-Link des Turniers im Ergebnis-Zeitraum
+            r_url = next((e.get("live") for e in new.get("events", []) if e.get("live") and e["date"] <= str(r["date"]) <= (e.get("end") or e["date"])), None)
         if o is None:
             # gleiches Datum + Platz schon bekannt (anderer Quelle, z. B. erst manuell, dann dartagnan.live): keine Neuigkeit
             if str(r["date"]) >= cutoff and not any((x.get("date"), x.get("place")) == (r["date"], r["place"]) for x in old_r.values()):

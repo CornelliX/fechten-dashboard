@@ -192,6 +192,14 @@ details.jb > a { display: inline-block; margin: 8px 0 14px; font-size: 14px; }
 .big { font-size: 40px; font-weight: 700; }
 input[type=search] { width: 100%; min-height: 44px; padding: 8px 12px; margin: 12px 0 4px; border: 1px solid var(--line);
                      border-radius: 8px; background: var(--bg); color: var(--ink); font: inherit; }
+.opp { cursor: pointer; }
+.opp .tw { display: inline-block; width: 0; height: 0; margin: 0 7px 2px 0; border: 5px solid transparent; border-left: 6px solid var(--muted);
+           border-right: 0; transition: transform .15s; }
+.opp[aria-expanded=true] .tw { transform: rotate(90deg); }
+.opp[aria-expanded=true] > td { border-bottom: 0; }
+.opp-det > td { padding-top: 0; }
+.duels { margin: 0 0 4px 13px; width: calc(100% - 13px); font-size: 14px; }
+.duels td { padding: 6px 4px; }
 .stats.bil { grid-template-columns: 1fr 1fr; margin: 12px 0 4px; }
 .seg { display: flex; gap: 0; margin-top: 12px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
 .seg button { flex: 1; min-height: 40px; border: 0; background: var(--bg); color: var(--ink); font: inherit; font-size: 14px; cursor: pointer; }
@@ -672,7 +680,7 @@ const oppKey = n => String(n).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCa
   .replace(/ß/g, 'ss').split(/[\s-]+/).filter(Boolean).sort().join(' ');
 function allBouts(s, nat) {
   const fie = (s.opponents || []).flatMap(o => (o.bouts || []).map(b => ({ ...b, opponent: o.name, nat: o.nat, src: 'FIE' })));
-  const reg = ((nat && nat.tournaments) || []).flatMap(t => t.bouts.map(b => ({ ...b, date: t.date, event: t.name, tour: `${t.date}|${t.name}|${t.age}`, src: 'NAT' })));
+  const reg = ((nat && nat.tournaments) || []).flatMap(t => t.bouts.map(b => ({ ...b, date: t.date, event: t.name, age: t.age, tour: `${t.date}|${t.name}|${t.age}`, src: 'NAT' })));
   return [...fie, ...reg];
 }
 const tally = bs => { const w = bs.filter(b => b.win).length; return { w, l: bs.length - w, n: bs.length }; };
@@ -706,15 +714,38 @@ function renderBilanz(s, nat) {
     <div class="sub" style="margin-top:10px">Gezählt werden Einzelgefechte im Damen-Florett (Vorrunde und Direktausscheidung), ohne Freilose, Mannschafts- und Degenturniere. National/regional: Ophardt-Turnierprotokolle ab 2016; Turniere ohne lesbares Protokoll fehlen.</div>`;
   const more = $('#opp-more');
   let filt = '', q = '';
+  // Antippen einer Gegnerin klappt alle erfassten Gefechte gegen sie auf (neueste zuerst, am selben Tag in Turnierfolge)
+  const phaseOf = b => b.phase ? b.phase.replace(/ Tableau$/, '-K.-o.')
+    : (b.src === 'FIE' ? (Math.max(...String(b.score).split(':').map(Number)) <= 5 ? 'Vorrunde' : 'K.-o.') : '');
+  const boutList = x => `<table class="duels">${x.bs.map((b, i) => [b, i])
+    .sort(([a, i], [b, j]) => String(b.date).localeCompare(String(a.date)) || i - j)
+    .map(([b]) => `<tr><td>${dmy(b.date)} · ${esc(b.event)}<div class="sub">${[phaseOf(b), b.age, b.src === 'FIE' ? 'international (FIE)' : 'national/regional'].filter(Boolean).map(esc).join(' · ')}</div></td>
+      <td class="r"><span class="nw ${b.win ? 'w' : 'l'}">${b.win ? 'S' : 'N'} ${esc(b.score)}</span></td></tr>`).join('')}</table>`;
+  let shown = new Map();
   const row = x => {
     const ft = tally(x.bs.filter(b => b.src === 'FIE')), nt = tally(x.bs.filter(b => b.src === 'NAT'));
     const both = !filt && ft.n && nt.n ? `<div class="sub">international ${ft.w}:${ft.l} · national ${nt.w}:${nt.l}</div>` : '';
-    return `<tr>
-      <td>${esc(x.name)} <span class="sub">${esc(x.nat || '')}</span>
+    const k = oppKey(x.name);
+    shown.set(k, x);
+    return `<tr class="opp" data-k="${esc(k)}" tabindex="0" role="button" aria-expanded="false">
+      <td><span class="tw" aria-hidden="true"></span>${esc(x.name)} <span class="sub">${esc(x.nat || '')}</span>
         <div class="sub">zuletzt ${dmy(x.last.date)}, ${esc(x.last.event)}: <span class="nw ${x.last.win ? 'w' : 'l'}">${x.last.win ? 'S' : 'N'} ${esc(x.last.score)}</span></div>${both}</td>
       <td class="r"><span class="num" style="font-size:20px">${int(x.t.w)}:${int(x.t.l)}</span></td></tr>`;
   };
+  const toggle = tr => {
+    const open = tr.getAttribute('aria-expanded') === 'true';
+    tr.setAttribute('aria-expanded', String(!open));
+    if (open) { tr.nextElementSibling.remove(); return; }
+    const x = shown.get(tr.dataset.k);
+    if (x) tr.insertAdjacentHTML('afterend', `<tr class="opp-det"><td colspan="2">${boutList(x)}</td></tr>`);
+  };
+  $('#bilanz').addEventListener('click', ev => { const tr = ev.target.closest('tr.opp'); if (tr) toggle(tr); });
+  $('#bilanz').addEventListener('keydown', ev => {
+    const tr = ev.target.closest && ev.target.closest('tr.opp');
+    if (tr && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); toggle(tr); }
+  });
   const draw = () => {
+    shown = new Map();
     // Je Gegnerin: Gefechte im gewählten Bereich, meiste Duelle zuerst, dann jüngstes Duell
     const list = O.map(o => {
       const bs = filt ? o.bouts.filter(b => b.src === filt) : o.bouts;

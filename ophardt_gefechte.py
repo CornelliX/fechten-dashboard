@@ -75,6 +75,7 @@ def parse_pools(text):
                         seen.add(key)
                         pb = pool_bouts(rows, me[0])
                         out.append({"phase": phase, "bouts": pb, "v": rows[me[0]][3],
+                                    "td": rows[me[0]][4], "tr": rows[me[0]][5],
                                     "check": sum(1 for b in pb if b.get("win")) == rows[me[0]][3]})
                 i = j
                 continue
@@ -94,14 +95,14 @@ def parse_pool_row(line, nr, n):
             ni = next((i for i, t in enumerate(head) if i >= 2 and NATION.match(t)), None)
             nat = head[ni] if ni is not None else None
             name_toks = head[:ni] if ni is not None else head
-            return " ".join(name_toks), nat, toks[k + 1:k + n], int(toks[k + n])
+            return " ".join(name_toks), nat, toks[k + 1:k + n], int(toks[k + n]), int(toks[k + n + 1]), int(toks[k + n + 2])
     return None
 
 
 def pool_bouts(rows, me):
     res = []
     mine = rows[me][2]
-    for j, (name, nat, cells, _v) in enumerate(rows):
+    for j, (name, nat, cells, *_) in enumerate(rows):
         if j == me:
             continue
         c_me = mine[j if j < me else j - 1]
@@ -161,18 +162,20 @@ def parse_pools_bbox(pdf):
                     hit = [w for w in rw if abs((w[0] + w[2]) / 2 - cx) < step / 2]
                     cells[c] = hit[0][4] if hit else None
                 vv = [w for w in rw if abs((w[0] + w[2]) / 2 - vx) < step / 2]
+                after = [w[4] for w in sorted(rw, key=lambda w: w[0]) if w[0] > vx + step / 2 and w[4].lstrip("-").isdigit()]
                 left = sorted((w for w in ws if abs(w[1] - y) < 2.5 and w[2] < h[0] - 2), key=lambda w: w[0])
                 lt = [w[4] for w in left]
                 ni = next((i for i, t in enumerate(lt) if i >= 2 and NATION.match(t)), None)
                 nat = lt[ni] if ni is not None else None
                 name = " ".join(lt[:ni] if ni is not None else lt)
-                table.append((name, nat, cells, int(vv[0][4]) if vv and vv[0][4].isdigit() else None))
+                table.append((name, nat, cells, int(vv[0][4]) if vv and vv[0][4].isdigit() else None,
+                              *([int(after[0]), int(after[1])] if len(after) >= 2 else [None, None])))
             me = [i for i, t in enumerate(table) if norm(t[0]) == ME]
             if not me:
                 continue
             i = me[0]
             bouts = []
-            for j, (name, nat, cells, _v) in enumerate(table):
+            for j, (name, nat, cells, *_) in enumerate(table):
                 if j == i:
                     continue
                 a, b = table[i][2].get(j + 1), cells.get(i + 1)
@@ -183,7 +186,8 @@ def parse_pools_bbox(pdf):
                 w2, s2 = cell_score(b, 5)
                 bouts.append({"opponent": name, "nat": nat, "win": w1, "score": f"{s1}:{s2}"})
             wins = sum(1 for b in bouts if b.get("win"))
-            out.append({"phase": phase, "bouts": bouts, "v": table[i][3], "check": wins == table[i][3],
+            out.append({"phase": phase, "bouts": bouts, "v": table[i][3], "td": table[i][4], "tr": table[i][5],
+                        "check": wins == table[i][3],
                         "key": tuple(sorted(norm(t[0]) for t in table))})
     return out
 
@@ -379,7 +383,8 @@ def parse_file(pdf):
         opp = frozenset(norm(b["opponent"]) for b in p["bouts"])
         if p["check"] and opp not in have and not any(opp & h for h in have):
             have.add(opp)
-            pools.append({"phase": p["phase"], "bouts": p["bouts"], "v": p["v"], "check": True, "bbox": True})
+            pools.append({"phase": p["phase"], "bouts": p["bouts"], "v": p["v"], "td": p["td"], "tr": p["tr"],
+                          "check": True, "bbox": True})
     res = {"file": Path(pdf).name, "date": date, "city": city, "name": name, "category": cat,
            "pools": pools, "de": [], "problems": []}
     if "Team" not in cat:

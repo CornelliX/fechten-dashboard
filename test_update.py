@@ -419,6 +419,7 @@ assert cell_score("V", 5) == (True, 5) and cell_score("V4", 5) == (True, 4) and 
 rows = [parse_pool_row("GAMKE Ella GER TV Markkleeberg 1 D3 V 2 8 7 0.500 1 2.", 1, 3),
         parse_pool_row("VON SCHEVEN Nola GER FC X 2 V5 V 2 10 4 0.600 6 1.", 2, 3),
         parse_pool_row("OPP Lisa AUT Y 3 D2 D1 0 3 10 -0.700 0 3.", 3, 3)]
+assert rows[0][3:] == (2, 8, 7)  # V, gesetzte und erhaltene Treffer für den Abgleich
 assert rows[1][:2] == ("VON SCHEVEN Nola", "GER") and rows[2][:2] == ("OPP Lisa", "AUT"), rows
 assert pool_bouts(rows, 0) == [{"opponent": "VON SCHEVEN Nola", "nat": "GER", "win": False, "score": "3:5"},
                                {"opponent": "OPP Lisa", "nat": "AUT", "win": True, "score": "5:2"}], pool_bouts(rows, 0)

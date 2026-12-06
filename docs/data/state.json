@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T15:59+00:00",
+ "updated": "2026-12-06T16:00+00:00",
  "name": "Ella Gamke",
  "fie_id": 60886,
  "errors": [],
@@ -265,6 +265,15 @@
   ]
  },
  "results": [
+  {
+   "date": "2026-12-06",
+   "name": "Händel-Cup",
+   "city": "Halle",
+   "place": 11,
+   "key": "m-2026-12-06-Händel-Cup",
+   "source": "Ophardt (manuell)",
+   "photos": "QB Halle Florett"
+  },
   {
    "key": "da-dhem-2026-54",
    "date": "2026-11-28",

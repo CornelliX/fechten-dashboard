@@ -34,6 +34,7 @@ h2 { font-size: 22px; margin: 0 0 12px; font-weight: 700; text-transform: upperc
 header { display: flex; gap: 16px; align-items: center; margin-bottom: 20px; }
 header img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 3px solid var(--accent); background: var(--chip); }
 .sub { color: var(--muted); font-size: 13px; }
+.next-ella { margin-top: 8px; font-weight: 600; font-size: 18px; line-height: 1.3; color: var(--ink); text-wrap: balance; }
 .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; min-width: 0; }
 .wide { grid-column: 1 / -1; }
@@ -165,9 +166,6 @@ details.jb > a { display: inline-block; margin: 8px 0 14px; font-size: 14px; }
 .menu.cal-menu > summary::after { content: none; }
 .menu.cal-menu[open] > summary::after { content: none; }
 .cal-menu .menu-pop.flip { left: auto; right: 0; }
-.countdown { margin-top: 8px; font: 500 22px/1.2 "Barlow Condensed", Inter, sans-serif; font-variant-numeric: tabular-nums; }
-.countdown b { font-weight: 700; font-size: 28px; }
-.countdown .cd-lbl { font: 500 12px/1 Inter, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-right: 6px; }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .btn { display: inline-flex; align-items: center; min-height: 40px; padding: 8px 14px; border-radius: 8px;
        background: var(--brand); color: #fff; font-weight: 600; font-size: 15px; text-decoration: none; border: 0; cursor: pointer; font-family: inherit; }
@@ -586,20 +584,6 @@ function nowParts(txt) {
 // Cookie-Zustimmung bei Fencing Worldwide) beim Schließen vergisst. "x-safari-https://" öffnet sie in Safari (ab iOS 17).
 const inSafari = url => navigator.standalone === true && /^https:\/\//.test(url) ? 'x-safari-' + url : url;
 
-let countdownTimer;
-function tickCountdown(start) {
-  const el = $('#countdown');
-  const draw = () => {
-    const ms = start - Date.now();
-    if (ms <= 0) { clearInterval(countdownTimer); el.textContent = 'Turnier beginnt jetzt'; return; }
-    const m = Math.floor(ms / 6e4), d = Math.floor(m / 1440), h = Math.floor(m % 1440 / 60), min = m % 60;
-    el.innerHTML = `<span class="cd-lbl">Countdown</span> ${d ? `<b>${d}</b> ${d === 1 ? 'Tag' : 'Tage'} ` : ''}<b>${h}</b> Std <b>${min}</b> Min`;
-  };
-  clearInterval(countdownTimer);
-  draw();
-  countdownTimer = setInterval(draw, 30e3);
-}
-
 function renderNext(s) {
   const cal = `<details class="menu cal-menu"><summary class="btn ghost icon" aria-label="Kalender-Optionen" title="Kalender-Optionen">
       <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -624,11 +608,8 @@ function renderNext(s) {
     // Team-Meldung noch offen: Hinweis mit Link zur Team-Meldeseite (ab 7 Tagen vorher und während des Turniers)
     const teamHint = days <= 7 && teamOpen(e) && String(e.team_days.at(-1)) >= today && safeUrl(e.team_url)
       ? `<div class="sub">Team: noch keine Teamliste für Ellas Nation. <a href="${inSafari(safeUrl(e.team_url))}">Team-Meldungen ansehen</a></div>` : '';
-    // Countdown ab 7 Tagen vor Turnierbeginn; Uhrzeit aus "start" (HH:MM), sonst Tagesbeginn
-    const t0 = startAt(e, e.date) && e.times[e.date];  // Startzeit des ersten Tages (deutsche Zeit), sonst "start"
-    const start = new Date(t0 || `${e.date}T${/^\d\d:\d\d$/.test(e.start || '') ? e.start : '00:00'}`);
-    const countdown = !running && days <= 7 ? `<div class="countdown" id="countdown" aria-live="off"></div>` : '';
-    const ellaNote = !running && ella && ella.length && (ella[0] !== e.date || startAt(e, ella[0])) ? `<div class="sub">Ella ficht ${esc(dayName(ella[0]) + startAt(e, ella[0]))}</div>` : '';
+    // Wann ficht Ella? Größer und klar unter dem Turnierkopf (vor Turnierbeginn und an Tagen ohne Start während des Turniers siehe runningText)
+    const ellaNote = !running && ella && ella.length ? `<div class="next-ella">Ella ficht ${esc(dayName(ella[0]) + startAt(e, ella[0]))}.</div>` : '';
     const live = inSafari(safeUrl(e.live) || 'https://www.fencingtimelive.com/');
     // Route per Auto vom aktuellen Standort (ohne origin nimmt Google Maps den Standort)
     const maps = e.venue ? `<a class="btn ghost icon" aria-label="Route mit Google Maps" title="Route: ${esc(e.venue)}" target="_blank" rel="noopener"
@@ -636,11 +617,10 @@ function renderNext(s) {
     $('#next').innerHTML = `<div class="lbl">Nächstes Turnier</div>
       <div class="next-title">${esc(e.name)}</div>
       <div class="next-meta">${range(e.date, e.end).replace('<br>', ' ')}${e.city ? ' · ' + esc(e.city) : ''}${when}</div>
-      ${now}${countdown}${ellaNote}${teamHint}
+      ${now}${ellaNote}${teamHint}
       <div style="margin-top:8px">${badge(e.status)}</div>
       <div class="actions">${running ? `<a class="btn" href="${live}">Live-Ergebnisse</a>` : ''}
         ${safeUrl(e.url) ? `<a class="btn ghost icon" href="${inSafari(safeUrl(e.url))}" aria-label="Details zum Turnier" title="Details"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6"/><circle cx="12" cy="7.5" r=".6" fill="currentColor"/></svg></a>` : ''}${cal}${maps}</div>`;
-    if (countdown) tickCountdown(start);
     if (running) { const el = $('#next .next-now'); fitLine(el); addEventListener('resize', () => fitLine(el)); }
   }
   // Menü schließen bei Klick daneben oder Esc

@@ -137,12 +137,16 @@ function placement(title, accent, r) {
 }
 
 function render(b) {
-  const pct = b.bouts ? Math.round(100 * b.wins / b.bouts) : 0;
+  // Gesamt = international (FIE) + national/regional (Ophardt-Protokolle, ab 2026 in der Bilanz)
+  const nb = b.nat_bouts || 0, nw = b.nat_wins || 0, nt = b.nat_tournaments || 0;
+  const W = b.wins + nw, N = b.bouts + nb;
+  const pct = N ? Math.round(100 * W / N) : 0;
   const w = b.top_win;
   const cards = [
-    card('Gefechte gewonnen', 'cyan', `<div class="big">${count(b.wins)}</div>
-      <div class="line">bei ${esc(b.tournaments)} internationalen Turnieren</div>
-      <div class="bar" role="img" aria-label="${pct} Prozent gewonnen"><i data-w="${pct}"></i></div><div class="meta">von ${esc(b.bouts)} Gefechten insgesamt · <span style="white-space:nowrap">${pct} % Siegquote</span></div>`, true),
+    card('Gefechte gewonnen', 'cyan', `<div class="big">${count(W)}</div>
+      <div class="line">${nb ? `bei ${esc(b.tournaments + nt)} Turnieren` : `bei ${esc(b.tournaments)} internationalen Turnieren`}</div>
+      <div class="bar" role="img" aria-label="${pct} Prozent gewonnen"><i data-w="${pct}"></i></div><div class="meta">von ${esc(N)} Gefechten insgesamt · <span style="white-space:nowrap">${pct} % Siegquote</span>${nb
+        ? `<br>international ${esc(b.wins)}:${esc(b.bouts - b.wins)} · national/regional ${esc(nw)}:${esc(nb - nw)}` : ''}</div>`, true),
     card('Höchster Sieg international', 'pink', w ? `<div class="big">${esc(w.score)}</div>
       <div class="line">gegen ${esc(person(w.opponent))} (${esc(land(w.nat))})</div><div class="meta">${esc(w.event)} · ${dmy(w.date)}${year}</div>`
       : '<div class="big">–</div>'),

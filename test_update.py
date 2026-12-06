@@ -412,4 +412,39 @@ assert not next(c for c in d if c["text"].startswith("Neuer Termin")).get("ella"
 out = mail_output([{"text": "Neues\nErgebnis: T", "url": "https://x/a b"}])
 assert out.startswith("send=true\nsubject=Ella: Neues Ergebnis: T\nbody<<EOF_") and "• Neues Ergebnis: T\n  https://x/ab" in out, out
 assert "subject=Ella: 2 Neuigkeiten" in mail_output([{"text": "a"}, {"text": "b"}])
+# 11. Nationale Gefechte aus Ophardt-Protokollen: Pool-Matrix lesen (beide Seiten der Zelle), Freilose/Mannschaft/Degen
+#     und FIE-Überschneidungen nicht zählen, Datum und Platz aus manual.json haben Vorrang, Jahresbilanz zählt mit
+from ophardt_gefechte import parse_pool_row, pool_bouts, cell_score
+assert cell_score("V", 5) == (True, 5) and cell_score("V4", 5) == (True, 4) and cell_score("D3", 5) == (False, 3)
+rows = [parse_pool_row("GAMKE Ella GER TV Markkleeberg 1 D3 V 2 8 7 0.500 1 2.", 1, 3),
+        parse_pool_row("VON SCHEVEN Nola GER FC X 2 V5 V 2 10 4 0.600 6 1.", 2, 3),
+        parse_pool_row("OPP Lisa AUT Y 3 D2 D1 0 3 10 -0.700 0 3.", 3, 3)]
+assert rows[1][:2] == ("VON SCHEVEN Nola", "GER") and rows[2][:2] == ("OPP Lisa", "AUT"), rows
+assert pool_bouts(rows, 0) == [{"opponent": "VON SCHEVEN Nola", "nat": "GER", "win": False, "score": "3:5"},
+                               {"opponent": "OPP Lisa", "nat": "AUT", "win": True, "score": "5:2"}], pool_bouts(rows, 0)
+from gefechte_import import build
+pb = lambda *bs: [{"phase": "Vorrunde", "bouts": list(bs)}]
+pdf = [{"file": "a", "date": "2025-05-01", "name": "Cup A", "city": "Halle", "category": "Florett Damen U17",
+        "pools": pb({"opponent": "X Y", "nat": "GER", "win": True, "score": "5:1"}),
+        "de": [{"phase": "32er", "opponent": "Freilos"}, {"phase": "16er", "opponent": "Z Q", "nat": "GER", "win": False, "score": "9:15"}]},
+       {"file": "b", "date": "2025-05-02", "name": "Cup A", "city": "Halle", "category": "Florett Damen U17 Team",
+        "pools": pb({"opponent": "T", "win": True, "score": "5:1"}), "de": []},
+       {"file": "c", "date": "2025-06-01", "name": "Degen-Cup", "category": "Degen Damen U17",
+        "pools": pb({"opponent": "D", "win": True, "score": "5:1"}), "de": []},
+       {"file": "d", "date": "2025-11-14", "name": "Weltcup-Ausrichter", "category": "Florett Damen Senioren",
+        "pools": pb({"opponent": "F", "win": True, "score": "5:1"}), "de": []},
+       {"file": "e", "date": "2025-12-19", "name": "Händel-Cup", "city": "Halle", "category": "Florett Damen Senioren",
+        "pools": pb({"opponent": "MUSTER Anne-", "nat": "GER", "win": False, "score": "4:5"}), "de": []}]
+lbk = {"results": [{"date": "2025-05-01", "event": "Cup A", "name": "Pokal A", "weapon": "Florett", "type": "Einzel", "age": "U17", "rank": 3}]}
+man = {"results": [{"date": "2025-12-20", "name": "Händel-Cup", "place": 8}]}
+fix = {"fix": {"MUSTER Anne-": {"opponent": "MUSTER Anne-Sophie"}}}
+tours, notes = build(pdf, fix, man, lbk, [{"date": "2025-11-15"}])
+assert [(t["date"], t["name"], t.get("rank"), len(t["bouts"])) for t in tours] == \
+    [("2025-05-01", "Pokal A", 3, 2), ("2025-12-20", "Händel-Cup", 8, 1)], tours
+assert tours[1]["bouts"][0]["opponent"] == "MUSTER Anne-Sophie"
+assert any("Mannschaft" in n for n in notes) and any("Degen" in n for n in notes) and any("FIE" in n for n in notes), notes
+j = bilanz(st, lb, hist, 2026, {"tournaments": [{"date": "2026-01-24", "bouts": [{"win": True}, {"win": False}, {"win": True}]},
+                                                {"date": "2025-12-20", "bouts": [{"win": True}]}]})
+assert (j["nat_bouts"], j["nat_wins"], j["nat_tournaments"], j["bouts"]) == (3, 2, 1, 4), j
+
 print("ok")

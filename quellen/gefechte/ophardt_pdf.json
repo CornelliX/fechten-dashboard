@@ -1,0 +1,6738 @@
+[
+ {
+  "file": "2016-05-21 Schwerin - Cup Petermännchen - Florett Damen U10 Einzel.pdf",
+  "date": "2016-05-21",
+  "city": "Schwerin",
+  "name": "Cup Petermännchen",
+  "category": "Florett Damen U10 Einzel",
+  "pools": [
+   {
+    "phase": "Vorrunde",
+    "bouts": [
+     {
+      "opponent": "HOFFMANN Lina",
+      "nat": "GER",
+      "win": false,
+      "score": "1:5"
+     },
+     {
+      "opponent": "HUBOLD Pia",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "BRINKMANN Nora",
+      "nat": "GER",
+      "win": true,
+      "score": "5:3"
+     },
+     {
+      "opponent": "DURAND Yunah",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "PROß Valentine",
+      "nat": "GER",
+      "win": false,
+      "score": "1:5"
+     }
+    ],
+    "v": 3,
+    "check": true
+   },
+   {
+    "phase": "1. Zwischenrunde",
+    "bouts": [
+     {
+      "opponent": "PROß Valentine",
+      "nat": "GER",
+      "win": false,
+      "score": "1:5"
+     },
+     {
+      "opponent": "HOFFMANN Lina",
+      "nat": "GER",
+      "win": false,
+      "score": "1:5"
+     },
+     {
+      "opponent": "HAGEN Helena",
+      "nat": "GER",
+      "win": true,
+      "score": "2:0"
+     },
+     {
+      "opponent": "DURAND Yunah",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     }
+    ],
+    "v": 2,
+    "check": true
+   }
+  ],
+  "de": [
+   {
+    "phase": "8er Tableau",
+    "opponent": "HOFFMANN Lina",
+    "nat": "GER",
+    "win": false,
+    "score": "1:10"
+   }
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "file": "2016-05-28 Jena - Jenaer Schülercup - Florett Damen U10 Einzel.pdf",
+  "date": "2016-05-28",
+  "city": "Jena",
+  "name": "Jenaer Schülercup",
+  "category": "Florett Damen U10 Einzel",
+  "pools": [
+   {
+    "phase": "Vorrunde",
+    "bouts": [
+     {
+      "opponent": "HOFFMANN Lina",
+      "nat": "GER",
+      "win": false,
+      "score": "2:5"
+     },
+     {
+      "opponent": "VON SCHEVEN Nola",
+      "nat": "GER",
+      "win": false,
+      "score": "2:5"
+     },
+     {
+      "opponent": "RUNGEN Johanna",
+      "nat": "GER",
+      "win": true,
+      "score": "5:2"
+     },
+     {
+      "opponent": "LUKAS Lisa",
+      "nat": "GER",
+      "win": true,
+      "score": "5:2"
+     }
+    ],
+    "v": 2,
+    "check": true
+   },
+   {
+    "phase": "1. Zwischenrunde",
+    "bouts": [
+     {
+      "opponent": "VON SCHEVEN Nola",
+      "nat": "GER",
+      "win": false,
+      "score": "1:5"
+     },
+     {
+      "opponent": "HAUPT Emely",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "LEISTER Jade Marie",
+      "nat": "GER",
+      "win": true,
+      "score": "5:4"
+     },
+     {
+      "opponent": "WERNER Sasha Diane",
+      "nat": "GER",
+      "win": false,
+      "score": "1:5"
+     }
+    ],
+    "v": 2,
+    "check": true
+   }
+  ],
+  "de": [
+   {
+    "phase": "8er Tableau",
+    "opponent": "MÜLLER Annika",
+    "nat": "GER",
+    "win": false,
+    "score": "5:10"
+   }
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "file": "2016-06-18 Bad Elster - Sächsische Landesmeisterschaft - Florett Damen U10 Einzel.pdf",
+  "date": "2016-06-18",
+  "city": "Bad Elster",
+  "name": "Sächsische Landesmeisterschaft",
+  "category": "Florett Damen U10 Einzel",
+  "pools": [],
+  "de": [],
+  "problems": [],
+  "ok": false
+ },
+ {
+  "file": "2016-06-18 Bad Elster - Sächsische Landesmeisterschaft - Florett Damen U12-U10 Team.pdf",
+  "date": "2016-06-18",
+  "city": "Bad Elster",
+  "name": "Sächsische Landesmeisterschaft",
+  "category": "Florett Damen U12-U10 Team",
+  "pools": [],
+  "de": [],
+  "problems": [],
+  "ok": false
+ },
+ {
+  "file": "2016-09-10 Chemnitz - Youth Cup of Chemnitz - Florett Damen U12+U11 Einzel.pdf",
+  "date": "2016-09-10",
+  "city": "Chemnitz",
+  "name": "Youth Cup of Chemnitz",
+  "category": "Florett Damen U12+U11 Einzel",
+  "pools": [],
+  "de": [],
+  "problems": [],
+  "ok": false
+ },
+ {
+  "file": "2016-09-24 Bitterfeld - Sword of Bitterfeld - Florett Damen U11 Einzel.pdf",
+  "date": "2016-09-24",
+  "city": "Bitterfeld",
+  "name": "Sword of Bitterfeld",
+  "category": "Florett Damen U11 Einzel",
+  "pools": [
+   {
+    "phase": "Vorrunde",
+    "bouts": [
+     {
+      "opponent": "HUBOLD Pia",
+      "nat": "GER",
+      "win": false,
+      "score": "3:4"
+     },
+     {
+      "opponent": "ENZMANN Eva",
+      "nat": "GER",
+      "win": true,
+      "score": "5:2"
+     },
+     {
+      "opponent": "SCHRÖDER Josephine",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "GÜTTER Greta",
+      "nat": "GER",
+      "win": true,
+      "score": "5:2"
+     },
+     {
+      "opponent": "HOFFMANN Lina",
+      "nat": "GER",
+      "win": false,
+      "score": "4:5"
+     },
+     {
+      "opponent": "WERNER Sasha Diane",
+      "nat": "GER",
+      "win": false,
+      "score": "3:4"
+     }
+    ],
+    "v": 3,
+    "check": true
+   },
+   {
+    "phase": "1. Zwischenrunde",
+    "bouts": [
+     {
+      "opponent": "HUBOLD Pia",
+      "nat": "GER",
+      "win": false,
+      "score": "0:5"
+     },
+     {
+      "opponent": "MÜLLER Annika",
+      "nat": "GER",
+      "win": false,
+      "score": "2:5"
+     },
+     {
+      "opponent": "ENZMANN Eva",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "LUKAS Lisa",
+      "nat": "GER",
+      "win": true,
+      "score": "5:2"
+     }
+    ],
+    "v": 2,
+    "check": true
+   },
+   {
+    "phase": "2. Zwischenrunde",
+    "bouts": [
+     {
+      "opponent": "HOFFMANN Lina",
+      "nat": "GER",
+      "win": false,
+      "score": "4:5"
+     },
+     {
+      "opponent": "TIETZE Lenie",
+      "nat": "GER",
+      "win": false,
+      "score": "3:5"
+     },
+     {
+      "opponent": "MÜLLER Annika",
+      "nat": "GER",
+      "win": true,
+      "score": "4:2"
+     },
+     {
+      "opponent": "HUBOLD Pia",
+      "nat": "GER",
+      "win": true,
+      "score": "5:4"
+     },
+     {
+      "opponent": "WERNER Sasha Diane",
+      "nat": "GER",
+      "win": false,
+      "score": "3:4"
+     }
+    ],
+    "v": 2,
+    "check": true
+   }
+  ],
+  "de": [],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "file": "2016-11-19 Berlin - Fox of Wittenau - Florett Damen U11 Einzel.pdf",
+  "date": "2016-11-19",
+  "city": "Berlin",
+  "name": "Fox of Wittenau",
+  "category": "Florett Damen U11 Einzel",
+  "pools": [],
+  "de": [],
+  "problems": [],
+  "ok": false
+ },
+ {
+  "file": "2016-11-26 Schkeuditz - Sächsisches Wichtel Cup - Florett Damen U12+U11 Einzel.pdf",
+  "date": "2016-11-26",
+  "city": "Schkeuditz",
+  "name": "Sächsisches Wichtel Cup",
+  "category": "Florett Damen U12+U11 Einzel",
+  "pools": [],
+  "de": [],
+  "problems": [],
+  "ok": false
+ },
+ {
+  "file": "2017-01-07 Bitterfeld - Championships Sachsen-Anhalt - Florett Damen U11 Einzel.pdf",
+  "date": "2017-01-07",
+  "city": "Bitterfeld",
+  "name": "Championships Sachsen-Anhalt",
+  "category": "Florett Damen U11 Einzel",
+  "pools": [
+   {
+    "phase": "Vorrunde",
+    "bouts": [
+     {
+      "opponent": "LANGROCK Lea Florentien",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "HOFFMANN Lina",
+      "nat": "GER",
+      "win": true,
+      "score": "3:1"
+     },
+     {
+      "opponent": "BAJEVA Agata",
+      "nat": "LAT",
+      "win": false,
+      "score": "3:4"
+     },
+     {
+      "opponent": "EVERS Larissa",
+      "nat": "GER",
+      "win": false,
+      "score": "1:5"
+     },
+     {
+      "opponent": "KUCHENBECKER Lotte",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "DURAND Yunah",
+      "nat": "GER",
+      "win": false,
+      "score": "3:5"
+     },
+     {
+      "opponent": "FILIPPOVA IRINA",
+      "nat": "LAT",
+      "win": true,
+      "score": "5:3"
+     }
+    ],
+    "v": 4,
+    "check": true
+   },
+   {
+    "phase": "1. Zwischenrunde",
+    "bouts": [
+     {
+      "opponent": "DURAND Yunah",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "EVERS Larissa",
+      "nat": "GER",
+      "win": false,
+      "score": "0:5"
+     },
+     {
+      "opponent": "HOFFMANN Lina",
+      "nat": "GER",
+      "win": false,
+      "score": "1:5"
+     },
+     {
+      "opponent": "KUCHENBECKER Lotte",
+      "nat": "GER",
+      "win": false,
+      "score": "4:5"
+     },
+     {
+      "opponent": "BAJEVA Agata",
+      "nat": "LAT",
+      "win": false,
+      "score": "1:5"
+     }
+    ],
+    "v": 1,
+    "check": true
+   }
+  ],
+  "de": [],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "file": "2017-01-14 Leipzig-Mölkau - Youth Tournament - Florett Damen U12+U11 Einzel.pdf",
+  "date": "2017-01-14",
+  "city": "Leipzig-Mölkau",
+  "name": "Youth Tournament",
+  "category": "Florett Damen U12+U11 Einzel",
+  "pools": [
+   {
+    "phase": "Vorrunde",
+    "bouts": [
+     {
+      "opponent": "HOFFMANN Lina",
+      "nat": "GER",
+      "win": false,
+      "score": "0:5"
+     },
+     {
+      "opponent": "WERNER Sasha Diane",
+      "nat": "GER",
+      "win": true,
+      "score": "5:4"
+     },
+     {
+      "opponent": "HUBOLD Pia",
+      "nat": "GER",
+      "win": true,
+      "score": "4:1"
+     },
+     {
+      "opponent": "ZIMMERMANN Judith Alexandra",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "ENDNER Elina",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     }
+    ],
+    "v": 4,
+    "check": true
+   },
+   {
+    "phase": "1. Zwischenrunde",
+    "bouts": [
+     {
+      "opponent": "SÄNDIG Anne",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "SCHARF Hanna",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "PERL Marie",
+      "nat": "GER",
+      "win": true,
+      "score": "5:4"
+     },
+     {
+      "opponent": "GARAND Greta",
+      "nat": "GER",
+      "win": true,
+      "score": "5:3"
+     },
+     {
+      "opponent": "OEHLER Sophia",
+      "nat": "GER",
+      "win": false,
+      "score": "1:5"
+     }
+    ],
+    "v": 4,
+    "check": true
+   }
+  ],
+  "de": [
+   {
+    "phase": "32er Tableau",
+    "bye": true
+   },
+   {
+    "phase": "16er Tableau",
+    "opponent": "WERNER Sasha Diane",
+    "nat": "GER",
+    "win": true,
+    "score": "10:2"
+   },
+   {
+    "phase": "8er Tableau",
+    "opponent": "WALTHER Kimberly",
+    "nat": "GER",
+    "win": false,
+    "score": "0:10"
+   }
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "file": "2017-02-25 Kraftsdorf - Cup Osterburg - Florett Damen U11 Einzel.pdf",
+  "date": "2017-02-25",
+  "city": "Kraftsdorf",
+  "name": "Cup Osterburg",
+  "category": "Florett Damen U11 Einzel",
+  "pools": [
+   {
+    "phase": "Vorrunde",
+    "bouts": [
+     {
+      "opponent": "VON BOGENDORFF Larissa",
+      "nat": "GER",
+      "win": true,
+      "score": "5:4"
+     },
+     {
+      "opponent": "LUKAS Lisa",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "HUBOLD Pia",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "HOFFMANN Lina",
+      "nat": "GER",
+      "win": false,
+      "score": "2:5"
+     },
+     {
+      "opponent": "KUCHENBECKER Lotte",
+      "nat": "GER",
+      "win": true,
+      "score": "3:1"
+     },
+     {
+      "opponent": "SCHRICKER Svea Rike",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     }
+    ],
+    "v": 5,
+    "check": true
+   },
+   {
+    "phase": "1. Zwischenrunde",
+    "bouts": [
+     {
+      "opponent": "HOFFMANN Lina",
+      "nat": "GER",
+      "win": false,
+      "score": "1:5"
+     },
+     {
+      "opponent": "KATHARINA Lehmann",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "HAUPT Emely",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "SCHRICKER Svea Rike",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "MÜLLER Annika",
+      "nat": "GER",
+      "win": true,
+      "score": "5:4"
+     },
+     {
+      "opponent": "SCHARF Hanna",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     }
+    ],
+    "v": 5,
+    "check": true
+   }
+  ],
+  "de": [
+   {
+    "phase": "16er Tableau",
+    "bye": true
+   },
+   {
+    "phase": "8er Tableau",
+    "opponent": "KATHARINA Lehmann",
+    "nat": "GER",
+    "win": true,
+    "score": "10:2"
+   },
+   {
+    "phase": "Halbfinale",
+    "opponent": "HUBOLD Pia",
+    "nat": "GER",
+    "win": true,
+    "score": "10:3"
+   },
+   {
+    "phase": "Finale",
+    "opponent": "HOFFMANN Lina",
+    "nat": "GER",
+    "win": false,
+    "score": "5:8"
+   }
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "file": "2017-03-11 Altenburg - Cup Wenzel - Florett Damen U11 Einzel.pdf",
+  "date": "2017-03-11",
+  "city": "Altenburg",
+  "name": "Cup Wenzel",
+  "category": "Florett Damen U11 Einzel",
+  "pools": [],
+  "de": [],
+  "problems": [],
+  "ok": false
+ },
+ {
+  "file": "2017-03-23 Wroclaw - Challenge Wratislavia - Florett Damen U11 Einzel.pdf",
+  "date": "2017-03-23",
+  "city": "Wroclaw",
+  "name": "Challenge Wratislavia",
+  "category": "Florett Damen U11 Einzel",
+  "pools": [],
+  "de": [],
+  "problems": [],
+  "ok": false
+ },
+ {
+  "file": "2017-05-20 Jena - Jenaer Schülercup - Florett Damen U11 Einzel.pdf",
+  "date": "2017-05-20",
+  "city": "Jena",
+  "name": "Jenaer Schülercup",
+  "category": "Florett Damen U11 Einzel",
+  "pools": [
+   {
+    "phase": "Vorrunde",
+    "bouts": [
+     {
+      "opponent": "HOFFMANN Lina",
+      "nat": "GER",
+      "win": false,
+      "score": "2:3"
+     },
+     {
+      "opponent": "WERNER Sasha Diane",
+      "nat": "GER",
+      "win": true,
+      "score": "5:4"
+     },
+     {
+      "opponent": "MÜLLER Annika",
+      "nat": "GER",
+      "win": true,
+      "score": "5:3"
+     },
+     {
+      "opponent": "VON SCHEVEN Nola",
+      "nat": "GER",
+      "win": true,
+      "score": "5:4"
+     },
+     {
+      "opponent": "VON BOGENDORFF Larissa",
+      "nat": "GER",
+      "win": true,
+      "score": "5:2"
+     },
+     {
+      "opponent": "WAHL Annick",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     }
+    ],
+    "v": 5,
+    "check": true
+   },
+   {
+    "phase": "1. Zwischenrunde",
+    "bouts": [
+     {
+      "opponent": "FRANTZ Georgia",
+      "nat": "GER",
+      "win": true,
+      "score": "5:2"
+     },
+     {
+      "opponent": "MÜLLER Annika",
+      "nat": "GER",
+      "win": false,
+      "score": "4:5"
+     },
+     {
+      "opponent": "TIETZE Lenie",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "LUKAS Lisa",
+      "nat": "GER",
+      "win": true,
+      "score": "5:2"
+     }
+    ],
+    "v": 3,
+    "check": true
+   }
+  ],
+  "de": [
+   {
+    "phase": "8er Tableau",
+    "opponent": "FRANTZ Georgia",
+    "nat": "GER",
+    "win": true,
+    "score": "10:1"
+   },
+   {
+    "phase": "Halbfinale",
+    "opponent": "MÜLLER Annika",
+    "nat": "GER",
+    "win": true,
+    "score": "10:2"
+   },
+   {
+    "phase": "Finale",
+    "opponent": "HOFFMANN Lina",
+    "nat": "GER",
+    "win": true,
+    "score": "10:4"
+   }
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "file": "2017-06-11 Dresden - Cup Karl May - Florett Damen U12+U11 Einzel.pdf",
+  "date": "2017-06-11",
+  "city": "Dresden",
+  "name": "Cup Karl May",
+  "category": "Florett Damen U12+U11 Einzel",
+  "pools": [
+   {
+    "phase": "Vorrunde",
+    "bouts": [
+     {
+      "opponent": "LÄUTER Amelie",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "von BOGENDORFF Larissa",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "SCHARF Hanna",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "RIEGER Leonie",
+      "nat": "GER",
+      "win": false,
+      "score": "3:5"
+     },
+     {
+      "opponent": "GÜTTER Greta",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "KNAPP Vanessa",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "ZIMMERMANN Judith",
+      "nat": "GER",
+      "win": true,
+      "score": "5:3"
+     }
+    ],
+    "v": 6,
+    "check": true
+   }
+  ],
+  "de": [
+   {
+    "phase": "8er Tableau",
+    "opponent": "KNAPP Vanessa",
+    "nat": "GER",
+    "win": true,
+    "score": "10:2"
+   },
+   {
+    "phase": "Halbfinale",
+    "opponent": "SCHARF Hanna",
+    "nat": "GER",
+    "win": true,
+    "score": "10:1"
+   },
+   {
+    "phase": "Finale",
+    "opponent": "RIEGER Leonie",
+    "nat": "GER",
+    "win": true,
+    "score": "10:6"
+   }
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "file": "2017-11-04 Radebeul - Cup of Elbland - Florett Damen U12+U11 Einzel.pdf",
+  "date": "2017-11-04",
+  "city": "Radebeul",
+  "name": "Cup of Elbland",
+  "category": "Florett Damen U12+U11 Einzel",
+  "pools": [
+   {
+    "phase": "Vorrunde",
+    "bouts": [
+     {
+      "opponent": "SCHMIDT Charlotte",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "ROHNER Emilia",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "BENEDIX Martha",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "BÄR Angelique",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "NELZA Dominika",
+      "nat": "POL",
+      "win": true,
+      "score": "3:2"
+     }
+    ],
+    "v": 5,
+    "check": true
+   },
+   {
+    "phase": "1. Zwischenrunde",
+    "bouts": [
+     {
+      "opponent": "VON BOGENDORFF Larissa Xenia",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "SCHARF Hanna",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "FRANTZ Georgia",
+      "nat": "GER",
+      "win": true,
+      "score": "5:2"
+     },
+     {
+      "opponent": "ULBRICH Clara",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "LÜBEN Clara- Marlene",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     }
+    ],
+    "v": 5,
+    "check": true
+   }
+  ],
+  "de": [
+   {
+    "phase": "32er Tableau",
+    "bye": true
+   },
+   {
+    "phase": "16er Tableau",
+    "opponent": "SCHMIDT Charlotte",
+    "nat": "GER",
+    "win": true,
+    "score": "10:0"
+   },
+   {
+    "phase": "8er Tableau",
+    "opponent": "KNAPP Vanessa",
+    "nat": "GER",
+    "win": true,
+    "score": "10:1"
+   },
+   {
+    "phase": "Halbfinale",
+    "opponent": "HOFFMANN Lina",
+    "nat": "GER",
+    "win": true,
+    "score": "10:5"
+   },
+   {
+    "phase": "Finale",
+    "opponent": "NELZA Dominika",
+    "nat": "POL",
+    "win": true,
+    "score": "10:3"
+   }
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "file": "2017-11-11 Berlin - Fox of Wittenau - Florett Damen U12 Einzel.pdf",
+  "date": "2017-11-11",
+  "city": "Berlin",
+  "name": "Fox of Wittenau",
+  "category": "Florett Damen U12 Einzel",
+  "pools": [],
+  "de": [],
+  "problems": [],
+  "ok": false
+ },
+ {
+  "file": "2017-11-25 Schkeuditz - Sächsisches Wichtel Cup - Florett Damen U12+U11 Einzel.pdf",
+  "date": "2017-11-25",
+  "city": "Schkeuditz",
+  "name": "Sächsisches Wichtel Cup",
+  "category": "Florett Damen U12+U11 Einzel",
+  "pools": [
+   {
+    "phase": "Vorrunde",
+    "bouts": [
+     {
+      "opponent": "WAHL Annick",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "LÜBEN Clara- Marlene",
+      "nat": "GER",
+      "win": true,
+      "score": "5:2"
+     },
+     {
+      "opponent": "HOFFMANN Lina",
+      "nat": "GER",
+      "win": false,
+      "score": "0:5"
+     },
+     {
+      "opponent": "WERNER Sasha Diane",
+      "nat": "GER",
+      "win": true,
+      "score": "5:3"
+     },
+     {
+      "opponent": "POWASKA Wiktoria",
+      "nat": "POL",
+      "win": true,
+      "score": "5:3"
+     },
+     {
+      "opponent": "ENZMANN Eva",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     }
+    ],
+    "v": 5,
+    "check": true
+   },
+   {
+    "phase": "1. Zwischenrunde",
+    "bouts": [
+     {
+      "opponent": "LUKAS Lisa",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "FRIGEWSKI Joy",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "HUBOLD Pia",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "ENZMANN Eva",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     }
+    ],
+    "v": 4,
+    "check": true
+   }
+  ],
+  "de": [
+   {
+    "phase": "32er Tableau",
+    "bye": true
+   },
+   {
+    "phase": "16er Tableau",
+    "opponent": "ROHNER Emilia",
+    "nat": "GER",
+    "win": true,
+    "score": "5:4"
+   },
+   {
+    "phase": "8er Tableau",
+    "opponent": "MÜLLER Annika",
+    "nat": "GER",
+    "win": true,
+    "score": "10:4"
+   },
+   {
+    "phase": "Halbfinale",
+    "opponent": "HOFFMANN Lina",
+    "nat": "GER",
+    "win": false,
+    "score": "2:10"
+   }
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "file": "2017-12-09 Kolkwitz - Lauermann-Cup - Florett Damen U12+U11 Einzel.pdf",
+  "date": "2017-12-09",
+  "city": "Kolkwitz",
+  "name": "Lauermann-Cup",
+  "category": "Florett Damen U12+U11 Einzel",
+  "pools": [
+   {
+    "phase": "Vorrunde",
+    "bouts": [
+     {
+      "opponent": "LEISTER Jade Marie",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "SWITALSKA Maria",
+      "nat": "POL",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "LÜBEN Clara- Marlene",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "FRIGEWSKI Joy",
+      "nat": "GER",
+      "win": true,
+      "score": "5:4"
+     },
+     {
+      "opponent": "RANFT Abby",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     }
+    ],
+    "v": 5,
+    "check": true
+   },
+   {
+    "phase": "1. Zwischenrunde",
+    "bouts": [
+     {
+      "opponent": "ROHNER Emilia",
+      "nat": "GER",
+      "win": true,
+      "score": "3:2"
+     },
+     {
+      "opponent": "LÜBEN Clara- Marlene",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "SWITALSKA Maria",
+      "nat": "POL",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "HOFFMANN Lina",
+      "nat": "GER",
+      "win": false,
+      "score": "2:5"
+     },
+     {
+      "opponent": "RANFT Abby",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     }
+    ],
+    "v": 4,
+    "check": true
+   }
+  ],
+  "de": [
+   {
+    "phase": "16er Tableau",
+    "bye": true
+   },
+   {
+    "phase": "8er Tableau",
+    "opponent": "BENEDIX Martha",
+    "nat": "GER",
+    "win": true,
+    "score": "10:1"
+   },
+   {
+    "phase": "Halbfinale",
+    "opponent": "HOFFMANN Lina",
+    "nat": "GER",
+    "win": true,
+    "score": "10:5"
+   },
+   {
+    "phase": "Finale",
+    "opponent": "ROSENSTENGEL Merle",
+    "nat": "GER",
+    "win": true,
+    "score": "10:8"
+   }
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "file": "2018-01-27 Bitterfeld - Championships Sachsen-Anhalt - Florett Damen U12 Einzel.pdf",
+  "date": "2018-01-27",
+  "city": "Bitterfeld",
+  "name": "Championships Sachsen-Anhalt",
+  "category": "Florett Damen U12 Einzel",
+  "pools": [
+   {
+    "phase": "Vorrunde",
+    "bouts": [
+     {
+      "opponent": "GEBAUER Luisa",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "LUBBE Stella",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "AL HASHIM Rana",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "HOFFMANN Lina",
+      "nat": "GER",
+      "win": false,
+      "score": "3:4"
+     },
+     {
+      "opponent": "VON BOGENDORFF Larissa Xenia",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     }
+    ],
+    "v": 4,
+    "check": true
+   },
+   {
+    "phase": "1. Zwischenrunde",
+    "bouts": [
+     {
+      "opponent": "GEBAUER Luisa",
+      "nat": "GER",
+      "win": true,
+      "score": "5:2"
+     },
+     {
+      "opponent": "VON BOGENDORFF Larissa Xenia",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "SCHARF Hanna",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "DURAND Yunah",
+      "nat": "GER",
+      "win": true,
+      "score": "5:4"
+     },
+     {
+      "opponent": "BEHRENS Charlotte",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     }
+    ],
+    "v": 5,
+    "check": true
+   }
+  ],
+  "de": [
+   {
+    "phase": "8er Tableau",
+    "bye": true
+   },
+   {
+    "phase": "Halbfinale",
+    "opponent": "DURAND Yunah",
+    "nat": "GER",
+    "win": true,
+    "score": "10:1"
+   },
+   {
+    "phase": "Finale",
+    "opponent": "HOFFMANN Lina",
+    "nat": "GER",
+    "win": true,
+    "score": "10:3"
+   }
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "file": "2018-02-24 Kraftsdorf - Cup Osterburg - Florett Damen U12 Einzel.pdf",
+  "date": "2018-02-24",
+  "city": "Kraftsdorf",
+  "name": "Cup Osterburg",
+  "category": "Florett Damen U12 Einzel",
+  "pools": [
+   {
+    "phase": "Vorrunde",
+    "bouts": [
+     {
+      "opponent": "TIETZE Lenie",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "RAUCH Emma",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "KAYSER Selina",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "SCHMIDT Charlotte",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "MÜLLER Annika",
+      "nat": "GER",
+      "win": true,
+      "score": "5:4"
+     }
+    ],
+    "v": 5,
+    "check": true
+   }
+  ],
+  "de": [
+   {
+    "phase": "8er Tableau",
+    "opponent": "TIETZE Lenie",
+    "nat": "GER",
+    "win": true,
+    "score": "10:1"
+   },
+   {
+    "phase": "Halbfinale",
+    "opponent": "HUBOLD Pia",
+    "nat": "GER",
+    "win": true,
+    "score": "10:2"
+   },
+   {
+    "phase": "Finale",
+    "opponent": "HOFFMANN Lina",
+    "nat": "GER",
+    "win": false,
+    "score": "4:6"
+   }
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "file": "2018-03-17 Altenburg - Cup Wenzel - Florett Damen U12 Einzel.pdf",
+  "date": "2018-03-17",
+  "city": "Altenburg",
+  "name": "Cup Wenzel",
+  "category": "Florett Damen U12 Einzel",
+  "pools": [
+   {
+    "phase": "Vorrunde",
+    "bouts": [
+     {
+      "opponent": "SEIFFERT Veranika",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "ROHNER Emilia",
+      "nat": "GER",
+      "win": true,
+      "score": "4:1"
+     },
+     {
+      "opponent": "KUHRING Fanny",
+      "nat": "GER",
+      "win": true,
+      "score": "5:4"
+     },
+     {
+      "opponent": "DURAND Yunah",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "TIETZE Lenie",
+      "nat": "GER",
+      "win": true,
+      "score": "5:4"
+     }
+    ],
+    "v": 5,
+    "check": true
+   },
+   {
+    "phase": "1. Zwischenrunde",
+    "bouts": [
+     {
+      "opponent": "HAGEN Helena",
+      "nat": "GER",
+      "win": true,
+      "score": "5:4"
+     },
+     {
+      "opponent": "SCHNEIDER Laura-Jana",
+      "nat": "GER",
+      "win": true,
+      "score": "5:2"
+     },
+     {
+      "opponent": "WERNER Sasha Diane",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "KUHRING Fanny",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "KNAPP Vanessa",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     }
+    ],
+    "v": 5,
+    "check": true
+   }
+  ],
+  "de": [
+   {
+    "phase": "16er Tableau",
+    "opponent": "SCHNEIDER Laura-Jana",
+    "nat": "GER",
+    "win": true,
+    "score": "10:0"
+   },
+   {
+    "phase": "8er Tableau",
+    "opponent": "KNAPP Vanessa",
+    "nat": "GER",
+    "win": true,
+    "score": "10:1"
+   },
+   {
+    "phase": "Halbfinale",
+    "opponent": "MÜLLER Annika",
+    "nat": "GER",
+    "win": true,
+    "score": "10:6"
+   },
+   {
+    "phase": "Finale",
+    "opponent": "HOFFMANN Lina",
+    "nat": "GER",
+    "win": true,
+    "score": "5:4"
+   }
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "file": "2018-03-21 Wroclaw - Challenge Wratislavia - Florett Damen U13 Einzel.pdf",
+  "date": "2018-03-21",
+  "city": "Wroclaw",
+  "name": "Challenge Wratislavia",
+  "category": "Florett Damen U13 Einzel",
+  "pools": [],
+  "de": [],
+  "problems": [],
+  "ok": false
+ },
+ {
+  "file": "2018-06-10 Dresden - Cup Karl May - Florett Damen U12+U11 Einzel.pdf",
+  "date": "2018-06-10",
+  "city": "Dresden",
+  "name": "Cup Karl May",
+  "category": "Florett Damen U12+U11 Einzel",
+  "pools": [
+   {
+    "phase": "Vorrunde",
+    "bouts": [
+     {
+      "opponent": "NENDEL Josephine",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "ROSENSTENGEL Merle",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "GEBAUER Luisa",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "JIRMANN Mathilde",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "RANFT Abby",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "VON BOGENDORFF Larissa",
+      "nat": "GER",
+      "win": true,
+      "score": "5:3"
+     }
+    ],
+    "v": 6,
+    "check": true
+   }
+  ],
+  "de": [
+   {
+    "phase": "16er Tableau",
+    "bye": true
+   },
+   {
+    "phase": "8er Tableau",
+    "opponent": "KNAPP Vanessa",
+    "nat": "GER",
+    "win": true,
+    "score": "6:1"
+   },
+   {
+    "phase": "Halbfinale",
+    "opponent": "BENEDIX Martha",
+    "nat": "GER",
+    "win": true,
+    "score": "10:5"
+   },
+   {
+    "phase": "Finale",
+    "opponent": "ROSENSTENGEL Merle",
+    "nat": "GER",
+    "win": false,
+    "score": "3:10"
+   }
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "file": "2018-06-23 N.N. - Sächsische Meisterschaft - Florett Damen U12+U11 Einzel.pdf",
+  "date": "2018-06-23",
+  "city": "N.N.",
+  "name": "Sächsische Meisterschaft",
+  "category": "Florett Damen U12+U11 Einzel",
+  "pools": [
+   {
+    "phase": "Vorrunde",
+    "bouts": [
+     {
+      "opponent": "ARNOLD Stella",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "RENTZSCH Sophia",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "KUCHENBECKER Paula",
+      "nat": "GER",
+      "win": true,
+      "score": "5:3"
+     },
+     {
+      "opponent": "ENZMANN Eva",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     }
+    ],
+    "v": 4,
+    "check": true
+   }
+  ],
+  "de": [
+   {
+    "phase": "16er Tableau",
+    "opponent": "ARNOLD Eva",
+    "nat": "GER",
+    "win": true,
+    "score": "10:1"
+   },
+   {
+    "phase": "8er Tableau",
+    "opponent": "JIRMANN Mathilde",
+    "nat": "GER",
+    "win": true,
+    "score": "10:2"
+   },
+   {
+    "phase": "Halbfinale",
+    "opponent": "ROSENSTENGEL Merle",
+    "nat": "GER",
+    "win": true,
+    "score": "10:5"
+   },
+   {
+    "phase": "Finale",
+    "opponent": "OLSEN Nora",
+    "nat": "GER",
+    "win": true,
+    "score": "10:6"
+   }
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "file": "2018-06-23 N.N. - Sächsische Meisterschaft - Florett Damen U12-U10 Team.pdf",
+  "date": "2018-06-23",
+  "city": "N.N.",
+  "name": "Sächsische Meisterschaft",
+  "category": "Florett Damen U12-U10 Team",
+  "pools": [],
+  "de": [],
+  "problems": [],
+  "ok": false
+ },
+ {
+  "file": "2018-09-22 Jena - Fair Resort Cup - Florett Damen U17 Einzel.pdf",
+  "date": "2018-09-22",
+  "city": "Jena",
+  "name": "Fair Resort Cup",
+  "category": "Florett Damen U17 Einzel",
+  "pools": [
+   {
+    "phase": "Vorrunde",
+    "bouts": [
+     {
+      "opponent": "VOGEL Greta",
+      "nat": "GER",
+      "win": true,
+      "score": "5:2"
+     },
+     {
+      "opponent": "HOLLAX Ira Kristin",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "ENGLER Eva",
+      "nat": "GER",
+      "win": true,
+      "score": "5:4"
+     },
+     {
+      "opponent": "HAMSCH Luise",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "MOSA Maike",
+      "nat": "GER",
+      "win": true,
+      "score": "5:3"
+     },
+     {
+      "opponent": "BARTH Ann-Cathrin",
+      "nat": "GER",
+      "win": false,
+      "score": "3:5"
+     }
+    ],
+    "v": 5,
+    "check": true
+   }
+  ],
+  "de": [
+   {
+    "phase": "128er Tableau",
+    "bye": true
+   },
+   {
+    "phase": "64er Tableau",
+    "opponent": "JOHA Cora",
+    "nat": "GER",
+    "win": false,
+    "score": "10:15"
+   }
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "file": "2018-10-06 Liberec - Babylon Cup - Florett Damen U14 Einzel.pdf",
+  "date": "2018-10-06",
+  "city": "Liberec",
+  "name": "Babylon Cup",
+  "category": "Florett Damen U14 Einzel",
+  "pools": [],
+  "de": [],
+  "problems": [],
+  "ok": false
+ },
+ {
+  "file": "2018-11-03 Radebeul - Cup of Elbland - Florett Damen U14+U13 Einzel.pdf",
+  "date": "2018-11-03",
+  "city": "Radebeul",
+  "name": "Cup of Elbland",
+  "category": "Florett Damen U14+U13 Einzel",
+  "pools": [
+   {
+    "phase": "Vorrunde",
+    "bouts": [
+     {
+      "opponent": "PERL Marie",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "BENEDIX Martha",
+      "nat": "GER",
+      "win": true,
+      "score": "5:3"
+     },
+     {
+      "opponent": "KUCHENBECKER Paula",
+      "nat": "GER",
+      "win": false,
+      "score": "3:5"
+     },
+     {
+      "opponent": "ARNOLD Stella",
+      "nat": "GER",
+      "win": true,
+      "score": "5:3"
+     },
+     {
+      "opponent": "BERGER Julia",
+      "nat": "GER",
+      "win": false,
+      "score": "4:5"
+     }
+    ],
+    "v": 3,
+    "check": true
+   },
+   {
+    "phase": "1. Zwischenrunde",
+    "bouts": [
+     {
+      "opponent": "SCHARF Hanna",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "BENEDIX Martha",
+      "nat": "GER",
+      "win": true,
+      "score": "5:2"
+     },
+     {
+      "opponent": "OBERLÄNDER Kiara",
+      "nat": "GER",
+      "win": true,
+      "score": "5:2"
+     },
+     {
+      "opponent": "VON BOGENDORFF Larissa",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "SCHNEIDER Ronja",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "PAVLOVA Eva",
+      "nat": "GER",
+      "win": false,
+      "score": "4:5"
+     }
+    ],
+    "v": 5,
+    "check": true
+   }
+  ],
+  "de": [
+   {
+    "phase": "32er Tableau",
+    "bye": true
+   },
+   {
+    "phase": "16er Tableau",
+    "opponent": "VON BOGENDORFF Larissa Xenia",
+    "nat": "GER",
+    "win": true,
+    "score": "10:3"
+   },
+   {
+    "phase": "8er Tableau",
+    "opponent": "SCHLAUTMANN Josefine",
+    "nat": "GER",
+    "win": true,
+    "score": "10:3"
+   },
+   {
+    "phase": "Halbfinale",
+    "opponent": "HOFFMANN Lina",
+    "nat": "GER",
+    "win": true,
+    "score": "10:3"
+   },
+   {
+    "phase": "Finale",
+    "opponent": "KUCHENBECKER Paula",
+    "nat": "GER",
+    "win": true,
+    "score": "10:3"
+   }
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "file": "2018-11-17 Moers - Sparkassen-Cup - Florett Damen U17 Einzel.pdf",
+  "date": "2018-11-17",
+  "city": "Moers",
+  "name": "Sparkassen-Cup",
+  "category": "Florett Damen U17 Einzel",
+  "pools": [
+   {
+    "phase": "Vorrunde",
+    "bouts": [
+     {
+      "opponent": "HUBOLD Pia",
+      "nat": "GER",
+      "win": true,
+      "score": "5:2"
+     },
+     {
+      "opponent": "SCHALLER Cora Elisabeth",
+      "nat": "GER",
+      "win": false,
+      "score": "1:5"
+     },
+     {
+      "opponent": "RUSTLER Aline",
+      "nat": "GER",
+      "win": false,
+      "score": "0:5"
+     },
+     {
+      "opponent": "JAKOB Mia",
+      "nat": "GER",
+      "win": false,
+      "score": "3:5"
+     },
+     {
+      "opponent": "PAVLOVA Eva",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     }
+    ],
+    "v": 2,
+    "check": true
+   }
+  ],
+  "de": [
+   {
+    "phase": "128er Tableau",
+    "opponent": "SCHNARR Pia",
+    "nat": "GER",
+    "win": true,
+    "score": "15:12"
+   },
+   {
+    "phase": "64er Tableau",
+    "opponent": "VOGEL Greta",
+    "nat": "GER",
+    "win": false,
+    "score": "3:15"
+   }
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "file": "2018-11-24 Berlin - Int. Wittenauer Fuchs - Florett Damen U13 Einzel.pdf",
+  "date": "2018-11-24",
+  "city": "Berlin",
+  "name": "Int. Wittenauer Fuchs",
+  "category": "Florett Damen U13 Einzel",
+  "pools": [
+   {
+    "phase": "Vorrunde",
+    "bouts": [
+     {
+      "opponent": "KUHRING Fanny",
+      "nat": "GER",
+      "win": true,
+      "score": "5:2"
+     },
+     {
+      "opponent": "FRANTZ Georgia",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "SCHERBAKOV Alina",
+      "nat": "AUT",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "NENDEL Josephine",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "VON BOGENDORFF Larissa Xenia",
+      "nat": "GER",
+      "win": true,
+      "score": "5:2"
+     }
+    ],
+    "v": 5,
+    "check": true
+   },
+   {
+    "phase": "1. Zwischenrunde",
+    "bouts": [
+     {
+      "opponent": "KUHRING Fanny",
+      "nat": "GER",
+      "win": true,
+      "score": "4:1"
+     },
+     {
+      "opponent": "HAGEN Helena",
+      "nat": "GER",
+      "win": true,
+      "score": "5:2"
+     },
+     {
+      "opponent": "BENEDIX Martha",
+      "nat": "GER",
+      "win": true,
+      "score": "5:2"
+     },
+     {
+      "opponent": "LÜBEN Clara- Marlene",
+      "nat": "GER",
+      "win": true,
+      "score": "4:3"
+     }
+    ],
+    "v": 4,
+    "check": true
+   }
+  ],
+  "de": [
+   {
+    "phase": "32er Tableau",
+    "bye": true
+   },
+   {
+    "phase": "16er Tableau",
+    "opponent": "WERNER Sasha Diane",
+    "nat": "GER",
+    "win": true,
+    "score": "10:1"
+   },
+   {
+    "phase": "8er Tableau",
+    "opponent": "KUCHENBECKER Paula",
+    "nat": "GER",
+    "win": true,
+    "score": "10:6"
+   },
+   {
+    "phase": "Halbfinale",
+    "opponent": "ROHNER Emilia",
+    "nat": "GER",
+    "win": true,
+    "score": "5:1"
+   },
+   {
+    "phase": "Finale",
+    "opponent": "SEIFFERT Veranika",
+    "nat": "GER",
+    "win": true,
+    "score": "8:5"
+   }
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "file": "2018-12-08 Spremberg - Lauermann-Cup - Florett Damen U13 Einzel.pdf",
+  "date": "2018-12-08",
+  "city": "Spremberg",
+  "name": "Lauermann-Cup",
+  "category": "Florett Damen U13 Einzel",
+  "pools": [
+   {
+    "phase": "Vorrunde",
+    "bouts": [
+     {
+      "opponent": "LÜBEN Clara- Marlene",
+      "nat": "GER",
+      "win": true,
+      "score": "4:0"
+     },
+     {
+      "opponent": "LUKAS Lisa",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "HUBOLD Pia",
+      "nat": "GER",
+      "win": true,
+      "score": "5:3"
+     },
+     {
+      "opponent": "SCHNEIDER Laura-Jane",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "VON BOGENDORFF Larissa",
+      "nat": "GER",
+      "win": true,
+      "score": "5:4"
+     },
+     {
+      "opponent": "NENDEL Josephine",
+      "nat": "GER",
+      "win": true,
+      "score": "5:4"
+     }
+    ],
+    "v": 6,
+    "check": true
+   },
+   {
+    "phase": "1. Zwischenrunde",
+    "bouts": [
+     {
+      "opponent": "PLAZA Malgorzata",
+      "nat": "POL",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "VON BOGENDORFF Larissa",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "HUBOLD Pia",
+      "nat": "GER",
+      "win": true,
+      "score": "5:3"
+     },
+     {
+      "opponent": "PLAZA Zofia",
+      "nat": "POL",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "SEIFFERT Veranika",
+      "nat": "GER",
+      "win": false,
+      "score": "3:4"
+     },
+     {
+      "opponent": "WERNER Sasha Diane",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     }
+    ],
+    "v": 5,
+    "check": true
+   }
+  ],
+  "de": [
+   {
+    "phase": "32er Tableau",
+    "bye": true
+   },
+   {
+    "phase": "16er Tableau",
+    "opponent": "HUBOLD Pia",
+    "nat": "GER",
+    "win": true,
+    "score": "10:5"
+   },
+   {
+    "phase": "8er Tableau",
+    "opponent": "PLAZA Zofia",
+    "nat": "POL",
+    "win": true,
+    "score": "10:7"
+   },
+   {
+    "phase": "Halbfinale",
+    "opponent": "HOFFMANN Lina",
+    "nat": "GER",
+    "win": false,
+    "score": "5:7"
+   }
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "file": "2019-03-09 Halle - 26. Internationaler König-Pokal - Florett Damen U13 Einzel.pdf",
+  "date": "2019-03-09",
+  "city": "Halle",
+  "name": "26. Internationaler König-Pokal",
+  "category": "Florett Damen U13 Einzel",
+  "pools": [
+   {
+    "phase": "Vorrunde",
+    "bouts": [
+     {
+      "opponent": "SCHARF Hanna",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "BUCHWALD Lisbeth",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "HAGEN Helena",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "SCHNEIDER Ronja",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "ROSENSTENGEL Merle",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "KANETAKA Seisa",
+      "nat": "JPN",
+      "win": false,
+      "score": "1:5"
+     }
+    ],
+    "v": 5,
+    "check": true
+   }
+  ],
+  "de": [
+   {
+    "phase": "32er Tableau",
+    "opponent": "SCHARF Hanna",
+    "nat": "GER",
+    "win": true,
+    "score": "10:2"
+   },
+   {
+    "phase": "16er Tableau",
+    "opponent": "ENGLER Eva",
+    "nat": "GER",
+    "win": false,
+    "score": "2:10"
+   }
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "file": "2019-03-21 Wroclaw - Challenge Wratislavia - Florett Damen U13 Einzel.pdf",
+  "date": "2019-03-21",
+  "city": "Wroclaw",
+  "name": "Challenge Wratislavia",
+  "category": "Florett Damen U13 Einzel",
+  "pools": [],
+  "de": [],
+  "problems": [],
+  "ok": false
+ },
+ {
+  "file": "2019-03-30 Görlitz - Saxonian Championships - Florett Damen U14+U13 Einzel.pdf",
+  "date": "2019-03-30",
+  "city": "Görlitz",
+  "name": "Saxonian Championships",
+  "category": "Florett Damen U14+U13 Einzel",
+  "pools": [
+   {
+    "phase": "Vorrunde",
+    "bouts": [
+     {
+      "opponent": "VALZ Helena",
+      "nat": "GER",
+      "win": false,
+      "score": "2:5"
+     },
+     {
+      "opponent": "NENDEL Josephine",
+      "nat": "GER",
+      "win": true,
+      "score": "5:2"
+     },
+     {
+      "opponent": "ARNOLD Stella",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "PERL Marie",
+      "nat": "GER",
+      "win": true,
+      "score": "5:2"
+     },
+     {
+      "opponent": "KNAPP Vanessa",
+      "nat": "GER",
+      "win": true,
+      "score": "5:2"
+     }
+    ],
+    "v": 4,
+    "check": true
+   }
+  ],
+  "de": [
+   {
+    "phase": "16er Tableau",
+    "bye": true
+   },
+   {
+    "phase": "8er Tableau",
+    "opponent": "KUCHENBECKER Paula",
+    "nat": "GER",
+    "win": true,
+    "score": "10:3"
+   },
+   {
+    "phase": "Halbfinale",
+    "opponent": "KNAPP Vanessa",
+    "nat": "GER",
+    "win": true,
+    "score": "10:1"
+   },
+   {
+    "phase": "Finale",
+    "opponent": "PERL Marie",
+    "nat": "GER",
+    "win": true,
+    "score": "10:3"
+   }
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "file": "2019-03-30 Görlitz - Saxonian Championships - Florett Damen U14+U13 Team.pdf",
+  "date": "2019-03-30",
+  "city": "Görlitz",
+  "name": "Saxonian Championships",
+  "category": "Florett Damen U14+U13 Team",
+  "pools": [],
+  "de": [],
+  "problems": [],
+  "ok": false
+ },
+ {
+  "file": "2019-04-13 Schkeuditz - Tournament of the Airport - Florett Damen U17 Einzel (Ersatz fencingworldwide - KO).pdf",
+  "date": "2019-04-13",
+  "city": "Schkeuditz",
+  "name": "Tournament of the Airport",
+  "category": "Florett Damen U17 Einzel",
+  "pools": [],
+  "de": [],
+  "problems": [],
+  "ok": false
+ },
+ {
+  "file": "2019-04-13 Schkeuditz - Tournament of the Airport - Florett Damen U17 Einzel (Ersatz fencingworldwide - Vorrunde).pdf",
+  "date": "2019-04-13",
+  "city": "Schkeuditz",
+  "name": "Tournament of the Airport",
+  "category": "Florett Damen U17 Einzel",
+  "pools": [
+   {
+    "phase": "Vorrunde",
+    "bouts": [
+     {
+      "opponent": "HALBHERR Anne-",
+      "nat": "GER",
+      "win": false,
+      "score": "3:5"
+     },
+     {
+      "opponent": "PERL Marie",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "RUERS Merle",
+      "nat": "GER",
+      "win": false,
+      "score": "1:5"
+     },
+     {
+      "opponent": "LIPPOLD Emma",
+      "nat": "GER",
+      "win": false,
+      "score": "4:5"
+     },
+     {
+      "opponent": "BÖRMEL Mara",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "MICKOLEIT GER FG Schwerin",
+      "nat": null,
+      "win": true,
+      "score": "5:0"
+     }
+    ],
+    "v": 3,
+    "check": true
+   }
+  ],
+  "de": [],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "file": "2019-04-27 Weimar - Salve-Cup - Florett Damen U14+U13 Einzel.pdf",
+  "date": "2019-04-27",
+  "city": "Weimar",
+  "name": "Salve-Cup",
+  "category": "Florett Damen U14+U13 Einzel",
+  "pools": [
+   {
+    "phase": "Vorrunde",
+    "bouts": [
+     {
+      "opponent": "ROMEYKE Clara",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "SCHNEIDER Ronja",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "LUKAS Lisa",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "VON BOGENDORFF Larissa Xenia",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "BERGER Julia",
+      "nat": "GER",
+      "win": true,
+      "score": "5:2"
+     }
+    ],
+    "v": 5,
+    "check": true
+   },
+   {
+    "phase": "1. Zwischenrunde",
+    "bouts": [
+     {
+      "opponent": "VON BOGENDORFF Larissa",
+      "nat": "GER",
+      "win": true,
+      "score": "5:3"
+     },
+     {
+      "opponent": "MÜLLER Annika",
+      "nat": "GER",
+      "win": true,
+      "score": "5:4"
+     },
+     {
+      "opponent": "SCHLAUTMANN Josefine",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "BEBERHOLD Lara",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "WERNER Sasha Diane",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "BERGER Julia",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     }
+    ],
+    "v": 6,
+    "check": true
+   }
+  ],
+  "de": [
+   {
+    "phase": "32er Tableau",
+    "bye": true
+   },
+   {
+    "phase": "16er Tableau",
+    "opponent": "SCHARF Hanna",
+    "nat": "GER",
+    "win": true,
+    "score": "15:2"
+   },
+   {
+    "phase": "8er Tableau",
+    "opponent": "MÜLLER Annika",
+    "nat": "GER",
+    "win": true,
+    "score": "15:9"
+   },
+   {
+    "phase": "Halbfinale",
+    "opponent": "BERGER Julia",
+    "nat": "GER",
+    "win": true,
+    "score": "15:7"
+   },
+   {
+    "phase": "Finale",
+    "opponent": "HOFFMANN Lina",
+    "nat": "GER",
+    "win": true,
+    "score": "15:4"
+   }
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "file": "2019-05-11 Leipzig - Allstar Deutschland Challenge - Degen Damen U14+U13 Einzel.pdf",
+  "date": "2019-05-11",
+  "city": "Leipzig",
+  "name": "Allstar Deutschland Challenge",
+  "category": "Degen Damen U14+U13 Einzel",
+  "pools": [
+   {
+    "phase": "Vorrunde",
+    "bouts": [
+     {
+      "opponent": "HELMRATH Emilia",
+      "nat": "GER",
+      "win": true,
+      "score": "5:3"
+     },
+     {
+      "opponent": "JIRMANN Mathilde",
+      "nat": "GER",
+      "win": true,
+      "score": "5:4"
+     },
+     {
+      "opponent": "LÖHLER Lilli",
+      "nat": "GER",
+      "win": false,
+      "score": "4:5"
+     },
+     {
+      "opponent": "HUSMANN Lena",
+      "nat": "GER",
+      "win": true,
+      "score": "5:4"
+     },
+     {
+      "opponent": "ZWICKER Isabella",
+      "nat": "GER",
+      "win": false,
+      "score": "4:5"
+     },
+     {
+      "opponent": "KLEUKER Dan",
+      "nat": "GER",
+      "win": false,
+      "score": "4:5"
+     }
+    ],
+    "v": 3,
+    "check": true
+   },
+   {
+    "phase": "1. Zwischenrunde",
+    "bouts": [
+     {
+      "opponent": "BERNSTEIN Viktoria",
+      "nat": "GER",
+      "win": false,
+      "score": "3:4"
+     },
+     {
+      "opponent": "FRAHM Emilie",
+      "nat": "GER",
+      "win": true,
+      "score": "5:4"
+     },
+     {
+      "opponent": "REINKE Sophie",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "VON BOGENDORFF Larissa",
+      "nat": "GER",
+      "win": true,
+      "score": "5:4"
+     },
+     {
+      "opponent": "GIORDANO Ginevra",
+      "nat": "BRA",
+      "win": false,
+      "score": "1:5"
+     },
+     {
+      "opponent": "OBERENDER Yara",
+      "nat": "GER",
+      "win": true,
+      "score": "4:1"
+     }
+    ],
+    "v": 4,
+    "check": true
+   }
+  ],
+  "de": [
+   {
+    "phase": "64er Tableau",
+    "opponent": "HEISE Teska Julia",
+    "nat": "GER",
+    "win": true,
+    "score": "15:1"
+   },
+   {
+    "phase": "32er Tableau",
+    "opponent": "RÖSELER Josie",
+    "nat": "GER",
+    "win": false,
+    "score": "6:15"
+   }
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "file": "2019-05-25 Moers - German Championships - Florett Damen U13 Einzel.pdf",
+  "date": "2019-05-25",
+  "city": "Moers",
+  "name": "German Championships",
+  "category": "Florett Damen U13 Einzel",
+  "pools": [],
+  "de": [],
+  "problems": [],
+  "ok": false
+ },
+ {
+  "file": "2019-05-25 Moers - German Championships - Florett Damen U14+U13 Team.pdf",
+  "date": "2019-05-25",
+  "city": "Moers",
+  "name": "German Championships",
+  "category": "Florett Damen U14+U13 Team",
+  "pools": [],
+  "de": [],
+  "problems": [],
+  "ok": false
+ },
+ {
+  "file": "2019-06-15 Dresden - Central German Championships - Florett Damen U13 Einzel.pdf",
+  "date": "2019-06-15",
+  "city": "Dresden",
+  "name": "Central German Championships",
+  "category": "Florett Damen U13 Einzel",
+  "pools": [
+   {
+    "phase": "Vorrunde",
+    "bouts": [
+     {
+      "opponent": "MÜLLER Annika",
+      "nat": "GER",
+      "win": true,
+      "score": "5:2"
+     },
+     {
+      "opponent": "OBERLÄNDER Kiara",
+      "nat": "GER",
+      "win": true,
+      "score": "5:2"
+     },
+     {
+      "opponent": "LUKAS Lisa",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "KNAPP Vanessa",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     }
+    ],
+    "v": 4,
+    "check": true
+   },
+   {
+    "phase": "1. Zwischenrunde",
+    "bouts": [
+     {
+      "opponent": "LUKAS Lisa",
+      "nat": "GER",
+      "win": true,
+      "score": "5:2"
+     },
+     {
+      "opponent": "OEHLER Sophia",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "MÜLLER Annika",
+      "nat": "GER",
+      "win": true,
+      "score": "5:2"
+     },
+     {
+      "opponent": "SCHNEIDER Ronja",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     }
+    ],
+    "v": 4,
+    "check": true
+   }
+  ],
+  "de": [
+   {
+    "phase": "32er Tableau",
+    "bye": true
+   },
+   {
+    "phase": "16er Tableau",
+    "opponent": "SCHARF Hanna",
+    "nat": "GER",
+    "win": true,
+    "score": "10:1"
+   },
+   {
+    "phase": "8er Tableau",
+    "opponent": "OEHLER Sophia",
+    "nat": "GER",
+    "win": true,
+    "score": "9:7"
+   },
+   {
+    "phase": "Halbfinale",
+    "opponent": "PERL Marie",
+    "nat": "GER",
+    "win": false,
+    "score": "7:10"
+   }
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "file": "2019-09-21 Jena - Fair Resort Cup - Florett Damen U17 Einzel.pdf",
+  "date": "2019-09-21",
+  "city": "Jena",
+  "name": "Fair Resort Cup",
+  "category": "Florett Damen U17 Einzel",
+  "pools": [
+   {
+    "phase": "Vorrunde",
+    "bouts": [
+     {
+      "opponent": "ARNOLD Stella",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "BALLE Jennifer",
+      "nat": "GER",
+      "win": false,
+      "score": "1:5"
+     },
+     {
+      "opponent": "OEHLER Sophia",
+      "nat": "GER",
+      "win": true,
+      "score": "5:2"
+     },
+     {
+      "opponent": "RATZ Victoria",
+      "nat": "GER",
+      "win": true,
+      "score": "5:3"
+     },
+     {
+      "opponent": "GESCH Rubina Rose",
+      "nat": "GER",
+      "win": true,
+      "score": "5:2"
+     },
+     {
+      "opponent": "BÖHLAND Emely",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     }
+    ],
+    "v": 5,
+    "check": true
+   }
+  ],
+  "de": [
+   {
+    "phase": "128er Tableau",
+    "bye": true
+   },
+   {
+    "phase": "64er Tableau",
+    "opponent": "SCHNARR Pia",
+    "nat": "GER",
+    "win": true,
+    "score": "15:8"
+   },
+   {
+    "phase": "32er Tableau",
+    "opponent": "WITT Lara",
+    "nat": "GER",
+    "win": false,
+    "score": "6:15"
+   }
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "file": "2019-11-09 Meißen - Cup of Elbland - Florett Damen U15 Einzel.pdf",
+  "date": "2019-11-09",
+  "city": "Meißen",
+  "name": "Cup of Elbland",
+  "category": "Florett Damen U15 Einzel",
+  "pools": [
+   {
+    "phase": "Vorrunde",
+    "bouts": [
+     {
+      "opponent": "HERWIG Merle",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "BENEDIX Martha",
+      "nat": "GER",
+      "win": true,
+      "score": "5:3"
+     },
+     {
+      "opponent": "SCHARF Hanna",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "OPP Ronja",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "KUCHENBECKER Paula",
+      "nat": "GER",
+      "win": true,
+      "score": "5:4"
+     }
+    ],
+    "v": 5,
+    "check": true
+   },
+   {
+    "phase": "1. Zwischenrunde",
+    "bouts": [
+     {
+      "opponent": "OBERLÄNDER Kiara",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "HERWIG Merle",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "KNAPP Vanessa",
+      "nat": "GER",
+      "win": true,
+      "score": "5:3"
+     },
+     {
+      "opponent": "ARNOLD Stella",
+      "nat": "GER",
+      "win": true,
+      "score": "5:2"
+     }
+    ],
+    "v": 4,
+    "check": true
+   }
+  ],
+  "de": [
+   {
+    "phase": "32er Tableau",
+    "bye": true
+   },
+   {
+    "phase": "16er Tableau",
+    "opponent": "OPP Ronja",
+    "nat": "GER",
+    "win": true,
+    "score": "15:4"
+   },
+   {
+    "phase": "8er Tableau",
+    "opponent": "BENEDIX Martha",
+    "nat": "GER",
+    "win": true,
+    "score": "15:4"
+   },
+   {
+    "phase": "Halbfinale",
+    "opponent": "ARNOLD Stella",
+    "nat": "GER",
+    "win": true,
+    "score": "14:13"
+   },
+   {
+    "phase": "Finale",
+    "opponent": "PERL Marie",
+    "nat": "GER",
+    "win": true,
+    "score": "15:11"
+   }
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "file": "2019-12-07 Spremberg - Lauermann-Cup - Florett Damen U15 Einzel.pdf",
+  "date": "2019-12-07",
+  "city": "Spremberg",
+  "name": "Lauermann-Cup",
+  "category": "Florett Damen U15 Einzel",
+  "pools": [
+   {
+    "phase": "Vorrunde",
+    "bouts": [
+     {
+      "opponent": "BENEDIX Martha",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "DURAND Yunah",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "FRIGEWSKI Joy",
+      "nat": "GER",
+      "win": true,
+      "score": "5:4"
+     },
+     {
+      "opponent": "LÜBEN Clara- Marlene",
+      "nat": "GER",
+      "win": false,
+      "score": "1:5"
+     },
+     {
+      "opponent": "ERTEL Alisa",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "HUBOLD Pia",
+      "nat": "GER",
+      "win": true,
+      "score": "5:3"
+     }
+    ],
+    "v": 5,
+    "check": true
+   },
+   {
+    "phase": "1. Zwischenrunde",
+    "bouts": [
+     {
+      "opponent": "KUHRING Fanny",
+      "nat": "GER",
+      "win": true,
+      "score": "5:3"
+     },
+     {
+      "opponent": "OPP Ronja",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "ARNOLD Stella",
+      "nat": "GER",
+      "win": true,
+      "score": "5:2"
+     },
+     {
+      "opponent": "KÖSLING Anik",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "HERWIG Merle",
+      "nat": "GER",
+      "win": true,
+      "score": "5:2"
+     }
+    ],
+    "v": 5,
+    "check": true
+   }
+  ],
+  "de": [
+   {
+    "phase": "32er Tableau",
+    "opponent": "DURAND Yunah",
+    "nat": "GER",
+    "win": true,
+    "score": "15:2"
+   },
+   {
+    "phase": "16er Tableau",
+    "opponent": "OLSEN Nora",
+    "nat": "GER",
+    "win": true,
+    "score": "15:2"
+   },
+   {
+    "phase": "8er Tableau",
+    "opponent": "LÜBEN Clara- Marlene",
+    "nat": "GER",
+    "win": false,
+    "score": "12:15"
+   }
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "file": "2020-02-29 Aue - Saxonian Championships - Florett Damen U15 Einzel.pdf",
+  "date": "2020-02-29",
+  "city": "Aue",
+  "name": "Saxonian Championships",
+  "category": "Florett Damen U15 Einzel",
+  "pools": [
+   {
+    "phase": "Vorrunde",
+    "bouts": [
+     {
+      "opponent": "KUCHENBECKER Paula",
+      "nat": "GER",
+      "win": false,
+      "score": "3:5"
+     },
+     {
+      "opponent": "KUCHENBECKER Lotte",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "SÄNDIG Anne",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "BENEDIX Martha",
+      "nat": "GER",
+      "win": true,
+      "score": "5:2"
+     },
+     {
+      "opponent": "SCHLAUTMANN Josefine",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "SCHARF Hanna",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     }
+    ],
+    "v": 5,
+    "check": true
+   }
+  ],
+  "de": [
+   {
+    "phase": "16er Tableau",
+    "bye": true
+   },
+   {
+    "phase": "8er Tableau",
+    "opponent": "KNAPP Vanessa",
+    "nat": "GER",
+    "win": true,
+    "score": "15:3"
+   },
+   {
+    "phase": "Halbfinale",
+    "opponent": "ROSENSTENGEL Merle",
+    "nat": "GER",
+    "win": true,
+    "score": "15:9"
+   },
+   {
+    "phase": "Finale",
+    "opponent": "KUCHENBECKER Paula",
+    "nat": "GER",
+    "win": true,
+    "score": "15:3"
+   }
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "file": "2020-02-29 Aue - Saxonian Championships - Florett Damen U15 Team.pdf",
+  "date": "2020-02-29",
+  "city": "Aue",
+  "name": "Saxonian Championships",
+  "category": "Florett Damen U15 Team",
+  "pools": [],
+  "de": [],
+  "problems": [],
+  "ok": false
+ },
+ {
+  "file": "2020-02-29 Aue - Saxonian Championships - Florett Damen U17 Einzel.pdf",
+  "date": "2020-02-29",
+  "city": "Aue",
+  "name": "Saxonian Championships",
+  "category": "Florett Damen U17 Einzel",
+  "pools": [
+   {
+    "phase": "Vorrunde",
+    "bouts": [
+     {
+      "opponent": "KNAPP Vanessa",
+      "nat": "GER",
+      "win": true,
+      "score": "5:2"
+     },
+     {
+      "opponent": "SIBILLA Hannah",
+      "nat": "GER",
+      "win": false,
+      "score": "2:5"
+     },
+     {
+      "opponent": "WEMME Lina Elisabeth",
+      "nat": "GER",
+      "win": true,
+      "score": "5:3"
+     },
+     {
+      "opponent": "BENEDIX Martha",
+      "nat": "GER",
+      "win": true,
+      "score": "5:4"
+     },
+     {
+      "opponent": "ROSENSTENGEL Merle",
+      "nat": "GER",
+      "win": true,
+      "score": "5:3"
+     },
+     {
+      "opponent": "DIETRICH Maja",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "KUCHENBECKER Paula",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "ARNOLD Stella",
+      "nat": "GER",
+      "win": false,
+      "score": "2:5"
+     }
+    ],
+    "v": 6,
+    "check": true
+   }
+  ],
+  "de": [
+   {
+    "phase": "16er Tableau",
+    "opponent": "LOHS Lilian",
+    "nat": "GER",
+    "win": true,
+    "score": "15:3"
+   },
+   {
+    "phase": "8er Tableau",
+    "opponent": "WEMME Lina Elisabeth",
+    "nat": "GER",
+    "win": true,
+    "score": "15:13"
+   },
+   {
+    "phase": "Halbfinale",
+    "opponent": "SCHALLER Cora Elisabeth",
+    "nat": "GER",
+    "win": false,
+    "score": "5:15"
+   }
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "file": "2020-02-29 Aue - Saxonian Championships - Florett Damen U17 Team.pdf",
+  "date": "2020-02-29",
+  "city": "Aue",
+  "name": "Saxonian Championships",
+  "category": "Florett Damen U17 Team",
+  "pools": [],
+  "de": [],
+  "problems": [],
+  "ok": false
+ },
+ {
+  "file": "2020-03-08 Altenburg - Central German Championships - Florett Damen U15 Einzel.pdf",
+  "date": "2020-03-08",
+  "city": "Altenburg",
+  "name": "Central German Championships",
+  "category": "Florett Damen U15 Einzel",
+  "pools": [
+   {
+    "phase": "Vorrunde",
+    "bouts": [
+     {
+      "opponent": "KUCHENBECKER Lotte",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "BENEDIX Martha",
+      "nat": "GER",
+      "win": true,
+      "score": "5:3"
+     },
+     {
+      "opponent": "ROSENSTENGEL Merle",
+      "nat": "GER",
+      "win": true,
+      "score": "5:3"
+     },
+     {
+      "opponent": "SCHRÖDER Josephine",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "RUTZ Antonia",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     }
+    ],
+    "v": 5,
+    "check": true
+   },
+   {
+    "phase": "1. Zwischenrunde",
+    "bouts": [
+     {
+      "opponent": "GEBAUER Luisa",
+      "nat": "GER",
+      "win": true,
+      "score": "5:4"
+     },
+     {
+      "opponent": "ARNOLD Stella",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "SCHRÖDER Josephine",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "RUTZ Antonia",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "KARIUS Bele",
+      "nat": "GER",
+      "win": true,
+      "score": "5:2"
+     }
+    ],
+    "v": 5,
+    "check": true
+   }
+  ],
+  "de": [
+   {
+    "phase": "32er Tableau",
+    "bye": true
+   },
+   {
+    "phase": "16er Tableau",
+    "opponent": "SCHARF Hanna",
+    "nat": "GER",
+    "win": true,
+    "score": "15:7"
+   },
+   {
+    "phase": "8er Tableau",
+    "opponent": "KUCHENBECKER Lotte",
+    "nat": "GER",
+    "win": true,
+    "score": "15:4"
+   },
+   {
+    "phase": "Halbfinale",
+    "opponent": "ARNOLD Stella",
+    "nat": "GER",
+    "win": true,
+    "score": "15:5"
+   },
+   {
+    "phase": "Finale",
+    "opponent": "OEHLER Sophia",
+    "nat": "GER",
+    "win": true,
+    "score": "15:7"
+   }
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "file": "2020-10-03 Aue - Erzgebirgs-Cup - Degen Damen U17 Einzel.pdf",
+  "date": "2020-10-03",
+  "city": "Aue",
+  "name": "Erzgebirgs-Cup",
+  "category": "Degen Damen U17 Einzel",
+  "pools": [
+   {
+    "phase": "Vorrunde",
+    "bouts": [
+     {
+      "opponent": "ZIEGLER Luise",
+      "nat": "GER",
+      "win": false,
+      "score": "1:5"
+     },
+     {
+      "opponent": "MAIER Paula-Marlen",
+      "nat": "GER",
+      "win": true,
+      "score": "5:3"
+     },
+     {
+      "opponent": "EIF Katja",
+      "nat": "GER",
+      "win": true,
+      "score": "5:4"
+     },
+     {
+      "opponent": "STIRNWEIS Lioba",
+      "nat": "GER",
+      "win": true,
+      "score": "5:2"
+     },
+     {
+      "opponent": "KNAPP Vanessa",
+      "nat": "GER",
+      "win": true,
+      "score": "5:4"
+     }
+    ],
+    "v": 4,
+    "check": true
+   }
+  ],
+  "de": [
+   {
+    "phase": "32er Tableau",
+    "opponent": "BILOVOL Susanna",
+    "nat": "GER",
+    "win": true,
+    "score": "15:11"
+   },
+   {
+    "phase": "16er Tableau",
+    "opponent": "MIELKE Lisa Marie",
+    "nat": "GER",
+    "win": false,
+    "score": "14:15"
+   }
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "file": "2021-06-17 Wroclaw - Challenge Wratislavia - Florett Damen U15 Einzel.pdf",
+  "date": "2021-06-17",
+  "city": "Wroclaw",
+  "name": "Challenge Wratislavia",
+  "category": "Florett Damen U15 Einzel",
+  "pools": [],
+  "de": [],
+  "problems": [],
+  "ok": false
+ },
+ {
+  "file": "2021-07-16 Dresden - SFV Season end Tournament - Florett Damen U15 Einzel.pdf",
+  "date": "2021-07-16",
+  "city": "Dresden",
+  "name": "SFV Season end Tournament",
+  "category": "Florett Damen U15 Einzel",
+  "pools": [
+   {
+    "phase": "Vorrunde",
+    "bouts": [
+     {
+      "opponent": "ARNOLD Stella",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "ARNOLD Eva",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "ROSENSTENGEL Merle",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "BENEDIX Martha",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "GRUND Florentine",
+      "nat": "GER",
+      "win": true,
+      "score": "5:3"
+     }
+    ],
+    "v": 5,
+    "check": true
+   }
+  ],
+  "de": [
+   {
+    "phase": "8er Tableau",
+    "bye": true
+   },
+   {
+    "phase": "Halbfinale",
+    "opponent": "ROSENSTENGEL Merle",
+    "nat": "GER",
+    "win": true,
+    "score": "15:7"
+   },
+   {
+    "phase": "Finale",
+    "opponent": "BENEDIX Martha",
+    "nat": "GER",
+    "win": true,
+    "score": "15:13"
+   }
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "file": "2021-07-16 Dresden - SFV Season end Tournament - Florett Damen U17 Einzel.pdf",
+  "date": "2021-07-16",
+  "city": "Dresden",
+  "name": "SFV Season end Tournament",
+  "category": "Florett Damen U17 Einzel",
+  "pools": [
+   {
+    "phase": "Vorrunde",
+    "bouts": [
+     {
+      "opponent": "BENEDIX Martha",
+      "nat": "GER",
+      "win": true,
+      "score": "5:4"
+     },
+     {
+      "opponent": "WEMME Lina Elisabeth",
+      "nat": "GER",
+      "win": false,
+      "score": "4:5"
+     },
+     {
+      "opponent": "LOHS Lilian",
+      "nat": "GER",
+      "win": true,
+      "score": "5:3"
+     },
+     {
+      "opponent": "THIERBACH Isabell",
+      "nat": "GER",
+      "win": false,
+      "score": "1:5"
+     },
+     {
+      "opponent": "OBERLÄNDER Kiara",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "ROSENSTENGEL Merle",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "PERL Marie",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "ROSENSTENGEL Emma",
+      "nat": "GER",
+      "win": true,
+      "score": "4:3"
+     }
+    ],
+    "v": 6,
+    "check": true
+   }
+  ],
+  "de": [
+   {
+    "phase": "16er Tableau",
+    "bye": true
+   },
+   {
+    "phase": "8er Tableau",
+    "opponent": "ROSENSTENGEL Emma",
+    "nat": "GER",
+    "win": true,
+    "score": "15:8"
+   },
+   {
+    "phase": "Halbfinale",
+    "opponent": "WEMME Lina Elisabeth",
+    "nat": "GER",
+    "win": true,
+    "score": "13:12"
+   },
+   {
+    "phase": "Finale",
+    "opponent": "BENEDIX Martha",
+    "nat": "GER",
+    "win": true,
+    "score": "15:8"
+   }
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "file": "2021-09-19 Jena - International Tournament - Florett Damen U17 Einzel.pdf",
+  "date": "2021-09-19",
+  "city": "Jena",
+  "name": "International Tournament",
+  "category": "Florett Damen U17 Einzel",
+  "pools": [
+   {
+    "phase": "Vorrunde",
+    "bouts": [
+     {
+      "opponent": "HERWIG Merle",
+      "nat": "GER",
+      "win": true,
+      "score": "5:3"
+     },
+     {
+      "opponent": "TROPMANN Anastasia",
+      "nat": "GER",
+      "win": true,
+      "score": "5:2"
+     },
+     {
+      "opponent": "RANFT Abby",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "POPOV Anna - Sophia",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "BAAS Svenja",
+      "nat": "GER",
+      "win": true,
+      "score": "5:2"
+     }
+    ],
+    "v": 5,
+    "check": true
+   },
+   {
+    "phase": "1. Zwischenrunde",
+    "bouts": [
+     {
+      "opponent": "KRAUSE Frida",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "GÜNDEL Aurelia",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "ARNOLD Stella",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "TROPMANN Anastasia",
+      "nat": "GER",
+      "win": true,
+      "score": "5:4"
+     },
+     {
+      "opponent": "KRAFT Maja",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     }
+    ],
+    "v": 5,
+    "check": true
+   }
+  ],
+  "de": [
+   {
+    "phase": "64er Tableau",
+    "bye": true
+   },
+   {
+    "phase": "32er Tableau",
+    "opponent": "PAVLOVA Eva",
+    "nat": "GER",
+    "win": true,
+    "score": "15:11"
+   },
+   {
+    "phase": "16er Tableau",
+    "opponent": "ROSENSTENGEL Merle",
+    "nat": "GER",
+    "win": true,
+    "score": "15:1"
+   },
+   {
+    "phase": "8er Tableau",
+    "opponent": "SCHNARR Sophia",
+    "nat": "GER",
+    "win": true,
+    "score": "15:3"
+   },
+   {
+    "phase": "Halbfinale",
+    "opponent": "ZONI Lea",
+    "nat": "GER",
+    "win": false,
+    "score": "8:15"
+   }
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "file": "2021-09-25 Jena - International Tournament - Florett Damen U20 Einzel.pdf",
+  "date": "2021-09-25",
+  "city": "Jena",
+  "name": "International Tournament",
+  "category": "Florett Damen U20 Einzel",
+  "pools": [
+   {
+    "phase": "Vorrunde",
+    "bouts": [
+     {
+      "opponent": "KUKLA Ann- Sophie",
+      "nat": "GER",
+      "win": true,
+      "score": "5:3"
+     },
+     {
+      "opponent": "ZONI Lea",
+      "nat": "GER",
+      "win": false,
+      "score": "4:5"
+     },
+     {
+      "opponent": "IVO Johanna",
+      "nat": "GER",
+      "win": true,
+      "score": "5:2"
+     },
+     {
+      "opponent": "HOLLAND-CUNZ Luca",
+      "nat": "GER",
+      "win": false,
+      "score": "1:5"
+     },
+     {
+      "opponent": "METZ Rike",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "CHARLIER Amandine",
+      "nat": "BEL",
+      "win": true,
+      "score": "5:3"
+     }
+    ],
+    "v": 4,
+    "check": true
+   }
+  ],
+  "de": [
+   {
+    "phase": "128er Tableau",
+    "bye": true
+   },
+   {
+    "phase": "64er Tableau",
+    "opponent": "HASSINGER Liliane",
+    "nat": "GER",
+    "win": true,
+    "score": "15:8"
+   },
+   {
+    "phase": "32er Tableau",
+    "opponent": "KOTHIERINGER Anna Sophie",
+    "nat": "GER",
+    "win": false,
+    "score": "6:15"
+   }
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "file": "2021-10-23 Moers - Sparkassen-Cup - Florett Damen U17 Einzel.pdf",
+  "date": "2021-10-23",
+  "city": "Moers",
+  "name": "Sparkassen-Cup",
+  "category": "Florett Damen U17 Einzel",
+  "pools": [
+   {
+    "phase": "Vorrunde",
+    "bouts": [
+     {
+      "opponent": "SCHNARR Pia",
+      "nat": "GER",
+      "win": true,
+      "score": "5:2"
+     },
+     {
+      "opponent": "SCHOMAKER Franziska",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "ROHNER Emilia",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "GESCH Rubina Rose",
+      "nat": "GER",
+      "win": true,
+      "score": "5:3"
+     },
+     {
+      "opponent": "KÖLL Teresa",
+      "nat": "GER",
+      "win": true,
+      "score": "5:2"
+     }
+    ],
+    "v": 5,
+    "check": true
+   }
+  ],
+  "de": [
+   {
+    "phase": "64er Tableau",
+    "opponent": "HUBOLD Pia",
+    "nat": "GER",
+    "win": true,
+    "score": "15:1"
+   },
+   {
+    "phase": "32er Tableau",
+    "opponent": "KURLUS Carina Kim",
+    "nat": "GER",
+    "win": true,
+    "score": "15:12"
+   },
+   {
+    "phase": "16er Tableau",
+    "opponent": "HOFFMANN Alexia",
+    "nat": "GER",
+    "win": true,
+    "score": "15:9"
+   },
+   {
+    "phase": "8er Tableau",
+    "opponent": "ZONI Lea",
+    "nat": "GER",
+    "win": false,
+    "score": "5:15"
+   }
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "file": "2021-10-24 Moers - International Tournament - Florett Damen U20 Einzel.pdf",
+  "date": "2021-10-24",
+  "city": "Moers",
+  "name": "International Tournament",
+  "category": "Florett Damen U20 Einzel",
+  "pools": [
+   {
+    "phase": "Vorrunde",
+    "bouts": [
+     {
+      "opponent": "SCHWANKE Virginia Angelina",
+      "nat": "GER",
+      "win": false,
+      "score": "4:5"
+     },
+     {
+      "opponent": "MERT Buket",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "JORDENS Heloise",
+      "nat": "BEL",
+      "win": true,
+      "score": "5:2"
+     },
+     {
+      "opponent": "GÖTZE Luzie",
+      "nat": "GER",
+      "win": true,
+      "score": "5:3"
+     },
+     {
+      "opponent": "OYMANN Renee",
+      "nat": "GER",
+      "win": false,
+      "score": "2:5"
+     }
+    ],
+    "v": 3,
+    "check": true
+   }
+  ],
+  "de": [
+   {
+    "phase": "128er Tableau",
+    "bye": true
+   },
+   {
+    "phase": "64er Tableau",
+    "opponent": "JORDENS Heloise",
+    "nat": "BEL",
+    "win": false,
+    "score": "5:15"
+   }
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "file": "2022-03-12 Görlitz - Saxonian Championships - Degen Damen U17 Team.pdf",
+  "date": "2022-03-12",
+  "city": "Görlitz",
+  "name": "Saxonian Championships",
+  "category": "Degen Damen U17 Team",
+  "pools": [],
+  "de": [],
+  "problems": [],
+  "ok": false
+ },
+ {
+  "file": "2022-03-12 Görlitz - Saxonian Championships - Florett Damen Senior Einzel.pdf",
+  "date": "2022-03-12",
+  "city": "Görlitz",
+  "name": "Saxonian Championships",
+  "category": "Florett Damen Senior Einzel",
+  "pools": [
+   {
+    "phase": "Vorrunde",
+    "bouts": [
+     {
+      "opponent": "SCHALLER Cora Elisabeth",
+      "nat": "GER",
+      "win": false,
+      "score": "1:5"
+     },
+     {
+      "opponent": "PERL Marie",
+      "nat": "GER",
+      "win": true,
+      "score": "5:2"
+     },
+     {
+      "opponent": "BENEDIX Martha",
+      "nat": "GER",
+      "win": false,
+      "score": "4:5"
+     },
+     {
+      "opponent": "SIBILLA Hannah",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "ZIEPEL Clarissa",
+      "nat": "GER",
+      "win": false,
+      "score": "1:5"
+     }
+    ],
+    "v": 2,
+    "check": true
+   }
+  ],
+  "de": [
+   {
+    "phase": "16er Tableau",
+    "opponent": "LOHS Lilian",
+    "nat": "GER",
+    "win": true,
+    "score": "15:8"
+   },
+   {
+    "phase": "8er Tableau",
+    "opponent": "KELLER Emilia",
+    "nat": "GER",
+    "win": false,
+    "score": "13:15"
+   }
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "file": "2022-03-12 Görlitz - Saxonian Championships - Florett Damen U17 Einzel.pdf",
+  "date": "2022-03-12",
+  "city": "Görlitz",
+  "name": "Saxonian Championships",
+  "category": "Florett Damen U17 Einzel",
+  "pools": [
+   {
+    "phase": "Vorrunde",
+    "bouts": [
+     {
+      "opponent": "BENEDIX Martha",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "RANFT Abby",
+      "nat": "GER",
+      "win": true,
+      "score": "5:4"
+     },
+     {
+      "opponent": "BACH Marie",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "PERL Marie",
+      "nat": "GER",
+      "win": false,
+      "score": "2:5"
+     },
+     {
+      "opponent": "ROSENSTENGEL Merle",
+      "nat": "GER",
+      "win": true,
+      "score": "5:2"
+     }
+    ],
+    "v": 4,
+    "check": true
+   }
+  ],
+  "de": [
+   {
+    "phase": "8er Tableau",
+    "bye": true
+   },
+   {
+    "phase": "Halbfinale",
+    "opponent": "BENEDIX Martha",
+    "nat": "GER",
+    "win": false,
+    "score": "14:15"
+   }
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "file": "2022-03-12 Görlitz - Saxonian Championships - Florett Damen U17 Team.pdf",
+  "date": "2022-03-12",
+  "city": "Görlitz",
+  "name": "Saxonian Championships",
+  "category": "Florett Damen U17 Team",
+  "pools": [],
+  "de": [],
+  "problems": [],
+  "ok": false
+ },
+ {
+  "file": "2022-03-20 Halle - Internationaler König-Pokal - Florett Damen U17 Einzel.pdf",
+  "date": "2022-03-20",
+  "city": "Halle",
+  "name": "Internationaler König-Pokal",
+  "category": "Florett Damen U17 Einzel",
+  "pools": [
+   {
+    "phase": "Vorrunde",
+    "bouts": [
+     {
+      "opponent": "KARIUS Bele",
+      "nat": "GER",
+      "win": true,
+      "score": "5:2"
+     },
+     {
+      "opponent": "BEYER Lilly Pia",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "SELMAYR Sarah",
+      "nat": "GER",
+      "win": true,
+      "score": "5:3"
+     },
+     {
+      "opponent": "ENGLER Eva",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "GUO Ellen Yiyun",
+      "nat": "GER",
+      "win": true,
+      "score": "5:4"
+     }
+    ],
+    "v": 5,
+    "check": true
+   }
+  ],
+  "de": [
+   {
+    "phase": "64er Tableau",
+    "bye": true
+   },
+   {
+    "phase": "32er Tableau",
+    "opponent": "PAVLOVA Eva",
+    "nat": "GER",
+    "win": true,
+    "score": "15:7"
+   },
+   {
+    "phase": "16er Tableau",
+    "opponent": "FRIGEWSKI Joy",
+    "nat": "GER",
+    "win": true,
+    "score": "15:7"
+   },
+   {
+    "phase": "8er Tableau",
+    "opponent": "SEIFFERT Veranika",
+    "nat": "GER",
+    "win": true,
+    "score": "15:11"
+   },
+   {
+    "phase": "Halbfinale",
+    "opponent": "ARNELA Lucia",
+    "nat": "GER",
+    "win": false,
+    "score": "9:15"
+   }
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "file": "2022-04-02 Schkeuditz - Tournament of the Airport - Florett Damen U17 Einzel.pdf",
+  "date": "2022-04-02",
+  "city": "Schkeuditz",
+  "name": "Tournament of the Airport",
+  "category": "Florett Damen U17 Einzel",
+  "pools": [
+   {
+    "phase": "Vorrunde",
+    "bouts": [
+     {
+      "opponent": "ROHNER Emilia",
+      "nat": "GER",
+      "win": false,
+      "score": "2:5"
+     },
+     {
+      "opponent": "KARIUS Bele",
+      "nat": "GER",
+      "win": true,
+      "score": "5:3"
+     },
+     {
+      "opponent": "HUBOLD Pia",
+      "nat": "GER",
+      "win": true,
+      "score": "5:3"
+     },
+     {
+      "opponent": "ROSENSTENGEL Merle",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "AL HASHIM Rana",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     }
+    ],
+    "v": 4,
+    "check": true
+   },
+   {
+    "phase": "1. Zwischenrunde",
+    "bouts": [
+     {
+      "opponent": "BENEDIX Martha",
+      "nat": "GER",
+      "win": true,
+      "score": "5:3"
+     },
+     {
+      "opponent": "RANFT Abby",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "AL HASHIM Rana",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "TAUBITZ Elina Annalena",
+      "nat": "GER",
+      "win": true,
+      "score": "5:2"
+     },
+     {
+      "opponent": "HUBOLD Pia",
+      "nat": "GER",
+      "win": false,
+      "score": "3:5"
+     }
+    ],
+    "v": 4,
+    "check": true
+   }
+  ],
+  "de": [
+   {
+    "phase": "16er Tableau",
+    "opponent": "KARIUS Bele",
+    "nat": "GER",
+    "win": true,
+    "score": "15:9"
+   },
+   {
+    "phase": "8er Tableau",
+    "opponent": "FRIGEWSKI Joy",
+    "nat": "GER",
+    "win": true,
+    "score": "15:5"
+   },
+   {
+    "phase": "Halbfinale",
+    "opponent": "BENEDIX Martha",
+    "nat": "GER",
+    "win": true,
+    "score": "15:12"
+   },
+   {
+    "phase": "Finale",
+    "opponent": "SEIFFERT Veranika",
+    "nat": "GER",
+    "win": false,
+    "score": "3:15"
+   }
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "file": "2022-05-07 Winsen Luhe - German Championships - Florett Damen U17 Einzel.pdf",
+  "date": "2022-05-07",
+  "city": "Winsen Luhe",
+  "name": "German Championships",
+  "category": "Florett Damen U17 Einzel",
+  "pools": [
+   {
+    "phase": "Vorrunde",
+    "bouts": [
+     {
+      "opponent": "SCHRÖDER Josephine",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "PALADINI Giuliana",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "BEHLKE Ronja",
+      "nat": "GER",
+      "win": true,
+      "score": "5:2"
+     },
+     {
+      "opponent": "FRIGEWSKI Joy",
+      "nat": "GER",
+      "win": true,
+      "score": "5:3"
+     },
+     {
+      "opponent": "ROHNER Emilia",
+      "nat": "GER",
+      "win": true,
+      "score": "5:3"
+     },
+     {
+      "opponent": "SCHMÜSER Emma",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     }
+    ],
+    "v": 6,
+    "check": true
+   }
+  ],
+  "de": [
+   {
+    "phase": "128er Tableau",
+    "bye": true
+   },
+   {
+    "phase": "64er Tableau",
+    "opponent": "UMLAUF Mara Anneke",
+    "nat": "GER",
+    "win": true,
+    "score": "15:1"
+   },
+   {
+    "phase": "32er Tableau",
+    "opponent": "GOGOLIN Kim",
+    "nat": "GER",
+    "win": true,
+    "score": "15:5"
+   },
+   {
+    "phase": "16er Tableau",
+    "opponent": "GESCH Rubina Rose",
+    "nat": "GER",
+    "win": true,
+    "score": "15:7"
+   },
+   {
+    "phase": "8er Tableau",
+    "opponent": "JAKOB Mia",
+    "nat": "GER",
+    "win": true,
+    "score": "15:6"
+   },
+   {
+    "phase": "Halbfinale",
+    "opponent": "BENEDIX Martha",
+    "nat": "GER",
+    "win": true,
+    "score": "14:13"
+   },
+   {
+    "phase": "Finale",
+    "opponent": "SEIFFERT Veranika",
+    "nat": "GER",
+    "win": true,
+    "score": "15:13"
+   }
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "file": "2022-10-22 Stuttgart BadCannstatt - Adolf-Ermer-Cup - Florett Damen U20 Einzel.pdf",
+  "date": "2022-10-22",
+  "city": "Stuttgart BadCannstatt",
+  "name": "Adolf-Ermer-Cup",
+  "category": "Florett Damen U20 Einzel",
+  "pools": [
+   {
+    "phase": "Vorrunde",
+    "bouts": [
+     {
+      "opponent": "HASSINGER Sophie",
+      "nat": "GER",
+      "win": true,
+      "score": "5:3"
+     },
+     {
+      "opponent": "JAKOB Mia",
+      "nat": "GER",
+      "win": false,
+      "score": "1:5"
+     },
+     {
+      "opponent": "KLOCKHAUS Emily",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "GORNY Raphaelle",
+      "nat": "BEL",
+      "win": false,
+      "score": "2:5"
+     },
+     {
+      "opponent": "SCHALLER Cora Elisabeth",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     }
+    ],
+    "v": 3,
+    "check": true
+   }
+  ],
+  "de": [
+   {
+    "phase": "128er Tableau",
+    "bye": true
+   },
+   {
+    "phase": "64er Tableau",
+    "opponent": "WITT Lara",
+    "nat": "GER",
+    "win": false,
+    "score": "12:15"
+   }
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "file": "2022-10-29 Cottbus - ekays - Women's Foil - Florett Damen Senior Einzel.pdf",
+  "date": "2022-10-29",
+  "city": "Cottbus",
+  "name": "ekays - Women's Foil",
+  "category": "Florett Damen Senior Einzel",
+  "pools": [
+   {
+    "phase": "Vorrunde",
+    "bouts": [
+     {
+      "opponent": "KOTHIERINGER Anna Sophie",
+      "nat": "GER",
+      "win": false,
+      "score": "2:5"
+     },
+     {
+      "opponent": "WITT Lara",
+      "nat": "GER",
+      "win": false,
+      "score": "0:5"
+     },
+     {
+      "opponent": "HOLLAND-CUNZ Luca Sarah",
+      "nat": "GER",
+      "win": true,
+      "score": "5:2"
+     },
+     {
+      "opponent": "KUKLA Ann- Sophie",
+      "nat": "GER",
+      "win": true,
+      "score": "5:3"
+     },
+     {
+      "opponent": "GRÜNERT Clara Luise",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     }
+    ],
+    "v": 3,
+    "check": true
+   }
+  ],
+  "de": [
+   {
+    "phase": "64er Tableau",
+    "opponent": "WITT Lara",
+    "nat": "GER",
+    "win": false,
+    "score": "14:15"
+   }
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "file": "2022-11-26 Moers - Sparkassen-Cup - Florett Damen U17 Einzel.pdf",
+  "date": "2022-11-26",
+  "city": "Moers",
+  "name": "Sparkassen-Cup",
+  "category": "Florett Damen U17 Einzel",
+  "pools": [
+   {
+    "phase": "Vorrunde",
+    "bouts": [
+     {
+      "opponent": "FRITSCH Greta",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "HERWIG Merle",
+      "nat": "GER",
+      "win": false,
+      "score": "3:5"
+     },
+     {
+      "opponent": "SCHRÖDER Josephine",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "POPOV Anna-Sophia",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "FUDERHOLZ Clara",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "FISCHER Marie",
+      "nat": "GER",
+      "win": true,
+      "score": "5:4"
+     }
+    ],
+    "v": 5,
+    "check": true
+   }
+  ],
+  "de": [
+   {
+    "phase": "128er Tableau",
+    "bye": true
+   },
+   {
+    "phase": "64er Tableau",
+    "opponent": "KIESSLING Florence",
+    "nat": "GER",
+    "win": true,
+    "score": "15:2"
+   },
+   {
+    "phase": "32er Tableau",
+    "opponent": "ENGLER Eva",
+    "nat": "GER",
+    "win": true,
+    "score": "15:6"
+   },
+   {
+    "phase": "16er Tableau",
+    "opponent": "HERWIG Merle",
+    "nat": "GER",
+    "win": false,
+    "score": "8:15"
+   }
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "file": "2022-11-27 Moers - International Tournament - Florett Damen U20 Einzel.pdf",
+  "date": "2022-11-27",
+  "city": "Moers",
+  "name": "International Tournament",
+  "category": "Florett Damen U20 Einzel",
+  "pools": [
+   {
+    "phase": "Vorrunde",
+    "bouts": [
+     {
+      "opponent": "KMELNITZKI Miriam",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "RIDDER Cordula",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "RUSTLER Aline",
+      "nat": "GER",
+      "win": false,
+      "score": "1:5"
+     },
+     {
+      "opponent": "KANNENBERG Mia",
+      "nat": "GER",
+      "win": true,
+      "score": "5:4"
+     },
+     {
+      "opponent": "FRIGEWSKI Joy",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     }
+    ],
+    "v": 4,
+    "check": true
+   }
+  ],
+  "de": [
+   {
+    "phase": "128er Tableau",
+    "bye": true
+   },
+   {
+    "phase": "64er Tableau",
+    "opponent": "RATZ Victoria Sophia Barbara",
+    "nat": "AUT",
+    "win": false,
+    "score": "12:15"
+   }
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "file": "2022-12-17 Halle - International Händel-Cup - Florett Damen Senior Einzel.pdf",
+  "date": "2022-12-17",
+  "city": "Halle",
+  "name": "International Händel-Cup",
+  "category": "Florett Damen Senior Einzel",
+  "pools": [
+   {
+    "phase": "Vorrunde",
+    "bouts": [
+     {
+      "opponent": "KRAUSE Frida",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "HOHENADEL Celia",
+      "nat": "GER",
+      "win": false,
+      "score": "1:5"
+     },
+     {
+      "opponent": "SEIFFERT Veranika",
+      "nat": "GER",
+      "win": false,
+      "score": "2:5"
+     },
+     {
+      "opponent": "RODE Marie-Sophie",
+      "nat": "GER",
+      "win": true,
+      "score": "5:2"
+     },
+     {
+      "opponent": "ENGLER Eva",
+      "nat": "GER",
+      "win": true,
+      "score": "5:3"
+     },
+     {
+      "opponent": "MERKERT Mandy",
+      "nat": "GER",
+      "win": false,
+      "score": "1:5"
+     }
+    ],
+    "v": 3,
+    "check": true,
+    "bbox": true
+   }
+  ],
+  "de": [
+   {
+    "phase": "64er Tableau",
+    "opponent": "SCHALLER Cora Elisabeth",
+    "nat": "GER",
+    "win": false,
+    "score": "10:15"
+   }
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "file": "2023-02-11 Halle - Internationaler König-Pokal - Florett Damen U17 Einzel.pdf",
+  "date": "2023-02-11",
+  "city": "Halle",
+  "name": "Internationaler König-Pokal",
+  "category": "Florett Damen U17 Einzel",
+  "pools": [
+   {
+    "phase": "Vorrunde",
+    "bouts": [
+     {
+      "opponent": "SCHNEIDER Marlene",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "KÖSLING Anik",
+      "nat": "GER",
+      "win": true,
+      "score": "5:3"
+     },
+     {
+      "opponent": "SALIM Leila Yasmin",
+      "nat": "GER",
+      "win": true,
+      "score": "5:2"
+     },
+     {
+      "opponent": "ABILGAARD Lynn",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "FRITSCHE Rica",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     }
+    ],
+    "v": 5,
+    "check": true
+   }
+  ],
+  "de": [
+   {
+    "phase": "32er Tableau",
+    "opponent": "SCHÄFER Sienna Emilia",
+    "nat": "GER",
+    "win": true,
+    "score": "15:3"
+   },
+   {
+    "phase": "16er Tableau",
+    "opponent": "BUCHWALD Lisbeth",
+    "nat": "GER",
+    "win": true,
+    "score": "15:5"
+   },
+   {
+    "phase": "8er Tableau",
+    "opponent": "HERWIG Merle",
+    "nat": "GER",
+    "win": false,
+    "score": "13:15"
+   }
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "file": "2023-03-11 Tauberbischofsheim - Championships of Baden-Nord - Württemberg - Degen Damen Senior Team.pdf",
+  "date": "2023-03-11",
+  "city": "Tauberbischofsheim",
+  "name": "Championships of Baden-Nord - Württemberg",
+  "category": "Degen Damen Senior Team",
+  "pools": [],
+  "de": [],
+  "problems": [],
+  "ok": false
+ },
+ {
+  "file": "2023-04-22 Stuttgart BadCannstatt - German Championships - Florett Damen U20 Einzel.pdf",
+  "date": "2023-04-22",
+  "city": "Stuttgart BadCannstatt",
+  "name": "German Championships",
+  "category": "Florett Damen U20 Einzel",
+  "pools": [
+   {
+    "phase": "Vorrunde",
+    "bouts": [
+     {
+      "opponent": "BAARS Anna",
+      "nat": "GER",
+      "win": false,
+      "score": "3:5"
+     },
+     {
+      "opponent": "KETZER Alina",
+      "nat": "GER",
+      "win": true,
+      "score": "5:2"
+     },
+     {
+      "opponent": "WEMME Lina Elisabeth",
+      "nat": "GER",
+      "win": false,
+      "score": "3:5"
+     },
+     {
+      "opponent": "BAUER Fenja",
+      "nat": "GER",
+      "win": true,
+      "score": "5:3"
+     },
+     {
+      "opponent": "HERWIG Finja Malu",
+      "nat": "GER",
+      "win": false,
+      "score": "4:5"
+     }
+    ],
+    "v": 2,
+    "check": true
+   }
+  ],
+  "de": [
+   {
+    "phase": "64er Tableau",
+    "opponent": "EVERS Larissa",
+    "nat": "GER",
+    "win": true,
+    "score": "15:10"
+   },
+   {
+    "phase": "32er Tableau",
+    "opponent": "TROPMANN Anastasia",
+    "nat": "GER",
+    "win": true,
+    "score": "15:8"
+   },
+   {
+    "phase": "16er Tableau",
+    "opponent": "HOHENADEL Celia",
+    "nat": "GER",
+    "win": false,
+    "score": "7:15"
+   }
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "file": "2023-04-22 Stuttgart BadCannstatt - German Championships - Florett Damen U20 Team.pdf",
+  "date": "2023-04-22",
+  "city": "Stuttgart BadCannstatt",
+  "name": "German Championships",
+  "category": "Florett Damen U20 Team",
+  "pools": [],
+  "de": [],
+  "problems": [],
+  "ok": false
+ },
+ {
+  "file": "2023-05-20 Moers - German Championships - Florett Damen U17 Einzel.pdf",
+  "date": "2023-05-20",
+  "city": "Moers",
+  "name": "German Championships",
+  "category": "Florett Damen U17 Einzel",
+  "pools": [
+   {
+    "phase": "Vorrunde",
+    "bouts": [
+     {
+      "opponent": "TRAPP Rabea",
+      "nat": "GER",
+      "win": true,
+      "score": "5:2"
+     },
+     {
+      "opponent": "KOSIN Lena",
+      "nat": "GER",
+      "win": true,
+      "score": "5:4"
+     },
+     {
+      "opponent": "KRAFT Maja",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "KIESSLING Florence",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "GOLDAMMER Mila",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "KRAUSE Martha",
+      "nat": "GER",
+      "win": true,
+      "score": "5:3"
+     }
+    ],
+    "v": 6,
+    "check": true,
+    "bbox": true
+   }
+  ],
+  "de": [
+   {
+    "phase": "128er Tableau",
+    "bye": true
+   },
+   {
+    "phase": "64er Tableau",
+    "opponent": "FRANKE Lena Inken",
+    "nat": "GER",
+    "win": true,
+    "score": "15:2"
+   },
+   {
+    "phase": "32er Tableau",
+    "opponent": "HASSINGER Sophie",
+    "nat": "GER",
+    "win": true,
+    "score": "15:5"
+   },
+   {
+    "phase": "16er Tableau",
+    "opponent": "KRAFT Maja",
+    "nat": "GER",
+    "win": true,
+    "score": "15:10"
+   },
+   {
+    "phase": "8er Tableau",
+    "opponent": "SEIFFERT Veranika",
+    "nat": "GER",
+    "win": false,
+    "score": "5:15"
+   }
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "file": "2023-05-20 Moers - German Championships - Florett Damen U17 Team.pdf",
+  "date": "2023-05-20",
+  "city": "Moers",
+  "name": "German Championships",
+  "category": "Florett Damen U17 Team",
+  "pools": [],
+  "de": [],
+  "problems": [],
+  "ok": false
+ },
+ {
+  "file": "2023-09-23 Jena - International Tournament - Florett Damen U20 Einzel.pdf",
+  "date": "2023-09-23",
+  "city": "Jena",
+  "name": "International Tournament",
+  "category": "Florett Damen U20 Einzel",
+  "pools": [
+   {
+    "phase": "Vorrunde",
+    "bouts": [
+     {
+      "opponent": "SOWIETZKI Anja",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "REHDA Lene",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "MEIER Elisa",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "ROHNER Emilia",
+      "nat": "GER",
+      "win": true,
+      "score": "5:2"
+     },
+     {
+      "opponent": "WEYERMANN Freya",
+      "nat": "GER",
+      "win": true,
+      "score": "5:2"
+     }
+    ],
+    "v": 5,
+    "check": true
+   }
+  ],
+  "de": [
+   {
+    "phase": "128er Tableau",
+    "bye": true
+   },
+   {
+    "phase": "64er Tableau",
+    "opponent": "VOIGT Karla",
+    "nat": "GER",
+    "win": true,
+    "score": "15:7"
+   },
+   {
+    "phase": "32er Tableau",
+    "opponent": "SLUMAN Talitha",
+    "nat": "NED",
+    "win": true,
+    "score": "15:10"
+   },
+   {
+    "phase": "16er Tableau",
+    "opponent": "HERWIG Merle",
+    "nat": "GER",
+    "win": false,
+    "score": "11:15"
+   }
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "file": "2023-10-14 Esslingen - Esslinger Burg-Cup - Florett Damen Senior Einzel.pdf",
+  "date": "2023-10-14",
+  "city": "Esslingen",
+  "name": "Esslinger Burg-Cup",
+  "category": "Florett Damen Senior Einzel",
+  "pools": [
+   {
+    "phase": "Vorrunde",
+    "bouts": [
+     {
+      "opponent": "HOLLAND-CUNZ Luca Sarah",
+      "nat": "GER",
+      "win": false,
+      "score": "0:5"
+     },
+     {
+      "opponent": "POPOV Maria",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "KIESSLING Florence",
+      "nat": "GER",
+      "win": true,
+      "score": "5:2"
+     },
+     {
+      "opponent": "KLOCKHAUS Emily",
+      "nat": "GER",
+      "win": false,
+      "score": "2:5"
+     },
+     {
+      "opponent": "EISTERT Julia",
+      "nat": "AUT",
+      "win": true,
+      "score": "5:2"
+     },
+     {
+      "opponent": "KELLER Emilia",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     }
+    ],
+    "v": 4,
+    "check": true
+   }
+  ],
+  "de": [
+   {
+    "phase": "64er Tableau",
+    "opponent": "HOHENADEL Leilani",
+    "nat": "GER",
+    "win": false,
+    "score": "13:15"
+   }
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "file": "2023-10-21 Stuttgart BadCannstatt - Adolf-Ermer-Cup - Florett Damen U20 Einzel.pdf",
+  "date": "2023-10-21",
+  "city": "Stuttgart BadCannstatt",
+  "name": "Adolf-Ermer-Cup",
+  "category": "Florett Damen U20 Einzel",
+  "pools": [
+   {
+    "phase": "Vorrunde",
+    "bouts": [
+     {
+      "opponent": "SCHMÜSER Emma",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "HENSCHEL Ella",
+      "nat": "GER",
+      "win": true,
+      "score": "5:3"
+     },
+     {
+      "opponent": "KRAUSE Martha",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "VÖLKER Linn Marie",
+      "nat": "GER",
+      "win": false,
+      "score": "4:5"
+     },
+     {
+      "opponent": "SEIBOLD Johanna",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     }
+    ],
+    "v": 4,
+    "check": true
+   }
+  ],
+  "de": [
+   {
+    "phase": "128er Tableau",
+    "bye": true
+   },
+   {
+    "phase": "64er Tableau",
+    "opponent": "MAHUTKA Malin Ava",
+    "nat": "GER",
+    "win": true,
+    "score": "15:7"
+   },
+   {
+    "phase": "32er Tableau",
+    "opponent": "BAARS Anna",
+    "nat": "GER",
+    "win": true,
+    "score": "15:7"
+   },
+   {
+    "phase": "16er Tableau",
+    "opponent": "FELLMANN Emelie",
+    "nat": "GER",
+    "win": true,
+    "score": "15:11"
+   },
+   {
+    "phase": "8er Tableau",
+    "opponent": "SEIFFERT Veranika",
+    "nat": "GER",
+    "win": false,
+    "score": "5:15"
+   }
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "file": "2023-12-16 Halle - International Händel-Cup - Florett Damen Senior Einzel.pdf",
+  "date": "2023-12-16",
+  "city": "Halle",
+  "name": "International Händel-Cup",
+  "category": "Florett Damen Senior Einzel",
+  "pools": [
+   {
+    "phase": "Vorrunde",
+    "bouts": [
+     {
+      "opponent": "CHARLIER Amandine",
+      "nat": "BEL",
+      "win": false,
+      "score": "3:5"
+     },
+     {
+      "opponent": "JAKOB Mia",
+      "nat": "GER",
+      "win": false,
+      "score": "3:5"
+     },
+     {
+      "opponent": "BACH Marie",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "ESTEBAN Maxine",
+      "nat": "CIV",
+      "win": false,
+      "score": "2:5"
+     },
+     {
+      "opponent": "SOWIETZKI Anja",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "KOTHIERINGER Anna Sophie",
+      "nat": "GER",
+      "win": false,
+      "score": "2:5"
+     }
+    ],
+    "v": 2,
+    "check": true
+   }
+  ],
+  "de": [
+   {
+    "phase": "128er Tableau",
+    "bye": true
+   },
+   {
+    "phase": "64er Tableau",
+    "opponent": "HOHENADEL Celia",
+    "nat": "GER",
+    "win": false,
+    "score": "9:15"
+   }
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "file": "2024-03-16 Weinheim - Plasma Liquid Cup 2024 - Florett Damen Senior Einzel.pdf",
+  "date": "2024-03-16",
+  "city": "Weinheim",
+  "name": "Plasma Liquid Cup 2024",
+  "category": "Florett Damen Senior Einzel",
+  "pools": [],
+  "de": [],
+  "problems": [],
+  "ok": false
+ },
+ {
+  "file": "2024-03-23 Bonn - German Championships - Florett Damen Senior Einzel.pdf",
+  "date": "2024-03-23",
+  "city": "Bonn",
+  "name": "German Championships",
+  "category": "Florett Damen Senior Einzel",
+  "pools": [
+   {
+    "phase": "Vorrunde",
+    "bouts": [
+     {
+      "opponent": "ROOZE Clara",
+      "nat": "GER",
+      "win": true,
+      "score": "5:2"
+     },
+     {
+      "opponent": "GOGOLIN Kim",
+      "nat": "GER",
+      "win": true,
+      "score": "5:2"
+     },
+     {
+      "opponent": "BEHLKE Jana",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "ROHNER Emilia",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "BRAUN Annemarie",
+      "nat": "GER",
+      "win": false,
+      "score": "3:5"
+     },
+     {
+      "opponent": "WEGENER Marike",
+      "nat": "GER",
+      "win": true,
+      "score": "5:4"
+     }
+    ],
+    "v": 5,
+    "check": true
+   }
+  ],
+  "de": [
+   {
+    "phase": "64er Tableau",
+    "opponent": "RICKEN Lisa",
+    "nat": "GER",
+    "win": true,
+    "score": "15:8"
+   },
+   {
+    "phase": "32er Tableau",
+    "opponent": "HOHENADEL Celia",
+    "nat": "GER",
+    "win": false,
+    "score": "8:15"
+   }
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "file": "2024-04-27 Winsen - German Championships - Florett Damen U20 Einzel.pdf",
+  "date": "2024-04-27",
+  "city": "Winsen",
+  "name": "German Championships",
+  "category": "Florett Damen U20 Einzel",
+  "pools": [
+   {
+    "phase": "Vorrunde",
+    "bouts": [
+     {
+      "opponent": "WEYERMANN Freya",
+      "nat": "GER",
+      "win": true,
+      "score": "5:3"
+     },
+     {
+      "opponent": "WALL Alexandra",
+      "nat": "GER",
+      "win": true,
+      "score": "5:2"
+     },
+     {
+      "opponent": "BRENNER Rahel",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "DIEHL Lena-Marie",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "FRIGEWSKI Joy",
+      "nat": "GER",
+      "win": true,
+      "score": "5:3"
+     }
+    ],
+    "v": 5,
+    "check": true
+   }
+  ],
+  "de": [
+   {
+    "phase": "128er Tableau",
+    "bye": true
+   },
+   {
+    "phase": "64er Tableau",
+    "opponent": "HAGEN Helena",
+    "nat": "GER",
+    "win": true,
+    "score": "15:6"
+   },
+   {
+    "phase": "32er Tableau",
+    "opponent": "KRAFT Maja",
+    "nat": "GER",
+    "win": true,
+    "score": "15:6"
+   },
+   {
+    "phase": "16er Tableau",
+    "opponent": "TROPMANN Anastasia",
+    "nat": "GER",
+    "win": false,
+    "score": "13:15"
+   }
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "file": "2024-04-27 Winsen - German Championships - Florett Damen U20 Team.pdf",
+  "date": "2024-04-27",
+  "city": "Winsen",
+  "name": "German Championships",
+  "category": "Florett Damen U20 Team",
+  "pools": [],
+  "de": [],
+  "problems": [],
+  "ok": false
+ },
+ {
+  "file": "2024-09-28 Jena - Saale Cup - Florett Damen U20 Einzel.pdf",
+  "date": "2024-09-28",
+  "city": "Jena",
+  "name": "Saale Cup",
+  "category": "Florett Damen U20 Einzel",
+  "pools": [
+   {
+    "phase": "Vorrunde",
+    "bouts": [
+     {
+      "opponent": "BAAS Svenja",
+      "nat": "GER",
+      "win": false,
+      "score": "3:5"
+     },
+     {
+      "opponent": "HAMMERATH Silva",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "GOTO Yui",
+      "nat": "JPN",
+      "win": true,
+      "score": "5:2"
+     },
+     {
+      "opponent": "NICKLIS Lore",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "SCHÖTTLER Ella",
+      "nat": "GER",
+      "win": false,
+      "score": "1:5"
+     },
+     {
+      "opponent": "GOGOLIN Kim",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     }
+    ],
+    "v": 4,
+    "check": true
+   }
+  ],
+  "de": [
+   {
+    "phase": "128er Tableau",
+    "opponent": "HABIB Alessandra",
+    "nat": "GER",
+    "win": true,
+    "score": "15:3"
+   },
+   {
+    "phase": "64er Tableau",
+    "opponent": "FRITSCHE Rica",
+    "nat": "GER",
+    "win": true,
+    "score": "15:7"
+   },
+   {
+    "phase": "32er Tableau",
+    "opponent": "EVERS Larissa",
+    "nat": "GER",
+    "win": false,
+    "score": "13:15"
+   }
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "file": "2024-10-26 Stuttgart BadCannstatt - Adolf-Ermer-Cup - Florett Damen U20 Einzel.pdf",
+  "date": "2024-10-26",
+  "city": "Stuttgart BadCannstatt",
+  "name": "Adolf-Ermer-Cup",
+  "category": "Florett Damen U20 Einzel",
+  "pools": [
+   {
+    "phase": "Vorrunde",
+    "bouts": [
+     {
+      "opponent": "NEUMEISTER Julia",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "MEIER Elisa",
+      "nat": "GER",
+      "win": true,
+      "score": "5:2"
+     },
+     {
+      "opponent": "HAMMERATH Silva",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "FUDERHOLZ Clara",
+      "nat": "GER",
+      "win": true,
+      "score": "5:2"
+     },
+     {
+      "opponent": "SCHNEIDER Marlene",
+      "nat": "GER",
+      "win": true,
+      "score": "5:2"
+     },
+     {
+      "opponent": "CHAKYR Assol",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     }
+    ],
+    "v": 6,
+    "check": true
+   }
+  ],
+  "de": [
+   {
+    "phase": "128er Tableau",
+    "bye": true
+   },
+   {
+    "phase": "64er Tableau",
+    "opponent": "DIERKES Jule Josefine",
+    "nat": "GER",
+    "win": true,
+    "score": "15:7"
+   },
+   {
+    "phase": "32er Tableau",
+    "opponent": "HOFFMANN Alexia",
+    "nat": "GER",
+    "win": true,
+    "score": "15:5"
+   },
+   {
+    "phase": "16er Tableau",
+    "opponent": "YOSHIMORI Rachika",
+    "nat": "NED",
+    "win": false,
+    "score": "11:15"
+   },
+   {
+    "phase": "Hoffnungslauf 13-16",
+    "opponent": "HERWIG Merle",
+    "nat": "GER",
+    "win": true,
+    "score": "15:12"
+   },
+   {
+    "phase": "Hoffnungslauf 9-12",
+    "opponent": "VÖLKER Linn Marie",
+    "nat": "GER",
+    "win": false,
+    "score": "14:15"
+   }
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "file": "2024-12-14 Halle - International Händel-Cup - Florett Damen Senior Einzel.pdf",
+  "date": "2024-12-14",
+  "city": "Halle",
+  "name": "International Händel-Cup",
+  "category": "Florett Damen Senior Einzel",
+  "pools": [
+   {
+    "phase": "Vorrunde",
+    "bouts": [
+     {
+      "opponent": "DRAHEIM Matilda",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "GOGOLIN Kim",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "DIERKES Jule Josefine",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "HÖFLER Marie",
+      "nat": "GER",
+      "win": true,
+      "score": "4:3"
+     },
+     {
+      "opponent": "GOTO Yui",
+      "nat": "JPN",
+      "win": true,
+      "score": "5:1"
+     }
+    ],
+    "v": 5,
+    "check": true
+   }
+  ],
+  "de": [
+   {
+    "phase": "128er Tableau",
+    "bye": true
+   },
+   {
+    "phase": "64er Tableau",
+    "opponent": "HÖPFL Amelie",
+    "nat": "GER",
+    "win": true,
+    "score": "15:8"
+   },
+   {
+    "phase": "32er Tableau",
+    "opponent": "WISOKY Weronika",
+    "nat": "POL",
+    "win": true,
+    "score": "15:8"
+   },
+   {
+    "phase": "16er Tableau",
+    "opponent": "KIRSCHEN Kim",
+    "nat": "GER",
+    "win": false,
+    "score": "10:15"
+   },
+   {
+    "phase": "Hoffnungslauf 13-16",
+    "opponent": "MORANDI Carlotta Sophie",
+    "nat": "GER",
+    "win": false,
+    "score": "3:15"
+   }
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "file": "2025-01-25 Bonn - International Competition QuB - Florett Damen Senior Einzel.pdf",
+  "date": "2025-01-25",
+  "city": "Bonn",
+  "name": "International Competition QuB",
+  "category": "Florett Damen Senior Einzel",
+  "pools": [
+   {
+    "phase": "Vorrunde",
+    "bouts": [
+     {
+      "opponent": "HARTMANN Leonie",
+      "nat": "GER",
+      "win": true,
+      "score": "5:4"
+     },
+     {
+      "opponent": "SCHWANKE Virginia Angelina",
+      "nat": "GER",
+      "win": true,
+      "score": "5:4"
+     },
+     {
+      "opponent": "KOTHIERINGER Anna Sophie",
+      "nat": "GER",
+      "win": false,
+      "score": "1:5"
+     },
+     {
+      "opponent": "PECKERT Carlotta",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "YOSHIMORI Rachika",
+      "nat": "NED",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "FRIGEWSKI Joy",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     }
+    ],
+    "v": 5,
+    "check": true
+   }
+  ],
+  "de": [
+   {
+    "phase": "64er Tableau",
+    "opponent": "FELLMANN Emelie",
+    "nat": "GER",
+    "win": true,
+    "score": "15:9"
+   },
+   {
+    "phase": "32er Tableau",
+    "opponent": "ZONI Lea",
+    "nat": "GER",
+    "win": false,
+    "score": "13:15"
+   }
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "file": "2025-05-10 Moers - German Championships - Florett Damen U20 Einzel.pdf",
+  "date": "2025-05-10",
+  "city": "Moers",
+  "name": "German Championships",
+  "category": "Florett Damen U20 Einzel",
+  "pools": [
+   {
+    "phase": "Vorrunde",
+    "bouts": [
+     {
+      "opponent": "BAUER Fenja",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "HUBOLD Pia",
+      "nat": "GER",
+      "win": true,
+      "score": "5:2"
+     },
+     {
+      "opponent": "WOLFSDORF Emma Luisa",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "NAGY Sakura Clara",
+      "nat": "GER",
+      "win": true,
+      "score": "5:4"
+     },
+     {
+      "opponent": "SCHEEL Antonia",
+      "nat": "GER",
+      "win": true,
+      "score": "5:3"
+     },
+     {
+      "opponent": "KARIUS Bele",
+      "nat": "GER",
+      "win": true,
+      "score": "5:2"
+     }
+    ],
+    "v": 6,
+    "check": true
+   }
+  ],
+  "de": [
+   {
+    "phase": "128er Tableau",
+    "bye": true
+   },
+   {
+    "phase": "64er Tableau",
+    "opponent": "ROOZE Clara",
+    "nat": "GER",
+    "win": true,
+    "score": "15:5"
+   },
+   {
+    "phase": "32er Tableau",
+    "opponent": "GERICKE Elisabeth",
+    "nat": "GER",
+    "win": true,
+    "score": "15:1"
+   },
+   {
+    "phase": "16er Tableau",
+    "opponent": "BACH Marie",
+    "nat": "GER",
+    "win": true,
+    "score": "15:12"
+   },
+   {
+    "phase": "8er Tableau",
+    "opponent": "ZONI Lea",
+    "nat": "GER",
+    "win": false,
+    "score": "11:15"
+   }
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "file": "2025-05-10 Moers - German Championships - Florett Damen U20 Team.pdf",
+  "date": "2025-05-10",
+  "city": "Moers",
+  "name": "German Championships",
+  "category": "Florett Damen U20 Team",
+  "pools": [],
+  "de": [],
+  "problems": [],
+  "ok": false
+ },
+ {
+  "file": "2025-05-23 Tauberbischofsheim-Dresden - German Championships - Florett Damen Senior Einzel (Ersatz fencingworldwide - KO).pdf",
+  "date": "2025-05-23",
+  "city": "Tauberbischofsheim-Dresden",
+  "name": "German Championships",
+  "category": "Florett Damen Senior Einzel",
+  "pools": [],
+  "de": [],
+  "problems": [],
+  "ok": false
+ },
+ {
+  "file": "2025-05-23 Tauberbischofsheim-Dresden - German Championships - Florett Damen Senior Einzel (Ersatz fencingworldwide - Vorrunde).pdf",
+  "date": "2025-05-23",
+  "city": "Tauberbischofsheim-Dresden",
+  "name": "German Championships",
+  "category": "Florett Damen Senior Einzel",
+  "pools": [],
+  "de": [],
+  "problems": [],
+  "ok": false
+ },
+ {
+  "file": "2025-06-28 Esslingen - Esslinger Burg-Cup - Florett Damen Senior Einzel.pdf",
+  "date": "2025-06-28",
+  "city": "Esslingen",
+  "name": "Esslinger Burg-Cup",
+  "category": "Florett Damen Senior Einzel",
+  "pools": [
+   {
+    "phase": "Vorrunde",
+    "bouts": [
+     {
+      "opponent": "HALDEN Maya",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "SCHAGER Wuxi",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "HOHENADEL Celia",
+      "nat": "GER",
+      "win": false,
+      "score": "3:5"
+     },
+     {
+      "opponent": "VOGEL Greta",
+      "nat": "GER",
+      "win": true,
+      "score": "5:3"
+     },
+     {
+      "opponent": "SCHIERECK Sophie Viktoria",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     }
+    ],
+    "v": 4,
+    "check": true
+   }
+  ],
+  "de": [
+   {
+    "phase": "64er Tableau",
+    "bye": true
+   },
+   {
+    "phase": "32er Tableau",
+    "opponent": "KRAFT Maja",
+    "nat": "GER",
+    "win": true,
+    "score": "15:4"
+   },
+   {
+    "phase": "16er Tableau",
+    "opponent": "HOHENADEL Celia",
+    "nat": "GER",
+    "win": true,
+    "score": "15:14"
+   },
+   {
+    "phase": "8er Tableau",
+    "opponent": "HÖFLER Marie",
+    "nat": "GER",
+    "win": false,
+    "score": "9:15"
+   },
+   {
+    "phase": "Hoffnungslauf 9-12",
+    "opponent": "SEIFFERT Veranika",
+    "nat": "GER",
+    "win": false,
+    "score": "11:15"
+   }
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "file": "2025-07-31 Dresden - The Finals - Florett Damen Senior Team.pdf",
+  "date": "2025-07-31",
+  "city": "Dresden",
+  "name": "The Finals",
+  "category": "Florett Damen Senior Team",
+  "pools": [],
+  "de": [],
+  "problems": [],
+  "ok": false
+ },
+ {
+  "file": "2025-09-20 Jena - 2. Saale Cup - Florett Damen U20 Einzel.pdf",
+  "date": "2025-09-20",
+  "city": "Jena",
+  "name": "2. Saale Cup",
+  "category": "Florett Damen U20 Einzel",
+  "pools": [
+   {
+    "phase": "Vorrunde",
+    "bouts": [
+     {
+      "opponent": "HABIB Alessandra",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "KOBER Paula",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "MATHIS Constance",
+      "nat": "BEL",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "FUDERHOLZ Clara",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "BACH Marie",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "MACK Johanna",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     }
+    ],
+    "v": 6,
+    "check": true
+   }
+  ],
+  "de": [
+   {
+    "phase": "128er Tableau",
+    "bye": true
+   },
+   {
+    "phase": "64er Tableau",
+    "opponent": "FRISCH Marlene",
+    "nat": "GER",
+    "win": true,
+    "score": "15:5"
+   },
+   {
+    "phase": "32er Tableau",
+    "opponent": "TAUBITZ Elina Annalena",
+    "nat": "GER",
+    "win": true,
+    "score": "15:9"
+   },
+   {
+    "phase": "16er Tableau",
+    "opponent": "REINER Aglaya",
+    "nat": "AUT",
+    "win": false,
+    "score": "12:15"
+   },
+   {
+    "phase": "Hoffnungslauf 13-16",
+    "opponent": "WEYERMANN Freya",
+    "nat": "GER",
+    "win": true,
+    "score": "15:1"
+   },
+   {
+    "phase": "Hoffnungslauf 9-12",
+    "opponent": "GOTO Yui",
+    "nat": "JPN",
+    "win": true,
+    "score": "15:3"
+   },
+   {
+    "phase": "Hoffnungslauf 7-8",
+    "opponent": "HERWIG Finja",
+    "nat": "GER",
+    "win": false,
+    "score": "10:15"
+   }
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "file": "2025-10-18 Stuttgart Bad Cannstatt - Adolf-Ermer-Cup - Florett Damen U20 Einzel.pdf",
+  "date": "2025-10-18",
+  "city": "Stuttgart Bad Cannstatt",
+  "name": "Adolf-Ermer-Cup",
+  "category": "Florett Damen U20 Einzel",
+  "pools": [
+   {
+    "phase": "Vorrunde",
+    "bouts": [
+     {
+      "opponent": "SCHÖTTLER Ella",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "REINHARDT Laura",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "KORNBERGER Siri",
+      "nat": "GER",
+      "win": true,
+      "score": "5:2"
+     },
+     {
+      "opponent": "NAGY Sakura Clara",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "HAUPT Emely",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "LÖBBICKE Carla",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     }
+    ],
+    "v": 6,
+    "check": true
+   }
+  ],
+  "de": [
+   {
+    "phase": "128er Tableau",
+    "bye": true
+   },
+   {
+    "phase": "64er Tableau",
+    "opponent": "NICKOL Martha",
+    "nat": "GER",
+    "win": true,
+    "score": "15:1"
+   },
+   {
+    "phase": "32er Tableau",
+    "opponent": "GERICKE Elisabeth",
+    "nat": "GER",
+    "win": true,
+    "score": "15:1"
+   },
+   {
+    "phase": "16er Tableau",
+    "opponent": "KRAFT Maja",
+    "nat": "GER",
+    "win": true,
+    "score": "15:12"
+   },
+   {
+    "phase": "8er Tableau",
+    "opponent": "HERWIG Merle",
+    "nat": "GER",
+    "win": true,
+    "score": "15:2"
+   },
+   {
+    "phase": "Halbfinale",
+    "opponent": "SEIFFERT Veranika",
+    "nat": "GER",
+    "win": true,
+    "score": "14:11"
+   },
+   {
+    "phase": "Finale",
+    "opponent": "ZONI Lea",
+    "nat": "GER",
+    "win": true,
+    "score": "15:12"
+   }
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "file": "2025-12-20 Halle - 20.International Händel-Cup - Florett Damen Senior Einzel.pdf",
+  "date": "2025-12-20",
+  "city": "Halle",
+  "name": "20.International Händel-Cup",
+  "category": "Florett Damen Senior Einzel",
+  "pools": [
+   {
+    "phase": "Vorrunde",
+    "bouts": [
+     {
+      "opponent": "FISCHER Elena",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "FRITSCHE Rica",
+      "nat": "GER",
+      "win": true,
+      "score": "5:3"
+     },
+     {
+      "opponent": "MAHUTKA Malin Ava",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "ADRIAN Maria",
+      "nat": "GER",
+      "win": true,
+      "score": "5:2"
+     },
+     {
+      "opponent": "CIOATA Ariadna",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     }
+    ],
+    "v": 5,
+    "check": true
+   }
+  ],
+  "de": [
+   {
+    "phase": "128er Tableau",
+    "bye": true
+   },
+   {
+    "phase": "64er Tableau",
+    "opponent": "KELLER Emilia",
+    "nat": "GER",
+    "win": true,
+    "score": "15:2"
+   },
+   {
+    "phase": "32er Tableau",
+    "opponent": "REINER Aglaya",
+    "nat": "AUT",
+    "win": true,
+    "score": "15:8"
+   },
+   {
+    "phase": "16er Tableau",
+    "opponent": "ARNELA Lucia",
+    "nat": "GER",
+    "win": true,
+    "score": "15:7"
+   },
+   {
+    "phase": "8er Tableau",
+    "opponent": "CHARLIER Amandine",
+    "nat": "BEL",
+    "win": false,
+    "score": "8:15"
+   },
+   {
+    "phase": "Hoffnungslauf 9-12",
+    "opponent": "HERWIG Finja",
+    "nat": "GER",
+    "win": true,
+    "score": "15:10"
+   },
+   {
+    "phase": "Hoffnungslauf 7-8",
+    "opponent": "CAMMILLETTI Marta",
+    "nat": "ITA",
+    "win": false,
+    "score": "6:15"
+   }
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "file": "2026-01-24 Dörnigheim - International Competition - Florett Damen Senior Einzel.pdf",
+  "date": "2026-01-24",
+  "city": "Dörnigheim",
+  "name": "International Competition",
+  "category": "Florett Damen Senior Einzel",
+  "pools": [
+   {
+    "phase": "Vorrunde",
+    "bouts": [
+     {
+      "opponent": "DRAHEIM Matilda",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "KLUGE Victoria",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "HERWIG Finja",
+      "nat": "GER",
+      "win": true,
+      "score": "5:4"
+     },
+     {
+      "opponent": "PLAMONT Lise",
+      "nat": "BEL",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "HARTMANN Leonie",
+      "nat": "GER",
+      "win": true,
+      "score": "5:4"
+     },
+     {
+      "opponent": "TAUBITZ Elina Annalena",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     }
+    ],
+    "v": 6,
+    "check": true
+   }
+  ],
+  "de": [
+   {
+    "phase": "64er Tableau",
+    "bye": true
+   },
+   {
+    "phase": "32er Tableau",
+    "opponent": "YOSHIMORI Rachika",
+    "nat": "NED",
+    "win": true,
+    "score": "15:5"
+   },
+   {
+    "phase": "16er Tableau",
+    "opponent": "KRAFT Maja",
+    "nat": "GER",
+    "win": true,
+    "score": "15:6"
+   },
+   {
+    "phase": "8er Tableau",
+    "opponent": "HOHENADEL Celia",
+    "nat": "GER",
+    "win": true,
+    "score": "15:14"
+   },
+   {
+    "phase": "Halbfinale",
+    "opponent": "HOLLAND-CUNZ Luca Sarah",
+    "nat": "GER",
+    "win": true,
+    "score": "15:10"
+   },
+   {
+    "phase": "Finale",
+    "opponent": "HÖFLER Marie",
+    "nat": "GER",
+    "win": false,
+    "score": "12:15"
+   }
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "file": "2026-05-30 Berlin - German Championships - Florett Damen Senior Einzel.pdf",
+  "date": "2026-05-30",
+  "city": "Berlin",
+  "name": "German Championships",
+  "category": "Florett Damen Senior Einzel",
+  "pools": [],
+  "de": [
+   {
+    "phase": "64er Tableau",
+    "opponent": "VOIGT Svenja",
+    "nat": "GER",
+    "win": true,
+    "score": "15:6"
+   },
+   {
+    "phase": "32er Tableau",
+    "opponent": "KOSIN Lena",
+    "nat": "GER",
+    "win": true,
+    "score": "15:6"
+   },
+   {
+    "phase": "16er Tableau",
+    "opponent": "WEGENER Marike",
+    "nat": "GER",
+    "win": true,
+    "score": "15:10"
+   },
+   {
+    "phase": "8er Tableau",
+    "opponent": "HOHENADEL Celia",
+    "nat": "GER",
+    "win": false,
+    "score": "10:15"
+   }
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "file": "2026-06-06 Buchholz - German Championships - Florett Damen U20 Einzel.pdf",
+  "date": "2026-06-06",
+  "city": "Buchholz",
+  "name": "German Championships",
+  "category": "Florett Damen U20 Einzel",
+  "pools": [
+   {
+    "phase": "Vorrunde",
+    "bouts": [
+     {
+      "opponent": "LAUDAN Ida Marlene",
+      "nat": "GER",
+      "win": true,
+      "score": "5:3"
+     },
+     {
+      "opponent": "BUCHMANN Faye",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "HAGEN Helena",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "BACH Marie",
+      "nat": "GER",
+      "win": false,
+      "score": "1:5"
+     },
+     {
+      "opponent": "FRISCH Marlene",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "TAUBITZ Elina Annalena",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     }
+    ],
+    "v": 5,
+    "check": true
+   }
+  ],
+  "de": [
+   {
+    "phase": "64er Tableau",
+    "opponent": "HAUPT Emely",
+    "nat": "GER",
+    "win": true,
+    "score": "15:4"
+   },
+   {
+    "phase": "32er Tableau",
+    "opponent": "STEINBACH Pia",
+    "nat": "GER",
+    "win": true,
+    "score": "15:8"
+   },
+   {
+    "phase": "16er Tableau",
+    "opponent": "VÖLKER Linn Marie",
+    "nat": "GER",
+    "win": true,
+    "score": "15:9"
+   },
+   {
+    "phase": "8er Tableau",
+    "opponent": "SEIFFERT Veranika",
+    "nat": "GER",
+    "win": false,
+    "score": "13:15"
+   }
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "file": "2026-06-06 Buchholz - German Championships - Florett Damen U20 Team.pdf",
+  "date": "2026-06-06",
+  "city": "Buchholz",
+  "name": "German Championships",
+  "category": "Florett Damen U20 Team",
+  "pools": [],
+  "de": [],
+  "problems": [],
+  "ok": false
+ },
+ {
+  "file": "2026-06-13 Esslingen - Esslinger Burg-Cup - Florett Damen Senior Einzel.pdf",
+  "date": "2026-06-13",
+  "city": "Esslingen",
+  "name": "Esslinger Burg-Cup",
+  "category": "Florett Damen Senior Einzel",
+  "pools": [
+   {
+    "phase": "Vorrunde",
+    "bouts": [
+     {
+      "opponent": "KOSIN Lena",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "FABIANKE Lara",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "BENEDIX Martha",
+      "nat": "GER",
+      "win": true,
+      "score": "5:2"
+     },
+     {
+      "opponent": "MAHUTKA Malin Ava",
+      "nat": "GER",
+      "win": true,
+      "score": "5:3"
+     },
+     {
+      "opponent": "DRAHEIM Matilda",
+      "nat": "GER",
+      "win": true,
+      "score": "5:2"
+     },
+     {
+      "opponent": "GOTO Yui",
+      "nat": "JPN",
+      "win": true,
+      "score": "5:2"
+     }
+    ],
+    "v": 6,
+    "check": true
+   }
+  ],
+  "de": [
+   {
+    "phase": "64er Tableau",
+    "bye": true
+   },
+   {
+    "phase": "32er Tableau",
+    "opponent": "KOSIN Lena",
+    "nat": "GER",
+    "win": true,
+    "score": "15:8"
+   },
+   {
+    "phase": "16er Tableau",
+    "opponent": "ABDELHAMID Aisha Sophie",
+    "nat": "GER",
+    "win": true,
+    "score": "15:12"
+   },
+   {
+    "phase": "8er Tableau",
+    "opponent": "DHUIQUE-HEIN Aliya",
+    "nat": "GER",
+    "win": false,
+    "score": "14:15"
+   },
+   {
+    "phase": "Hoffnungslauf 9-12",
+    "opponent": "GOTO Yui",
+    "nat": "JPN",
+    "win": true,
+    "score": "15:6"
+   },
+   {
+    "phase": "Hoffnungslauf 7-8",
+    "opponent": "HÖFLER Marie",
+    "nat": "GER",
+    "win": true,
+    "score": "15:11"
+   },
+   {
+    "phase": "Hoffnungslauf 5-6",
+    "opponent": "HOHENADEL Celia",
+    "nat": "GER",
+    "win": true,
+    "score": "15:12"
+   }
+  ],
+  "problems": [],
+  "ok": true
+ },
+ {
+  "file": "2026-06-27 Koblenz - German Team Championships - Florett Damen Senior Team.pdf",
+  "date": "2026-06-27",
+  "city": "Koblenz",
+  "name": "German Team Championships",
+  "category": "Florett Damen Senior Team",
+  "pools": [],
+  "de": [],
+  "problems": [],
+  "ok": false
+ },
+ {
+  "file": "2026-12-05 Halle - International Händel-Cup - Florett Damen Senior Einzel.pdf",
+  "date": "2026-12-05",
+  "city": "Halle",
+  "name": "International Händel-Cup",
+  "category": "Florett Damen Senior Einzel",
+  "pools": [
+   {
+    "phase": "Vorrunde",
+    "bouts": [
+     {
+      "opponent": "GORNY Raphaelle",
+      "nat": "BEL",
+      "win": true,
+      "score": "5:3"
+     },
+     {
+      "opponent": "KOSIN Lena",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "GROSCHE Martha",
+      "nat": "GER",
+      "win": true,
+      "score": "5:1"
+     },
+     {
+      "opponent": "BURMEISTER Francisca",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     },
+     {
+      "opponent": "ADRIAN Maria",
+      "nat": "GER",
+      "win": true,
+      "score": "5:0"
+     }
+    ],
+    "v": 5,
+    "check": true
+   }
+  ],
+  "de": [
+   {
+    "phase": "64er Tableau",
+    "bye": true
+   },
+   {
+    "phase": "32er Tableau",
+    "opponent": "MAHUTKA Malin Ava",
+    "nat": "GER",
+    "win": true,
+    "score": "15:9"
+   },
+   {
+    "phase": "16er Tableau",
+    "opponent": "DAMMROFF Lotte",
+    "nat": "NED",
+    "win": false,
+    "score": "14:15"
+   },
+   {
+    "phase": "Hoffnungslauf 13-16",
+    "opponent": "KLIMUK Ksenja",
+    "nat": "GER",
+    "win": true,
+    "score": "15:12"
+   },
+   {
+    "phase": "Hoffnungslauf 9-12",
+    "opponent": "VÖLKER Linn Marie",
+    "nat": "GER",
+    "win": false,
+    "score": "9:15"
+   }
+  ],
+  "problems": [],
+  "ok": true
+ }
+]

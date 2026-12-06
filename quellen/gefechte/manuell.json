@@ -1,0 +1,52 @@
+{
+ "_hinweis": "Von Hand aus den Protokoll-PDFs gelesen (Formate, die ophardt_gefechte.py nicht automatisch liest: Engarde, d'Artagnan, Fencing Worldwide). Gleiches Format wie ophardt_pdf.json. 'fix' korrigiert einzelne automatisch gelesene Namen.",
+ "turniere": [
+  {
+   "file": "2016-06-18 Bad Elster - Sächsische Landesmeisterschaft - Florett Damen U10 Einzel.pdf",
+   "date": "2016-06-18", "city": "Bad Elster", "name": "Sächsische Landesmeisterschaft", "category": "Florett Damen U10 Einzel",
+   "pools": [{"phase": "Vorrunde", "bouts": [
+    {"opponent": "ENZMANN Eva", "nat": "GER", "win": false, "score": "2:5"},
+    {"opponent": "KUCHENBECKER Lotte", "nat": "GER", "win": false, "score": "2:5"},
+    {"opponent": "SCHARF Hanna", "nat": "GER", "win": false, "score": "1:5"},
+    {"opponent": "ROSENSTENGEL Merle", "nat": "GER", "win": false, "score": "0:5"}]}],
+   "de": [
+    {"phase": "Viertelfinale", "opponent": "KUCHENBECKER Lotte", "nat": "GER", "win": true, "score": "10:8"},
+    {"phase": "Halbfinale", "opponent": "ROSENSTENGEL Merle", "nat": "GER", "win": false, "score": "1:10"}]
+  },
+  {
+   "file": "2024-03-16 Weinheim - Plasma Liquid Cup 2024 - Florett Damen Senior Einzel.pdf",
+   "date": "2024-03-16", "city": "Weinheim", "name": "Plasma Liquid Cup 2024", "category": "Florett Damen Senior Einzel",
+   "pools": [{"phase": "Vorrunde", "bouts": [
+    {"opponent": "POSGAY Zsofia", "nat": "GER", "win": true, "score": "3:2"},
+    {"opponent": "HOHENADEL Leilani", "nat": "GER", "win": true, "score": "5:1"},
+    {"opponent": "SCHMIDT Marie", "nat": "GER", "win": true, "score": "5:0"},
+    {"opponent": "HOFFMANN Amelie", "nat": "GER", "win": true, "score": "5:0"},
+    {"opponent": "GRÜNERT Clara Luise", "nat": "GER", "win": true, "score": "5:2"}]}],
+   "de": [
+    {"phase": "64er Tableau", "bye": true},
+    {"phase": "32er Tableau", "opponent": "WISOKY Weronika", "nat": "GER", "win": true, "score": "15:7"},
+    {"phase": "16er Tableau", "opponent": "POSGAY Zsofia", "nat": "GER", "win": false, "score": "14:15"}]
+  },
+  {
+   "file": "2025-05-23 Tauberbischofsheim-Dresden - German Championships - Florett Damen Senior Einzel (Ersatz fencingworldwide - KO).pdf",
+   "date": "2025-05-23", "city": "Tauberbischofsheim", "name": "German Championships", "category": "Florett Damen Senior Einzel",
+   "pools": [],
+   "de": [
+    {"phase": "64er Tableau", "bye": true},
+    {"phase": "32er Tableau", "opponent": "GRUND Florentine", "nat": "GER", "win": false, "score": "14:15"}],
+   "_notiz": "Vorrunde nicht im PDF (Fencing-Worldwide-Ausdruck zeigt Ellas Runde nicht)."
+  },
+  {
+   "file": "2019-04-13 Schkeuditz - Tournament of the Airport - Florett Damen U17 Einzel (Ersatz fencingworldwide - KO).pdf",
+   "date": "2019-04-13", "city": "Schkeuditz", "name": "Tournament of the Airport", "category": "Florett Damen U17 Einzel",
+   "pools": [],
+   "de": [
+    {"phase": "128er Tableau", "bye": true},
+    {"phase": "64er Tableau", "opponent": "PACHMANN Celine", "nat": "GER", "win": false, "score": "9:15"}]
+  }
+ ],
+ "fix": {
+  "HALBHERR Anne-": {"opponent": "HALBHERR Anne-Sophie", "nat": "GER"},
+  "MICKOLEIT GER FG Schwerin": {"opponent": "MICKOLEIT Mathilda", "nat": "GER"}
+ }
+}

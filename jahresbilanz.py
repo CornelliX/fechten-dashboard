@@ -16,7 +16,7 @@ def _score(b):
     return me - other, -other  # größte Differenz; bei Gleichstand weniger Gegentreffer (5:0 vor 15:10)
 
 
-def bilanz(state, laufbahn, history, jahr):
+def bilanz(state, laufbahn, history, jahr, national=None):
     y = str(jahr)
     bouts = [dict(b, opponent=o["name"], nat=o["nat"]) for o in state.get("opponents", [])
              for b in o.get("bouts", []) if b["date"].startswith(y)]
@@ -46,6 +46,8 @@ def bilanz(state, laufbahn, history, jahr):
         ranks = [int(h["rank"]) for h in history if h["source"] == source and h["date"].startswith(y) and h["rank"]]
         return min(ranks, default=None)
 
+    nt = [t for t in (national or {}).get("tournaments", []) if t["date"].startswith(y)]
+    nat = [b for t in nt for b in t["bouts"]]
     return {
         "year": jahr,
         "bouts": len(bouts), "wins": len(wins),
@@ -55,6 +57,9 @@ def bilanz(state, laufbahn, history, jahr):
         "team": sorted(({k: r[k] for k in ("date", "place", "name")} for r in rows if r["team"] and r["place"] <= 3),
                        key=lambda r: (r["place"], r["date"])),
         "dfb_rank": best_rank("DFB"), "fie_rank": best_rank("FIE"),
+        # Nationale/regionale Einzelgefechte aus den Ophardt-Protokollen (gefechte_national.json)
+        "nat_bouts": len(nat), "nat_wins": sum(b["win"] for b in nat),
+        "nat_tournaments": len({t["date"] for t in nt}),
     }
 
 
@@ -77,7 +82,8 @@ if __name__ == "__main__":
         history = list(csv.DictReader(f))
     out = DATA / "jahresbilanz.json"
     alle = json.loads(out.read_text(encoding="utf-8")) if out.exists() else {}
-    alle[str(jahr)] = bilanz(load("state.json"), load("laufbahn.json"), history, jahr)
+    nat = load("gefechte_national.json") if (DATA / "gefechte_national.json").exists() else None
+    alle[str(jahr)] = bilanz(load("state.json"), load("laufbahn.json"), history, jahr, nat)
     out.write_text(json.dumps(alle, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(json.dumps(alle[str(jahr)], ensure_ascii=False, indent=1))
     if silvester:
@@ -87,7 +93,8 @@ if __name__ == "__main__":
         # Benachrichtigung nur beim ersten Lauf (der News-Eintrag ist zugleich der Merker)
         if neu and os.environ.get("GITHUB_OUTPUT"):
             b, link = alle[str(jahr)], feed[0]["url"]
-            push = f"{b['wins']} von {b['bouts']} internationalen Gefechten gewonnen. Prost auf {jahr + 1}!"
+            n, w = b["bouts"] + b.get("nat_bouts", 0), b["wins"] + b.get("nat_wins", 0)
+            push = f"{w} von {n} Gefechten gewonnen. Prost auf {jahr + 1}!"
             body = f"Ellas Fecht-Jahr {jahr}: Die Jahresbilanz ist da!\n\n{link}\n\nDashboard: {DASHBOARD}"
             with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
                 delim = f"EOF_{secrets.token_hex(16)}"

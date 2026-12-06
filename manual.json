@@ -11,60 +11,60 @@
     }
   ],
   "dfb": {
-    "rank": 6,
+    "rank": 7,
     "points": 47.25,
-    "calculated": "2026-11-25",
+    "calculated": "2026-12-06",
     "url": "https://fencing.ophardt.online/de/display-ranking/html/ger/senior/f/f/i?id=16",
     "top10": [
       {
         "rank": 1,
         "name": "Carlotta Sophie Morandi",
-        "points": 163
+        "points": 157
       },
       {
         "rank": 2,
-        "name": "Leonie Ebert",
-        "points": 101.25
+        "name": "Kim Kirschen",
+        "points": 74
       },
       {
         "rank": 3,
+        "name": "Leonie Ebert",
+        "points": 69.25
+      },
+      {
+        "rank": 4,
         "name": "Marie Höfler",
         "points": 68
       },
       {
-        "rank": 4,
-        "name": "Kim Kirschen",
-        "points": 56
-      },
-      {
         "rank": 5,
         "name": "Anna Sophie Kothieringer",
-        "points": 53.75
+        "points": 59.75
       },
       {
         "rank": 6,
+        "name": "Aliya Dhuique-Hein",
+        "points": 50.25
+      },
+      {
+        "rank": 7,
         "name": "Ella Gamke",
         "points": 47.25
       },
       {
-        "rank": 7,
+        "rank": 8,
         "name": "Anne Kleibrink",
         "points": 45
       },
       {
-        "rank": 8,
-        "name": "Veranika Seiffert",
-        "points": 41.75
-      },
-      {
         "rank": 9,
         "name": "Merle Herwig",
-        "points": 38.25
+        "points": 42.25
       },
       {
         "rank": 10,
-        "name": "Anne Kirsch",
-        "points": 36.25
+        "name": "Veranika Seiffert",
+        "points": 41.75
       }
     ]
   },
@@ -75,7 +75,13 @@
     "156": "Nicht gemeldet"
   },
   "fie_times": {
-    "131": {"tz": "Asia/Shanghai", "2026-12-10": "09:00", "2026-12-11": "09:00", "2026-12-12": "10:45", "2026-12-13": "08:00"},
+    "131": {
+      "tz": "Asia/Shanghai",
+      "2026-12-10": "09:00",
+      "2026-12-11": "09:00",
+      "2026-12-12": "10:45",
+      "2026-12-13": "08:00"
+    },
     "_hinweis": "FIE-Turnier-ID → Startzeiten je Tag in ORTSZEIT plus Zeitzone, z. B. {\"tz\": \"Asia/Shanghai\", \"2026-12-11\": \"09:00\"}. Das Update rechnet in deutsche Zeit um. Nationale Turniere: \"times\" im Event (deutsche Zeit)."
   },
   "fie_team": {
@@ -99,7 +105,10 @@
       "live": "https://www.fencingworldwide.com/de/34853-2026/tournament/",
       "venue": "Sporthalle Brandberge, Kreuzvorwerk, 06122 Halle (Saale)",
       "start": "09:00",
-      "times": {"2026-12-05": "09:00", "2026-12-06": "09:00"}
+      "times": {
+        "2026-12-05": "09:00",
+        "2026-12-06": "09:00"
+      }
     },
     {
       "date": "2027-04-03",

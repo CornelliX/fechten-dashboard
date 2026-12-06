@@ -28,6 +28,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: python test_update.py
+      - run: node test_termine.js
       - id: u
         run: python update.py
       - name: Daten speichern

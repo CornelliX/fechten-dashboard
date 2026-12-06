@@ -598,19 +598,23 @@ function nowParts(txt) {
 // Cookie-Zustimmung bei Fencing Worldwide) beim Schließen vergisst. "x-safari-https://" öffnet sie in Safari (ab iOS 17).
 const inSafari = url => navigator.standalone === true && /^https:\/\//.test(url) ? 'x-safari-' + url : url;
 
+// BEGIN turnierBeendet (wird von test_termine.js ausgeschnitten)
+// Turnier zu Ende, wenn Ellas Platzierung schon vorliegt (Ergebnis im Turnierzeitraum) und kein Start von ihr mehr aussteht
+// (Einzel- oder Team-Tag). Gilt für "Nächstes Turnier" und "Nächste Termine"; blendet nur aus, löscht keine Daten.
+function turnierBeendet(s, e) {
+  if (!(s.results || []).some(r => String(r.date) >= e.date && String(r.date) <= String(e.end || e.date) && r.place)) return false;
+  const plan = ellaPlan(e);
+  return !plan || ![...plan.einzel, ...plan.team].some(d => d > today);
+}
+// END turnierBeendet
+
 function renderNext(s) {
   const cal = `<details class="menu cal-menu"><summary class="btn ghost icon" aria-label="Kalender-Optionen" title="Kalender-Optionen">
       <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <rect x="3" y="4.5" width="18" height="16.5" rx="2"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg></summary>
     <div class="menu-pop"><a href="${esc(calWebcal)}">Termine im Kalender abonnieren</a>
       <button type="button" id="cal-copy">Kalender-Link kopieren</button></div></details>`;
-  // Turnier zu Ende, wenn Ellas Platzierung schon vorliegt (Ergebnis im Turnierzeitraum) und kein Start von ihr mehr aussteht
-  const finished = e => {
-    if (!(s.results || []).some(r => String(r.date) >= e.date && String(r.date) <= String(e.end || e.date) && r.place)) return false;
-    const plan = ellaPlan(e);
-    return !plan || ![...plan.einzel, ...plan.team].some(d => d > today);
-  };
-  const e = s.events.find(e => String(e.end || e.date) >= today && !/Nicht relevant/.test(e.status || '') && !finished(e));
+  const e = s.events.find(e => String(e.end || e.date) >= today && !/Nicht relevant/.test(e.status || '') && !turnierBeendet(s, e));
   if (!e) {
     $('#next').innerHTML = `<div class="lbl">Nächstes Turnier</div><div class="sub">Kein Termin bekannt.</div><div class="actions">${cal}</div>`;
   } else {
@@ -1000,7 +1004,7 @@ function render(s, changes, hist, career, jb, nat) {
   $('#feed').insertAdjacentHTML('afterend', items.length > 5
     ? `<details class="more"><summary>News-Archiv (${items.length - 5})</summary><ul class="feed">${items.slice(5).map(li).join('')}</ul></details>` : '');
 
-  const ev = s.events.filter(e => (e.end || e.date) >= today && !/Nicht relevant/.test(e.status || ''));
+  const ev = s.events.filter(e => (e.end || e.date) >= today && !/Nicht relevant/.test(e.status || '') && !turnierBeendet(s, e));
   // Handy: Status unter den Namen statt eigener Spalte, damit nichts seitlich verschwindet
   $('#events').innerHTML = `<tr><th>Datum</th><th>Wettbewerb</th><th class="hide-s">Ort</th><th class="hide-s">Status</th></tr>` + ev.map((e, i) => `
     <tr${i >= 5 ? ' class="extra"' : ''}><td style="white-space:nowrap">${range(e.date, e.end)}</td>

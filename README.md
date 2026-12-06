@@ -62,6 +62,7 @@ Nur Python-Standardbibliothek, nichts zu installieren.
 
 ## Karte „Nächstes Turnier“
 
+- Dieselbe Beendet-Regel gilt für die Rubrik „Nächste Termine“: Das Turnier verschwindet dort aus der Anzeige (Daten in `manual.json`/`state.json` bleiben), sobald Ellas Platzierung in `results` steht und kein Einzel- oder Team-Tag mehr aussteht (`turnierBeendet()` in `docs/index.html`, Test: `node test_termine.js`, läuft auch im Workflow).
 - Ist ein Turnier beendet, steht also Ellas Platzierung schon in `results` (Datum im Turnierzeitraum) und steht kein Start von ihr mehr aus (auch kein Team-Tag), zeigt die Karte sofort das folgende Turnier.
 - Ergebnis-News („Neues Ergebnis: …“) verlinken immer direkt auf die Ergebnisliste: bei Hand-Einträgen in `results` das Feld `url` setzen (Fencing Worldwide: `https://www.fencingworldwide.com/de/<Wettbewerbs-ID>-<Jahr>/results/`; die Wettbewerbs-ID steht im Ophardt-Link „Medaillenliste“, z. B. 912249). Fehlt `url`, nimmt update.py den Live-Link des Turniers, bei FIE Ellas FIE-Profil.
 - Vor dem Turnier steht unter dem Titel groß und klar „Ella ficht am Freitag, 11.12., ab 9 Uhr Ortszeit (deutsche Zeit: 2 Uhr, 11.12.).“ (Startzeit aus `times`/`fie_times`). Einen Countdown gibt es nicht mehr (Nutzer 06.12.).

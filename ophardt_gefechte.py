@@ -394,10 +394,20 @@ def parse_file(pdf):
 
 
 if __name__ == "__main__":
-    src = Path(sys.argv[1])
-    files = sorted(src.rglob("*.pdf"))
-    out = [parse_file(p) for p in files if FNAME.match(p.stem)]
-    dest = Path(sys.argv[2]) if len(sys.argv) > 2 else Path("ophardt_gefechte.json")
+    # Ganzer Ordner:   python ophardt_gefechte.py <PDF-Ordner> quellen/gefechte/ophardt_pdf.json  (schreibt die Datei neu)
+    # Einzelne PDF(s): python ophardt_gefechte.py <neu.pdf> [...] quellen/gefechte/ophardt_pdf.json  (ergänzt bzw. ersetzt
+    #                  nur diese Dateien; Nachtrag nach einem Turnier, danach python gefechte_import.py)
+    *srcs, dest = [Path(a) for a in sys.argv[1:]] if len(sys.argv) > 2 else [Path(sys.argv[1]), Path("ophardt_gefechte.json")]
+    if len(srcs) == 1 and srcs[0].is_dir():
+        out = [parse_file(p) for p in sorted(srcs[0].rglob("*.pdf")) if FNAME.match(p.stem)]
+    else:
+        bad = [p.name for p in srcs if not FNAME.match(p.stem)]
+        if bad:
+            sys.exit(f"Dateiname passt nicht zum Schema 'JJJJ-MM-TT Ort - Turnier - Florett Damen <Klasse> Einzel.pdf': {bad}")
+        new = [parse_file(p) for p in srcs]
+        names = {r["file"] for r in new}
+        old = json.loads(dest.read_text(encoding="utf-8")) if dest.exists() else []
+        out = sorted([r for r in old if r["file"] not in names] + new, key=lambda r: (r["date"] or "", r["file"]))
     dest.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     for r in out:
         nb = sum(1 for p in r["pools"] for b in p["bouts"] if "win" in b) + sum(1 for b in r["de"] if "win" in b)

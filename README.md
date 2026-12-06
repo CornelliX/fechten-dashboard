@@ -37,6 +37,17 @@ Jede Änderung (Platz, Punkte, neues Ergebnis, neuer Termin, Meldestatus, Termin
 
 Die Startwerte stammen aus dem Grok-Dashboard vom 13.11.2026. Einige ältere Ergebnisse haben dort kein genaues Datum.
 
+## Nach einem nationalen Turnier: Ergebnis und Gefechte nachtragen
+
+Ergebnis und Gefechte gehören zusammen. Wer das Ergebnis in `manual.json` → `results` einträgt, liest auch die Gefechte ein, sonst schlägt Test 12 in `test_update.py` an.
+
+1. Ophardt-Turnierprotokoll (PDF) herunterladen und unter `Fechten/<Jahr>/` ablegen. Der Dateiname folgt dem Schema `JJJJ-MM-TT Ort - Turnier - Florett Damen <Klasse> Einzel.pdf`, zum Beispiel `2026-12-05 Halle - International Händel-Cup - Florett Damen Senior Einzel.pdf`.
+2. `python ophardt_gefechte.py "<PDF>" quellen/gefechte/ophardt_pdf.json` ausführen. Das ergänzt nur diese Datei. In der Ausgabe muss `OK` stehen.
+3. Steht dort `!!` (Scan, Engarde oder fehlende Vorrunde), die Gefechte von Hand in `quellen/gefechte/manuell.json` eintragen (gleicher Dateiname unter `file`). Hat ein Turnier gar keine Gefechte, bekommt das Ergebnis `"no_bouts": true`.
+4. `python gefechte_import.py` ausführen (schreibt `docs/data/gefechte_national.json`), dann `python test_update.py` und committen.
+
+Gefechtsbilanz, „Letzte Gefechte“, „Gefechte je Jahr“ und Jahresbilanz zeigen die neuen Gefechte danach sofort. Schreibvarianten von Gegnerinnen werden über `fix` in `manuell.json` vereinheitlicht.
+
 ## Lokal
 
 ```bash

@@ -1017,12 +1017,17 @@ function render(s, changes, hist, career, jb, nat) {
   moreToggle('events', ev.length, 5, `Alle ${ev.length} Termine`);
   moreToggle('results', s.results.length, 8, `Alle ${s.results.length} Platzierungen`);
 
-  const byEvent = {};
-  s.bouts.forEach(b => (byEvent[`${b.event}|${b.date}`] ||= []).push(b));
-  const boutBlocks = Object.entries(byEvent).slice(0, 3).map(([k, bs]) => {
-    const [ev, d] = k.split('|'), w = bs.filter(b => b.win).length;
-    return `<div class="sub" style="margin-top:8px"><b>${esc(ev)}</b> · ${dmy(d)} · ${w} S / ${bs.length - w} N</div><table>` +
-      bs.map(b => `<tr><td class="${b.win ? 'w' : 'l'}" style="width:4.5em;white-space:nowrap">${b.win ? 'S' : 'N'} ${esc(b.score)}</td><td>${esc(b.opponent)} <span class="sub">${esc(b.nat)}</span></td></tr>`).join('') + '</table>';
+  // Letzte Gefechte: FIE (letzte Gefechte laut fie.org) und nationale Turniere (gefechte_national.json) zusammen,
+  // jüngstes Turnier zuerst; bei nationalen Turnieren mit Runde
+  const blocks = {};
+  s.bouts.forEach(b => (blocks[`${b.date}|${b.event}`] ||= { date: b.date, ev: b.event, bs: [] }).bs.push(b));
+  ((nat && nat.tournaments) || []).forEach(t => {
+    blocks[`${t.date}|${t.name}|${t.age}`] = { date: t.date, ev: `${t.name}${t.city ? ' ' + t.city : ''}`, age: t.age, bs: t.bouts };
+  });
+  const boutBlocks = Object.values(blocks).sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 3).map(x => {
+    const w = x.bs.filter(b => b.win).length;
+    return `<div class="sub" style="margin-top:8px"><b>${esc(x.ev)}</b>${x.age ? ` (${esc(x.age)})` : ''} · ${dmy(x.date)} · ${w} S / ${x.bs.length - w} N</div><table>` +
+      x.bs.map(b => `<tr><td class="${b.win ? 'w' : 'l'}" style="width:4.5em;white-space:nowrap">${b.win ? 'S' : 'N'} ${esc(b.score)}</td><td>${esc(b.opponent)} <span class="sub">${esc(b.nat || '')}</span>${b.phase ? `<div class="sub">${esc(b.phase.replace(/ Tableau$/, '-K.-o.'))}</div>` : ''}</td></tr>`).join('') + '</table>';
   });
   $('#bouts').innerHTML = boutBlocks.length ? boutBlocks[0] + (boutBlocks.length > 1
     ? `<details class="more"><summary>Weitere Turniere (${boutBlocks.length - 1})</summary>${boutBlocks.slice(1).join('')}</details>` : '')

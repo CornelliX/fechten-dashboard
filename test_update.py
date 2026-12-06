@@ -448,4 +448,17 @@ j = bilanz(st, lb, hist, 2026, {"tournaments": [{"date": "2026-01-24", "bouts": 
                                                 {"date": "2025-12-20", "bouts": [{"win": True}]}]})
 assert (j["nat_bouts"], j["nat_wins"], j["nat_tournaments"], j["bouts"]) == (3, 2, 1, 4), j
 
+# 12. Pflege-Wächter: Jedes von Hand eingetragene Einzelergebnis (manual.json, ab Dezember 2026) braucht auch die
+#     Gefechte in docs/data/gefechte_national.json (Ablauf: README, Abschnitt „Nach einem nationalen Turnier“)
+import json as _j
+from gefechte_import import norm as _norm, days as _days
+_man = _j.loads(open("manual.json", encoding="utf-8").read())
+_nat = _j.loads(open("docs/data/gefechte_national.json", encoding="utf-8").read())
+for r in _man.get("results", []):
+    if r["date"] < "2026-12-01" or "Mannschaft" in r["name"] or r.get("no_bouts"):
+        continue
+    assert any(_days(t["date"], r["date"]) <= 2 and set(_norm(r["name"]).split()) <= set(_norm(t["name"]).split())
+               for t in _nat["tournaments"]), \
+        f"Gefechte fehlen für {r['date']} {r['name']}: Protokoll-PDF einlesen (README, Nach einem nationalen Turnier)"
+
 print("ok")

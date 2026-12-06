@@ -75,8 +75,9 @@ if __name__ == "__main__":
         today = now.date().isoformat()
         m = json.loads(marker.read_text(encoding="utf-8")) if marker.exists() else {}
         sent = m.get("sent")
-        # Zwei Läufe am Morgen (Sommer-/Winterzeit, GitHub startet oft verspätet): der erste ab 8:30 Uhr sendet
-        in_window = "08:30" <= now.strftime("%H:%M") <= "12:00"
+        # Stündliche Läufe (GitHub startet geplante Läufe oft Stunden verspätet): der erste ab 8:30 Uhr sendet,
+        # notfalls auch noch am Nachmittag/Abend, besser spät als gar nicht
+        in_window = "08:30" <= now.strftime("%H:%M") <= "21:00"
         # 24.12.: Weihnachtsgruß einmal aufs Handy, ab 9:50 Uhr (eigene Läufe in turniertag.yml, Ziel 10 Uhr)
         if "09:50" <= now.strftime("%H:%M") <= "12:00" and today[5:] == "12-24" and m.get("xmas") != today:
             m["xmas"] = today

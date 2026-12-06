@@ -60,7 +60,7 @@ Nur Python-Standardbibliothek, nichts zu installieren.
 
 ## Turnier-Tag-Mail
 
-An Wettkampftagen, für die Ella gemeldet ist, kommt gegen 9 Uhr eine Mail „Turnier-Tag! Let's go, Ella!“ mit Direktlink (Workflow `turniertag.yml`, Skript `turniertag.py`).
+An Wettkampftagen, für die Ella gemeldet ist, kommt ab 9 Uhr (GitHub startet geplante Läufe manchmal stark verspätet, spätestens bis 21 Uhr) eine Mail „Turnier-Tag! Let's go, Ella!“ mit Direktlink (Workflow `turniertag.yml`, Skript `turniertag.py`).
 
 - **FIE-Turniere** mit Status „Gemeldet …“ oder Eintrag in der FIE-Meldeliste: am ersten Tag des Einzels, Link zur Live-Seite des Wettbewerbs auf fie.org. Den Team-Tag gibt es nur, wenn im Status `fie_status` in `manual.json` „Team“ oder „Mannschaft“ steht, z. B. `"Gemeldet (Einzel + Team)"`.
 - **Eigene Termine** in `manual.json` mit Status „Gemeldet …“: jeden Tag von `date` bis `end`. Optional `"days": ["2026-12-05"]` für nur bestimmte Tage und `"live": "https://…"` als Direktlink (sonst `url`).

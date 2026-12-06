@@ -2,9 +2,10 @@ name: Turnier-Tag
 
 on:
   schedule:
-    # 6:53 und 7:53 UTC = 7:53/8:53 Uhr MEZ bzw. 8:53/9:53 Uhr MESZ; das Skript sendet nur einmal, ab 8:30 Uhr Berliner Zeit.
-    # GitHub startet geplante Läufe oft einige Minuten später, die Mail kommt also gegen 9 Uhr.
-    - cron: "53 6,7 * * *"
+    # Stündlich: GitHub startet geplante Läufe teils Stunden zu spät oder lässt sie ganz aus (Dez. 2026: 6:53-UTC-Lauf
+    # erst um 15:58 UTC, 7:53-Lauf entfiel). Das Skript sendet nur einmal pro Tag, beim ersten Lauf zwischen 8:30 und
+    # 21 Uhr Berliner Zeit; alle anderen Läufe enden nach Sekunden mit "Nichts zu tun".
+    - cron: "13 * * * *"
     # 24.12.: Weihnachtsgruß um 10 Uhr MEZ (8:52 UTC + übliche Verspätung), 9:22 UTC als Absicherung
     - cron: "52 8 24 12 *"
     - cron: "22 9 24 12 *"

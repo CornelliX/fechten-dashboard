@@ -159,7 +159,8 @@ details.jb > a { display: inline-block; margin: 8px 0 14px; font-size: 14px; }
 .next-now { margin-top: 6px; font-weight: 600; font-size: 17px; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .next-now > span { overflow: hidden; text-overflow: ellipsis; }
 .next-now.two > span { display: block; }  /* zu lang für eine Zeile: Satz für Satz auf zwei Zeilen */
-.next-now.two > span:only-child { white-space: normal; text-wrap: balance; }  /* ein Satz: gleichmäßig auf zwei Zeilen */
+.next-now.two > span:only-child, .next-now.wrap > span { white-space: normal; text-wrap: balance; }
+.next-now.wrap { white-space: normal; } .next-now.wrap > span { display: block; overflow: visible; }  /* Notlösung bei sehr langen Sätzen: umbrechen statt abschneiden */  /* ein Satz: gleichmäßig auf zwei Zeilen */
 .btn.icon { padding: 8px 10px; }
 .menu.cal-menu > summary::after { content: none; }
 .menu.cal-menu[open] > summary::after { content: none; }
@@ -525,12 +526,14 @@ function dayName(iso) {
 // Statuszeile während des Turniers, eine Zeile. Sagt immer, ob Ella heute ficht:
 // "Ella startet heute!" · "Ella startet heute im Team!" · "Heute: Herren-Einzel. Ella startet morgen"
 // "Heute: Damen-Einzel. Noch offen, ob Ella sich qualifiziert hat" · "Heute: Damen-Team. Ella nicht dabei"
-// Startzeit eines Turniertags in deutscher Zeit (e.times: {Turniertag: "JJJJ-MM-TTTHH:MM"}), z. B. " um 9 Uhr"
+// Startzeit eines Turniertags (e.times deutsche Zeit {Turniertag: "JJJJ-MM-TTTHH:MM"}, e.times_local Ortszeit bei anderer Zeitzone), z. B. " um 9 Uhr"
 function startAt(e, day, word = 'um') {
   const t = e.times && e.times[day];
   if (!/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(t || '')) return '';
-  const [d, hm] = t.split('T'), [hh, mm] = hm.split(':');
-  return ` ${word} ${+hh}${mm !== '00' ? ':' + mm : ''} Uhr${d !== day ? ` (${d.slice(8)}.${d.slice(5, 7)}.)` : ''}`;
+  const [d, hm] = t.split('T'), fmt = x => `${+x.slice(0, 2)}${x.slice(2) !== ':00' ? x.slice(2) : ''} Uhr`;
+  const loc = e.times_local && e.times_local[day];  // andere Zeitzone: Ortszeit, dahinter deutsche Zeit mit deutschem Datum
+  if (loc) return ` ${word} ${fmt(loc)} Ortszeit (deutsche Zeit: ${fmt(hm)}, ${d.slice(8)}.${d.slice(5, 7)}.)`;
+  return ` ${word} ${fmt(hm)}${d !== day ? ` (${d.slice(8)}.${d.slice(5, 7)}.)` : ''}`;
 }
 
 function runningText(e) {
@@ -567,7 +570,10 @@ function fitLine(el) {
   while (over() && size > 15) el.style.fontSize = (size -= 0.5) + 'px';
   if (!over()) return;
   el.style.fontSize = ''; el.classList.add('two'); size = full;
-  while ((over() || lines() > 2) && size > 12) el.style.fontSize = (size -= 0.5) + 'px';
+  while ((over() || lines() > 2) && size > 14) el.style.fontSize = (size -= 0.5) + 'px';
+  if (over() || lines() > 2) {  // auch zweizeilig zu lang (z. B. Ortszeit + deutsche Zeit): Sätze umbrechen, Schrift lesbar lassen
+    el.classList.remove('two'); el.classList.add('wrap'); el.style.fontSize = '15px';
+  }
 }
 // Statuszeile in Sätze teilen: "Heute: Herren-Einzel ab 9 Uhr." | "Ella startet morgen um 9 Uhr"
 function nowParts(txt) {

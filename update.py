@@ -426,6 +426,16 @@ def german_times(times):
     return out
 
 
+def time_fields(times):
+    """Event-Felder zu Startzeiten: times (deutsche Zeit) und, bei anderer Zeitzone, times_local (Ortszeit "HH:MM")."""
+    if not isinstance(times, dict):
+        return {}
+    out = {"times": german_times(times)}
+    if (times.get("tz") or BERLIN) != BERLIN:
+        out["times_local"] = {d: f"{int(h.split(':')[0]):02d}:{h.split(':')[1]}" for d, h in times.items() if d in out["times"]}
+    return out
+
+
 COUNTRY_DE = {"GER": "Deutschland"}
 
 
@@ -519,10 +529,10 @@ def build_state(cfg, manual, old, today, fetchers=None):
     fie_team = manual.get("fie_team", {})  # FIE-Turnier-ID → Team, für das Ella gemeldet ist (z. B. "Deutschland")
     fie_times = manual.get("fie_times", {})  # FIE-Turnier-ID → {"tz": Ortszeitzone, Datum: "HH:MM" Ortszeit}
     all_events = [dict(e, status=event_status(e, manual), **({"team": fie_team[str(e["fie_id"])]} if fie_team.get(str(e["fie_id"])) else {}),
-                       **({"times": german_times(fie_times[str(e["fie_id"])])} if isinstance(fie_times.get(str(e["fie_id"])), dict) else {}))
+                       **time_fields(fie_times.get(str(e["fie_id"]))))
                   for e in fie_events]
     all_events += [dict(m, key=f"m-{m['date']}-{m['name']}", source="Ophardt (manuell)",
-                        **({"times": german_times(dict(m["times"], tz=m.get("tz", BERLIN)))} if isinstance(m.get("times"), dict) else {}))
+                        **time_fields(dict(m["times"], tz=m.get("tz", BERLIN)) if isinstance(m.get("times"), dict) else None))
                    for m in manual.get("events", [])]
 
     dfb = manual.get("dfb", {})

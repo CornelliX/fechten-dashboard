@@ -303,6 +303,11 @@ assert diff(o9, n9)[0]["url"] == "https://live/x", diff(o9, n9)
 n9["results"][0]["url"] = "https://res/y"
 assert diff(o9, n9)[0]["url"] == "https://res/y"
 
+# 9h. Andere Zeitzone: zusätzlich Ortszeit (times_local); Heimatzeitzone: nur times
+from update import time_fields
+assert time_fields({"tz": "Asia/Shanghai", "2026-12-12": "10:45"}) == {"times": {"2026-12-12": "2026-12-12T03:45"}, "times_local": {"2026-12-12": "10:45"}}
+assert time_fields({"tz": "Europe/Berlin", "2026-12-05": "9:00"}) == {"times": {"2026-12-05": "2026-12-05T09:00"}} and time_fields(None) == {}
+
 # 10. Jahresbilanz: nur Gefechte des Jahres, höchster Sieg nach Differenz (dann Treffer), Einzel national/international getrennt, Team 1-3
 from jahresbilanz import bilanz
 b = lambda d, w, sc, ev="Weltcup X": {"date": d, "win": w, "score": sc, "event": ev}

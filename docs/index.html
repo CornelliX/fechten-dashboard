@@ -525,29 +525,29 @@ function dayName(iso) {
 // "Ella startet heute!" · "Ella startet heute im Team!" · "Heute: Herren-Einzel. Ella startet morgen"
 // "Heute: Damen-Einzel. Noch offen, ob Ella sich qualifiziert hat" · "Heute: Damen-Team. Ella nicht dabei"
 // Startzeit eines Turniertags (e.times deutsche Zeit {Turniertag: "JJJJ-MM-TTTHH:MM"}, e.times_local Ortszeit bei anderer Zeitzone), z. B. " um 9 Uhr"
-function startAt(e, day, word = 'um') {
+function startAt(e, day) {  // immer ", ab 9 Uhr …" (Komma davor)
   const t = e.times && e.times[day];
   if (!/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(t || '')) return '';
   const [d, hm] = t.split('T'), fmt = x => `${+x.slice(0, 2)}${x.slice(2) !== ':00' ? x.slice(2) : ''} Uhr`;
   const loc = e.times_local && e.times_local[day];  // andere Zeitzone: Ortszeit, dahinter deutsche Zeit mit deutschem Datum
-  if (loc) return ` ${word} ${fmt(loc)} Ortszeit (deutsche Zeit: ${fmt(hm)}, ${d.slice(8)}.${d.slice(5, 7)}.)`;
-  return ` ${word} ${fmt(hm)}${d !== day ? ` (${d.slice(8)}.${d.slice(5, 7)}.)` : ''}`;
+  if (loc) return `, ab ${fmt(loc)} Ortszeit (deutsche Zeit: ${fmt(hm)}, ${d.slice(8)}.${d.slice(5, 7)}.)`;
+  return `, ab ${fmt(hm)}${d !== day ? ` (${d.slice(8)}.${d.slice(5, 7)}.)` : ''}`;
 }
 
 function runningText(e) {
   const plan = ellaPlan(e);
   const p = e.program && e.program[today];
-  const heute = p ? `Heute: ${p.replace(/^Herren-(\S+), Damen-\1$/, 'Herren- und Damen-$1')}${startAt(e, today, 'ab')}.` : 'Läuft gerade.';
+  const heute = p ? `Heute: ${p.replace(/^Herren-(\S+), Damen-\1$/, 'Herren- und Damen-$1')}${startAt(e, today)}.` : 'Läuft gerade.';
   if (!plan) return heute;
   const einzelStart = plan.einzel[0], teamToday = plan.team.includes(today);
   const teamName = e.team && typeof e.team === 'string' ? ` ${e.team}` : '';
-  if (einzelStart === today && teamToday) return `Ella startet heute${startAt(e, today)} im Einzel und im Team!`;
+  if (einzelStart === today && teamToday) return `Ella startet heute im Einzel und im Team${startAt(e, today)}!`;
   if (einzelStart === today) return `Ella startet heute${startAt(e, today)}!`;
   if (teamToday) return `Ella startet heute im Team${teamName}${startAt(e, today)}!`;
   const next = [[einzelStart, ''], [plan.team[0], ' im Team']].filter(([d]) => d && d > today).sort()[0];
   const when = next && (n => n === 1 ? 'morgen' : `in ${n} Tagen`)(Math.round((Date.parse(next[0] + 'T12:00') - Date.parse(today + 'T12:00')) / 864e5));
   if (plan.einzel.includes(today)) {  // weiterer Tag ihres Einzels: dabei nur, wenn sie sich qualifiziert hat
-    if (e.qualified === true) return `Ella startet heute${startAt(e, today)}${teamToday ? ' im Einzel und im Team' : ''}!`;
+    if (e.qualified === true) return `Ella startet heute${teamToday ? ' im Einzel und im Team' : ''}${startAt(e, today)}!`;
     if (e.qualified === false) return `Ella hat sich für heute nicht qualifiziert${next ? `, ${when}${next[1]}` : ''}`;
     return `${heute} Noch offen, ob Ella sich qualifiziert hat`;
   }

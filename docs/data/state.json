@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T01:27+00:00",
+ "updated": "2026-12-09T18:05+00:00",
  "name": "Ella Gamke",
  "fie_id": 60886,
  "errors": [],
@@ -2927,11 +2927,11 @@
   }
  ],
  "dfb_news": {
-  "date": "2026-11-22",
-  "title": "CC in Budapest: Damenflorett-Team holt Bronze",
-  "url": "https://www.fechten.org/n/cc-in-budapest-damenflorett-team-holt-bronze",
-  "category": "",
-  "teaser": "Am vergangenen Samstag haben einige Nachwuchs-Florettfechterinnen beim Cadet Circuit in Budapest erfolgreich…"
+  "date": "2026-12-09",
+  "title": "Ab morgen: Florett-Weltcup in Shanghai",
+  "url": "https://www.fechten.org/n/ab-morgen-florett-weltcup-in-shanghai",
+  "category": "DFB-Team",
+  "teaser": "Die Florettfechterinnen und Florettfechter treffen sich vom 10. bis 13. Dezember in Shanghai (China) zu ihrem letzten…"
  },
  "photo_albums": [
   {
@@ -2945,6 +2945,10 @@
   {
    "title": "U23 EFC Laupheim Degen",
    "date": "2026-12-05"
+  },
+  {
+   "title": "U17 EFC Cabries",
+   "date": "2026-12-04"
   },
   {
    "title": "Grand Prix Orléans Säbel",

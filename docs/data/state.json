@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T20:42+00:00",
+ "updated": "2026-12-10T20:45+00:00",
  "name": "Ella Gamke",
  "fie_id": 60886,
  "errors": [],
@@ -3092,7 +3092,8 @@
     "2026-12-11": "09:00",
     "2026-12-12": "10:45",
     "2026-12-13": "08:00"
-   }
+   },
+   "tv": "https://fencingtv.com/competitions/shanghai-world-cup-2026"
   },
   {
    "key": "fie-171",

@@ -392,6 +392,12 @@ def fetch_events(cfg):
                 ev["qualified"] = qualified(get(ev["live"] + "/tableau"), cfg["fie_id"])
             except Exception:
                 pass
+        if me and ev.get("live") and days and (date.fromisoformat(days[0]) - timedelta(days=1)).isoformat() <= date.today().isoformat() <= days[-1]:
+            ev["pool_url"] = ev["live"] + "/pools"  # Pool-Einteilung (öffentlich, ohne Login)
+            try:  # Ellas Pool-Nummer: Einteilung erscheint am Vorabend
+                ev.update(pool_info(get(ev["pool_url"]), cfg["fie_id"]))
+            except Exception:
+                pass
         if ev.get("team_days") and me and start <= date.today() + timedelta(days=45):
             try:  # Team-Meldung: Ella in der Teamliste ihrer Nation? (nur für nahe Turniere, spart Abrufe)
                 ev.update(team_check(lambda search: json.loads(get(f"{FIE}/api/fie/tournaments/{int(t['id'])}/event-entries?"
@@ -437,6 +443,29 @@ def qualified(tableau_html, fid):
     """Haupttableau (T64, zweiter Einzeltag): True = Ella steht drin, False = Tableau steht ohne sie, None = noch leer."""
     ids = set(re.findall(r'/athletes/(\d+)', tableau_html))
     return (str(int(fid)) in ids) if ids else None
+
+
+def pool_override(v):
+    """manual.json fie_pool: Zahl oder {"nr": 5, "url": "…"} → Event-Felder pool/pool_url."""
+    if isinstance(v, dict):
+        return {k: x for k, x in (("pool", v.get("nr")), ("pool_url", v.get("url"))) if x}
+    return {"pool": v} if isinstance(v, int) and not isinstance(v, bool) else {}
+
+
+def pool_info(html, fid):
+    """Ellas Pool auf der FIE-Seite …/event/<comp>/pools: {"pool": 5}.
+
+    Die Seite listet die Pools nacheinander ("Pool 1", Fechterinnen mit Link /athletes/<id>, "Pool 2", …).
+    Steht Ella noch nicht drin (Einteilung fehlt): {}. Steht sie drin, aber keine Nummer davor: Textstück als pool_debug.
+    """
+    m = re.search(rf'/athletes/{int(fid)}(?!\d)', html)
+    if not m:
+        return {}
+    before = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html[:m.start()]))
+    nums = re.findall(r"\b(?:Pool|Poule|Piscina|Pule)\s*(?:N[o°º]\.?\s*|#\s*)?(\d{1,3})\b", before, re.I)
+    if nums:
+        return {"pool": int(nums[-1])}
+    return {"pool_debug": before[-300:]}
 
 
 BERLIN = "Europe/Berlin"
@@ -562,6 +591,7 @@ def build_state(cfg, manual, old, today, fetchers=None):
     fie_events = events if events is not None else [e for e in old.get("events", []) if e.get("source") == "FIE"]
     fie_team = manual.get("fie_team", {})  # FIE-Turnier-ID → Team, für das Ella gemeldet ist (z. B. "Deutschland")
     fie_times = manual.get("fie_times", {})  # FIE-Turnier-ID → {"tz": Ortszeitzone, Datum: "HH:MM" Ortszeit}
+    fie_pool = manual.get("fie_pool", {})  # FIE-Turnier-ID → Pool-Nummer oder {"nr": 5, "url": "…"} (falls die Automatik nichts findet)
     fie_tv = manual.get("fie_tv", {})  # FIE-Turnier-ID → FencingTV-Slug oder URL (nur falls die Automatik danebenliegt)
     old_tv = {e.get("key"): e.get("tv") for e in old.get("events", [])}
 
@@ -572,7 +602,8 @@ def build_state(cfg, manual, old, today, fetchers=None):
 
     all_events = [dict({k: v for k, v in e.items() if k != "tv"}, status=event_status(e, manual),
                        **({"team": fie_team[str(e["fie_id"])]} if fie_team.get(str(e["fie_id"])) else {}),
-                       **time_fields(fie_times.get(str(e["fie_id"]))), **({"tv": t} if (t := tv(e)) else {}))
+                       **time_fields(fie_times.get(str(e["fie_id"]))), **({"tv": t} if (t := tv(e)) else {}),
+                       **pool_override(fie_pool.get(str(e["fie_id"]))))
                   for e in fie_events]
     all_events += [dict(m, key=f"m-{m['date']}-{m['name']}", source="Ophardt (manuell)",
                         **time_fields(dict(m["times"], tz=m.get("tz", BERLIN)) if isinstance(m.get("times"), dict) else None))

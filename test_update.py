@@ -289,6 +289,18 @@ assert qualified('<a href="/athletes/12590">A</a><a href="/athletes/60886">G</a>
 assert qualified('<a href="/athletes/12590">A</a>', 60886) is False
 assert qualified('<h1>Tableau</h1>', 60886) is None
 
+
+# 9f. Ellas Pool auf der FIE-Pool-Seite
+from update import pool_info, pool_override
+html = '<nav>Pools Pool Results</nav><h3>Pool 1</h3><a href="/athletes/1">A</a><h3><span>Pool</span> <b>12</b></h3><a href="/athletes/60886">E</a><h3>Pool 13</h3>'
+assert pool_info(html, 60886) == {"pool": 12}, pool_info(html, 60886)
+assert pool_info('<h3>Poule N° 4</h3><a href="/athletes/60886">E</a>', 60886) == {"pool": 4}
+assert pool_info(html, 99) == {}  # Einteilung ohne Ella / noch nicht da
+assert pool_info('<a href="/athletes/608861">X</a>', 60886) == {}
+assert "pool_debug" in pool_info('<div>Strip A</div><a href="/athletes/60886">E</a>', 60886)
+assert pool_override(5) == {"pool": 5} and pool_override({"nr": 3, "url": "https://x"}) == {"pool": 3, "pool_url": "https://x"}
+assert pool_override(None) == {} and pool_override("_x") == {}
+
 # 9f. Startzeiten je Tag in deutscher Zeit (Ortszeit + Zeitzone → Europe/Berlin)
 from update import german_times
 assert german_times({"tz": "Asia/Shanghai", "2026-12-11": "09:00"}) == {"2026-12-11": "2026-12-11T02:00"}

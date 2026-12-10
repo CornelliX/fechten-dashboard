@@ -23,6 +23,7 @@ def fake(rank=312, points=1.125, entered=False, results=(), more=(), field=230):
         "dfb_news": lambda c: {"date": "2026-11-16", "title": "T", "url": "https://www.fechten.org/n/t"},
         "photo_albums": lambda c: [],
         "dartagnan": lambda c, t: [],
+        "fencingtv": lambda c: [],
     }
 
 
@@ -59,10 +60,10 @@ assert plov["points"] == 0.25 and plov["field"] == 230 and u20["points"] is None
 
 # 3. Manuelle DFB-Änderung + Quellen ausgefallen: alter FIE-Stand, Ergebnisse und Teilnehmerzahl bleiben
 down = lambda *x: (_ for _ in ()).throw(OSError("down"))
-broken = {k: down for k in ("ranking", "profile", "events", "results", "field", "opponents", "dfb_news", "photo_albums")}
+broken = {k: down for k in ("ranking", "profile", "events", "results", "field", "opponents", "dfb_news", "photo_albums", "fencingtv")}
 c = build(dict(MANUAL, dfb={"rank": 5, "points": 60.75}), b, broken)
 assert [x["text"] for x in diff(b, c)] == ["DFB-Rangliste: Platz 7 → 5 ↑ (48,25 → 60,75 Punkte)"], diff(b, c)
-assert c["fie"]["rank"] == 290 and len(c["errors"]) == 7, c["errors"]
+assert c["fie"]["rank"] == 290 and len(c["errors"]) == 8, c["errors"]
 assert c["dfb_news"]["title"] == "T"  # alte Meldung bleibt bei Ausfall
 assert next(r for r in c["results"] if r["key"] == "fie-2027-127")["field"] == 230
 
@@ -447,6 +448,36 @@ assert any("Mannschaft" in n for n in notes) and any("Degen" in n for n in notes
 j = bilanz(st, lb, hist, 2026, {"tournaments": [{"date": "2026-01-24", "bouts": [{"win": True}, {"win": False}, {"win": True}]},
                                                 {"date": "2025-12-20", "bouts": [{"win": True}]}]})
 assert (j["nat_bouts"], j["nat_wins"], j["nat_tournaments"], j["bouts"]) == (3, 2, 1, 4), j
+
+# 13. FencingTV: Livestream-Seite je FIE-Turnier aus dem FencingTV-Kalender (echte Slugs, Stand 09.12.2026)
+from update import fencingtv_slug, FENCINGTV, build_state
+TV = ["shanghai-world-cup-2026", "shanghai-grand-prix-2026", "wuxi-world-cup-2026", "wuxi-world-cup-november-2026",
+      "samorin-cadets-juniors-world-cup-2026", "fencing-world-championship-hong-kong-china-2026",
+      "veteran-world-championships-2026-tbilisi-georgia", "european-championship-2026", "hong-kong-world-cup-2025",
+      "budapest-cadets-juniors-world-cup-2026", "budapest-grand-prix-2026", "budapest-world-cup-2026"]
+ev = lambda city, d, t="World Cup": {"city": city, "date": d, "type": t}
+c = FENCINGTV + "/competitions/"
+assert fencingtv_slug(ev("Shanghai", "2026-12-10"), TV) == c + "shanghai-world-cup-2026"
+assert fencingtv_slug(ev("Shanghai", "2026-05-14", "Grand Prix"), TV) == c + "shanghai-grand-prix-2026"
+assert fencingtv_slug(ev("Wuxi", "2026-11-12"), TV) == c + "wuxi-world-cup-november-2026"
+assert fencingtv_slug(ev("Wuxi", "2026-02-05"), TV) == c + "wuxi-world-cup-2026"
+assert fencingtv_slug(ev("Budapest", "2026-03-26"), TV) == c + "budapest-world-cup-2026"  # nicht Kadetten/Junioren
+assert fencingtv_slug(ev("Hong Kong", "2026-07-21", "World Championship"), TV) == c + "fencing-world-championship-hong-kong-china-2026"
+assert fencingtv_slug(ev("TBD", "2026-06-15", "Zone Championships"), TV) is None  # Ort offen: lieber kein Link
+assert fencingtv_slug(ev("Hong Kong", "2026-01-08"), TV) is None  # falsches Jahr bei FencingTV → nur per fie_tv
+assert fencingtv_slug(ev("Singapore", "2027-01-15"), TV) is None
+assert fencingtv_slug(ev("Hong Kong", "2026-01-08"), TV, "hong-kong-world-cup-2025") == c + "hong-kong-world-cup-2025"
+# im State: Link am Turnier; FencingTV nicht erreichbar → alter Link bleibt, kein Fehler in der Anzeige verloren
+SH = {"key": "fie-131", "fie_id": 131, "date": "2026-12-10", "end": "2026-12-13", "name": "Weltcup Shanghai",
+      "city": "Shanghai", "type": "World Cup", "entered": True, "source": "FIE"}
+f = dict(fake(), events=lambda c: [dict(SH)], fencingtv=lambda c: TV)
+bs = lambda old, f: build_state(CFG, {}, old, TODAY, f)
+st = bs({}, f)
+assert st["events"][0]["tv"] == c + "shanghai-world-cup-2026", st["events"][0]
+def down(c): raise OSError("403")
+st2 = bs(st, dict(f, fencingtv=down))
+assert st2["events"][0]["tv"] == c + "shanghai-world-cup-2026" and any("FencingTV" in e for e in st2["errors"])
+assert "tv" not in bs(st, dict(f, fencingtv=lambda c: []))["events"][0]  # nicht mehr im Kalender → kein Link
 
 # 12. Pflege-Wächter: Jedes von Hand eingetragene Einzelergebnis (manual.json, ab Dezember 2026) braucht auch die
 #     Gefechte in docs/data/gefechte_national.json (Ablauf: README, Abschnitt „Nach einem nationalen Turnier“)

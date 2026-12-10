@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T20:54+00:00",
+ "updated": "2026-12-10T20:57+00:00",
  "name": "Ella Gamke",
  "fie_id": 60886,
  "errors": [],
@@ -3079,6 +3079,7 @@
     "2026-12-12": "Herren-Einzel, Damen-Einzel",
     "2026-12-13": "Herren-Team, Damen-Team"
    },
+   "pool_url": "https://fie.org/tournaments/2027/131/event/118/pools",
    "team_entered": false,
    "status": "Gemeldet (FIE)",
    "times": {

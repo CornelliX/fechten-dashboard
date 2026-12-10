@@ -334,6 +334,38 @@ def match_album(album, item):
     return not named or named == ["florett"]
 
 
+FENCINGTV = "https://fencingtv.com"
+MONTHS_EN = ("january", "february", "march", "april", "may", "june", "july", "august", "september", "october",
+             "november", "december")
+
+
+def fetch_fencingtv(cfg=None):
+    """Kalender der FIE-Streamingplattform FencingTV: alle Turnier-Slugs (/competitions/<slug>)."""
+    return sorted(set(re.findall(r'/competitions/([a-z0-9][a-z0-9-]+)', get(f"{FENCINGTV}/competitions"))))
+
+
+def fencingtv_slug(ev, slugs, override=None):
+    """Passende FencingTV-Seite zu einem FIE-Turnier: Ort + Turnierart im Slug, keine Nachwuchs-/Veteranenturniere,
+    Jahr des Turniers im Slug; bei mehreren der mit dem Monatsnamen.
+    Vergibt FencingTV ein falsches Jahr (hong-kong-world-cup-2025 für Januar 2026), hilft nur fie_tv.
+    override (manual.json fie_tv) gewinnt: Slug oder ganze URL. Nichts Eindeutiges → None."""
+    if override:
+        return override if str(override).startswith("https://") else f"{FENCINGTV}/competitions/{override}"
+    city = re.sub(r"[^a-z0-9]+", "-", _fold(ev.get("city"))).strip("-")
+    kind = {"World Cup": "world-cup", "Grand Prix": "grand-prix", "World Championship": "world-champ",
+            "World Championships": "world-champ", "Zone Championships": "european-champ"}.get(ev.get("type"))
+    if not kind or not city or city == "tbd":
+        return None
+    year = int(str(ev["date"])[:4])
+    month = MONTHS_EN[int(str(ev["date"])[5:7]) - 1]
+    junior = ("cadet", "junior", "veteran", "youth")
+    hits = [s for s in slugs if kind in s and (kind in ("world-champ", "european-champ") or city in s)
+            and not any(j in s for j in junior) and re.search(rf"(^|-){year}(-|$)", s)]
+    if len(hits) > 1:
+        hits = [s for s in hits if month in s] or [s for s in hits if not any(m in s for m in MONTHS_EN)]
+    return f"{FENCINGTV}/competitions/{hits[0]}" if len(hits) == 1 else None
+
+
 def fetch_events(cfg):
     data = json.loads(get(f"{FIE}/api/fie/tournaments?upcoming=true&limit=100&sort=dateAsc"))
     events = []
@@ -464,7 +496,8 @@ def event_status(ev, manual):
 def build_state(cfg, manual, old, today, fetchers=None):
     f = {"ranking": fetch_ranking, "profile": fetch_profile, "events": fetch_events, "results": fetch_results,
          "field": fetch_field, "opponents": fetch_opponents, "dfb_news": fetch_dfb_news,
-         "photo_albums": fetch_photo_albums, "dartagnan": fetch_dartagnan, **(fetchers or {})}
+         "photo_albums": fetch_photo_albums, "dartagnan": fetch_dartagnan, "fencingtv": fetch_fencingtv,
+         **(fetchers or {})}
     season, errors = season_of(today), []
 
     def attempt(label, fn):
@@ -486,6 +519,7 @@ def build_state(cfg, manual, old, today, fetchers=None):
     dfb_news = attempt("DFB-News", lambda: f["dfb_news"](cfg))
     new_albums = attempt("DFB-Fotoarchiv", lambda: f["photo_albums"](cfg))
     dartagnan = attempt("dartagnan.live", lambda: f["dartagnan"](cfg, today))
+    tv_slugs = attempt("FencingTV", lambda: f["fencingtv"](cfg))
 
     fie = dict(old.get("fie") or {}, season=season)
     fie["ranking_url"] = f"{FIE}/athletes/detailed-ranking?" + urllib.parse.urlencode(
@@ -528,8 +562,17 @@ def build_state(cfg, manual, old, today, fetchers=None):
     fie_events = events if events is not None else [e for e in old.get("events", []) if e.get("source") == "FIE"]
     fie_team = manual.get("fie_team", {})  # FIE-Turnier-ID → Team, für das Ella gemeldet ist (z. B. "Deutschland")
     fie_times = manual.get("fie_times", {})  # FIE-Turnier-ID → {"tz": Ortszeitzone, Datum: "HH:MM" Ortszeit}
-    all_events = [dict(e, status=event_status(e, manual), **({"team": fie_team[str(e["fie_id"])]} if fie_team.get(str(e["fie_id"])) else {}),
-                       **time_fields(fie_times.get(str(e["fie_id"]))))
+    fie_tv = manual.get("fie_tv", {})  # FIE-Turnier-ID → FencingTV-Slug oder URL (nur falls die Automatik danebenliegt)
+    old_tv = {e.get("key"): e.get("tv") for e in old.get("events", [])}
+
+    def tv(e):  # Livestream-Seite auf FencingTV; Kalender nicht erreichbar → alter Link bleibt
+        if tv_slugs is None and not fie_tv.get(str(e["fie_id"])):
+            return old_tv.get(e["key"])
+        return fencingtv_slug(e, tv_slugs or [], fie_tv.get(str(e["fie_id"])))
+
+    all_events = [dict({k: v for k, v in e.items() if k != "tv"}, status=event_status(e, manual),
+                       **({"team": fie_team[str(e["fie_id"])]} if fie_team.get(str(e["fie_id"])) else {}),
+                       **time_fields(fie_times.get(str(e["fie_id"]))), **({"tv": t} if (t := tv(e)) else {}))
                   for e in fie_events]
     all_events += [dict(m, key=f"m-{m['date']}-{m['name']}", source="Ophardt (manuell)",
                         **time_fields(dict(m["times"], tz=m.get("tz", BERLIN)) if isinstance(m.get("times"), dict) else None))

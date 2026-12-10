@@ -163,9 +163,9 @@ details.jb > a { display: inline-block; margin: 8px 0 14px; font-size: 14px; }
 .next-now.two > span:only-child, .next-now.wrap > span { white-space: normal; text-wrap: balance; }
 .next-now.wrap { white-space: normal; } .next-now.wrap > span { display: block; overflow: visible; }  /* Notlösung bei sehr langen Sätzen: umbrechen statt abschneiden */  /* ein Satz: gleichmäßig auf zwei Zeilen */
 .btn.icon { padding: 8px 10px; }
-.menu.cal-menu > summary::after { content: none; }
-.menu.cal-menu[open] > summary::after { content: none; }
-.cal-menu .menu-pop.flip { left: auto; right: 0; }
+.menu.cal-menu > summary::after, .menu.tv-menu > summary::after { content: none; }
+.menu.cal-menu[open] > summary::after, .menu.tv-menu[open] > summary::after { content: none; }
+.cal-menu .menu-pop.flip, .tv-menu .menu-pop.flip { left: auto; right: 0; }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .btn { display: inline-flex; align-items: center; min-height: 40px; padding: 8px 14px; border-radius: 8px;
        background: var(--brand); color: #fff; font-weight: 600; font-size: 15px; text-decoration: none; border: 0; cursor: pointer; font-family: inherit; }
@@ -338,7 +338,7 @@ dialog.zoom img { display: block; max-width: 96vw; max-height: 92vh; border-radi
       <p class="sub" style="margin-top:12px">Vereinfachte Darstellung. Maßgeblich sind die Technischen Regeln der FIE (<a href="https://fie.org">fie.org</a>).</p>
     </section>
   </div>
-  <footer>Quellen: <a href="https://fie.org">fie.org</a> (täglich automatisch), <a href="https://fencing.ophardt.online">Ophardt</a> (manuell gepflegt), Live-Ergebnisse auf <a href="https://www.fencingtimelive.com">FencingTimeLive</a>.</footer>
+  <footer>Quellen: <a href="https://fie.org">fie.org</a> (täglich automatisch), <a href="https://fencing.ophardt.online">Ophardt</a> (manuell gepflegt), Live-Ergebnisse auf <a href="https://www.fencingtimelive.com">FencingTimeLive</a>, FIE-Livestreams auf <a href="https://fencingtv.com/competitions">FencingTV</a>.</footer>
 </main>
 <script>
 const $ = s => document.querySelector(s);
@@ -632,25 +632,31 @@ function renderNext(s) {
     // Route per Auto vom aktuellen Standort (ohne origin nimmt Google Maps den Standort)
     const maps = e.venue ? `<a class="btn ghost icon" aria-label="Route mit Google Maps" title="Route: ${esc(e.venue)}" target="_blank" rel="noopener"
       href="https://www.google.com/maps/dir/?api=1&amp;destination=${esc(encodeURIComponent(e.venue))}&amp;travelmode=driving"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></a>` : '';
+    // FencingTV (FIE-Livestreams, Anmeldung nötig): öffnet in Safari, damit der Login dort gespeichert bleibt
+    const tv = safeUrl(e.tv) ? `<details class="menu tv-menu"><summary class="btn ghost icon" aria-label="FencingTV-Livestream" title="FencingTV-Livestream">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6.5" width="19" height="13" rx="2"/><path d="M8 2.5l4 4 4-4"/><path d="M10 10.5v5l4-2.5z" fill="currentColor"/></svg></summary>
+      <div class="menu-pop"><a href="${inSafari(safeUrl(e.tv))}">FencingTV-Livestream</a>
+        <a href="${inSafari('https://fencingtv.com/auth/login')}">FencingTV-Login</a></div></details>` : '';
     $('#next').innerHTML = `<div class="lbl">Nächstes Turnier</div>
       <div class="next-title">${esc(e.name)}</div>
       <div class="next-meta">${range(e.date, e.end).replace('<br>', ' ')}${e.city ? ' · ' + esc(e.city) : ''}${when}</div>
       ${now}${ellaNote}${teamHint}
       <div style="margin-top:8px">${badge(e.status)}</div>
       <div class="actions">${running ? `<a class="btn" href="${live}">Live-Ergebnisse</a>` : ''}
-        ${safeUrl(e.url) ? `<a class="btn ghost icon" href="${inSafari(safeUrl(e.url))}" aria-label="Details zum Turnier" title="Details"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6"/><circle cx="12" cy="7.5" r=".6" fill="currentColor"/></svg></a>` : ''}${cal}${maps}</div>`;
+        ${safeUrl(e.url) ? `<a class="btn ghost icon" href="${inSafari(safeUrl(e.url))}" aria-label="Details zum Turnier" title="Details"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6"/><circle cx="12" cy="7.5" r=".6" fill="currentColor"/></svg></a>` : ''}${tv}${cal}${maps}</div>`;
     if (running) { const el = $('#next .next-now'); fitLine(el); addEventListener('resize', () => fitLine(el)); }
   }
-  // Menü schließen bei Klick daneben oder Esc
-  const menu = $('#next details.menu');
-  // Popup nicht über den Rand hinaus: bei Bedarf rechtsbündig am Icon ausrichten
-  menu.addEventListener('toggle', () => {
-    const pop = menu.querySelector('.menu-pop');
-    pop.classList.remove('flip');
-    if (menu.open && pop.getBoundingClientRect().right > document.documentElement.clientWidth - 8) pop.classList.add('flip');
+  // Menüs (Kalender, FencingTV) schließen bei Klick daneben oder Esc
+  document.querySelectorAll('#next details.menu').forEach(menu => {
+    // Popup nicht über den Rand hinaus: bei Bedarf rechtsbündig am Icon ausrichten
+    menu.addEventListener('toggle', () => {
+      const pop = menu.querySelector('.menu-pop');
+      pop.classList.remove('flip');
+      if (menu.open && pop.getBoundingClientRect().right > document.documentElement.clientWidth - 8) pop.classList.add('flip');
+    });
+    document.addEventListener('click', ev => { if (menu.open && !menu.contains(ev.target)) menu.open = false; });
+    document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); } });
   });
-  document.addEventListener('click', ev => { if (menu.open && !menu.contains(ev.target)) menu.open = false; });
-  document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); } });
   $('#cal-copy').addEventListener('click', async ev => {
     try { await navigator.clipboard.writeText(calHttps); ev.target.textContent = 'Link kopiert'; }
     catch { prompt('Kalender-Link:', calHttps); }

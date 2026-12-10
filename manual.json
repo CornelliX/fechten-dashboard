@@ -84,7 +84,7 @@
     },
     "_hinweis": "FIE-Turnier-ID → Startzeiten je Tag in ORTSZEIT plus Zeitzone, z. B. {\"tz\": \"Asia/Shanghai\", \"2026-12-11\": \"09:00\"}. Das Update rechnet in deutsche Zeit um. Nationale Turniere: \"times\" im Event (deutsche Zeit)."
   },
-  "fie_pool": {"_hinweis": "FIE-Turnier-ID → Ellas Pool-Nummer, z. B. 5, oder {\"nr\": 5, \"url\": \"Link zum Pool\"}. Nur nötig, wenn update.py die Nummer nicht selbst von fie.org liest. Nationale Turniere: \"pool\" und \"pool_url\" im Event."},
+  "fie_pool": {"_hinweis": "FIE-Turnier-ID → Ellas Pool-Nummer, z. B. 5, oder {\"nr\": 5, \"url\": \"Link zum Pool\"}. Nur nötig, wenn update.py die Nummer nicht selbst von fie.org liest. Nationale Turniere: \"pool\" und \"pool_url\" im Event.", "131": 17},
   "fie_tv": {"_hinweis": "FIE-Turnier-ID → FencingTV-Slug oder URL; nur nötig, wenn update.py die Seite nicht selbst findet", "131": "shanghai-world-cup-2026"},
   "fie_team": {
     "_hinweis": "FIE-Turnier-ID → Team, für das Ella im Team-Wettbewerb gemeldet ist (z. B. \"Deutschland\"). Dann zeigt das Dashboard an den Team-Tagen 'Ella startet heute im Team …'."

@@ -601,12 +601,15 @@ function nowParts(txt) {
   return (i > 0 ? [txt.slice(0, i + 1), txt.slice(i + 2)] : [txt]).map(t => `<span${/Ella/.test(t) ? ' class="live"' : ''}>${esc(t)}</span>`).join(' ');
 }
 
-// Direktlinks zu Pools und Tableau von Ellas Einzel (Damen): FIE fie.org …/event/<Wettbewerb>/pools bzw. /tableau,
+// Direktlinks zu Pools und Tableau: FIE auf FencingTV (sonst fie.org …/event/<Wettbewerb>/…),
 // national Fencing Worldwide …/de/<Wettbewerbs-ID>-<Jahr>/pools/1 bzw. /direct/2 (Event-Feld "comp"; Overrides pools_url/tableau_url)
 function liveLinks(e) {
   let pools = '', tableau = '';
-  // FIE: Ellas Wettbewerb (Damen-Florett-Einzel) auf fie.org; die FencingTV-Seiten …/pools und …/tableau zeigen zuerst die Herren
-  if (e.source === 'FIE' && /\/event\/\d+$/.test(e.live || '')) { pools = e.live + '/pools'; tableau = e.live + '/tableau'; }
+  // FIE: FencingTV …/competitions/<slug>/pools bzw. /tableau (Nutzer 10.12.; Damen dort per Dropdown wählen, die Adresse bleibt gleich),
+  // ohne FencingTV-Seite fie.org …/event/<Wettbewerb>/… (direkt Damen-Florett-Einzel)
+  const tv = String(e.tv || '').replace(/\/+$/, '');
+  if (e.source === 'FIE' && /^https:\/\/fencingtv\.com\/competitions\/[\w-]+$/.test(tv)) { pools = tv + '/pools'; tableau = tv + '/tableau'; }
+  else if (e.source === 'FIE' && /\/event\/\d+$/.test(e.live || '')) { pools = e.live + '/pools'; tableau = e.live + '/tableau'; }
   else if (/^\d+$/.test(String(e.comp || ''))) {
     const base = `https://www.fencingworldwide.com/de/${e.comp}-${String(e.date).slice(0, 4)}`;
     pools = base + '/pools/1'; tableau = base + '/direct/2';

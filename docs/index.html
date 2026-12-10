@@ -174,7 +174,7 @@ details.jb > a { display: inline-block; margin: 8px 0 14px; font-size: 14px; }
        background: var(--brand); color: #fff; font-weight: 600; font-size: 15px; text-decoration: none; border: 0; cursor: pointer; font-family: inherit; }
 .btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
 .btn:hover { filter: brightness(1.08); }
-@media (max-width: 420px) { .actions { gap: 6px; } .actions .btn { padding: 8px 11px; } .actions .btn.icon { padding: 8px; } }  /* Live, Details, Kalender, Karte in einer Zeile */
+@media (max-width: 420px) { .actions { gap: 6px; } .actions .btn { padding: 8px 9px; } .actions .btn.icon { padding: 8px; } }  /* Live, Details, Kalender, Karte in einer Zeile */
 /* Aufklappmenü (Kalender-Optionen) */
 .menu { position: relative; }
 .menu > summary { list-style: none; cursor: pointer; }
@@ -615,7 +615,7 @@ function liveLinks(e) {
     pools = base + '/pools/1'; tableau = base + '/direct/2';
   }
   pools = safeUrl(e.pools_url) || safeUrl(pools); tableau = safeUrl(e.tableau_url) || safeUrl(tableau);
-  return [['Pools', pools], ['Tableau', tableau]].filter(([, u]) => u);
+  return [['Pools', pools], ['Tableau', tableau], ['Ella', safeUrl(e.ella_url)]].filter(([, u]) => u);  // Ella = ihre Ergebnisseite (fie_ella / ella_url)
 }
 
 // Homescreen-App auf dem iPhone: Links öffnen sonst im eingebetteten Fenster, das Cookies (z. B. die

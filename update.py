@@ -592,6 +592,7 @@ def build_state(cfg, manual, old, today, fetchers=None):
     fie_team = manual.get("fie_team", {})  # FIE-Turnier-ID → Team, für das Ella gemeldet ist (z. B. "Deutschland")
     fie_times = manual.get("fie_times", {})  # FIE-Turnier-ID → {"tz": Ortszeitzone, Datum: "HH:MM" Ortszeit}
     fie_pool = manual.get("fie_pool", {})  # FIE-Turnier-ID → Pool-Nummer oder {"nr": 5, "url": "…"} (falls die Automatik nichts findet)
+    fie_ella = manual.get("fie_ella", {})  # FIE-Turnier-ID → Link zu Ellas Ergebnisseite (FencingTV-Fechterseite, ID je Turnier neu)
     fie_tv = manual.get("fie_tv", {})  # FIE-Turnier-ID → FencingTV-Slug oder URL (nur falls die Automatik danebenliegt)
     old_tv = {e.get("key"): e.get("tv") for e in old.get("events", [])}
 
@@ -603,7 +604,8 @@ def build_state(cfg, manual, old, today, fetchers=None):
     all_events = [dict({k: v for k, v in e.items() if k != "tv"}, status=event_status(e, manual),
                        **({"team": fie_team[str(e["fie_id"])]} if fie_team.get(str(e["fie_id"])) else {}),
                        **time_fields(fie_times.get(str(e["fie_id"]))), **({"tv": t} if (t := tv(e)) else {}),
-                       **pool_override(fie_pool.get(str(e["fie_id"]))))
+                       **pool_override(fie_pool.get(str(e["fie_id"]))),
+                       **({"ella_url": u} if str(u := fie_ella.get(str(e["fie_id"]), "")).startswith("https://") else {}))
                   for e in fie_events]
     all_events += [dict(m, key=f"m-{m['date']}-{m['name']}", source="Ophardt (manuell)",
                         **time_fields(dict(m["times"], tz=m.get("tz", BERLIN)) if isinstance(m.get("times"), dict) else None))

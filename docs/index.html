@@ -601,6 +601,19 @@ function nowParts(txt) {
   return (i > 0 ? [txt.slice(0, i + 1), txt.slice(i + 2)] : [txt]).map(t => `<span${/Ella/.test(t) ? ' class="live"' : ''}>${esc(t)}</span>`).join(' ');
 }
 
+// Direktlinks zu Pools und Tableau von Ellas Einzel: FIE …/event/<Wettbewerb>/pools bzw. /tableau,
+// national Fencing Worldwide …/de/<Wettbewerbs-ID>-<Jahr>/pools/1 bzw. /direct/2 (Event-Feld "comp"; Overrides pools_url/tableau_url)
+function liveLinks(e) {
+  let pools = '', tableau = '';
+  if (e.source === 'FIE' && /\/event\/\d+$/.test(e.live || '')) { pools = e.live + '/pools'; tableau = e.live + '/tableau'; }
+  else if (/^\d+$/.test(String(e.comp || ''))) {
+    const base = `https://www.fencingworldwide.com/de/${e.comp}-${String(e.date).slice(0, 4)}`;
+    pools = base + '/pools/1'; tableau = base + '/direct/2';
+  }
+  pools = safeUrl(e.pools_url) || safeUrl(pools); tableau = safeUrl(e.tableau_url) || safeUrl(tableau);
+  return [['Pools', pools], ['Tableau', tableau]].filter(([, u]) => u);
+}
+
 // Homescreen-App auf dem iPhone: Links öffnen sonst im eingebetteten Fenster, das Cookies (z. B. die
 // Cookie-Zustimmung bei Fencing Worldwide) beim Schließen vergisst. "x-safari-https://" öffnet sie in Safari (ab iOS 17).
 const inSafari = url => navigator.standalone === true && /^https:\/\//.test(url) ? 'x-safari-' + url : url;
@@ -643,6 +656,8 @@ function renderNext(s) {
       ? `<div class="next-pool">${poolLink ? `<a href="${inSafari(poolLink)}">Ella ficht in Pool ${int(e.pool)} ›</a>` : `Ella ficht in Pool ${int(e.pool)}`}</div>`
       : poolLink ? `<div class="next-pool"><a href="${inSafari(poolLink)}">Pool-Einteilung ansehen ›</a></div>` : '';
     const live = inSafari(safeUrl(e.live) || 'https://www.fencingtimelive.com/');
+    // Direktlinks zu Pools und Tableau von Ellas Einzel (statt Turnier-Startseite)
+    const direct = liveLinks(e).map(([label, url]) => `<a class="btn" href="${inSafari(url)}">${label}</a>`).join('');
     // Route per Auto vom aktuellen Standort (ohne origin nimmt Google Maps den Standort)
     const maps = e.venue ? `<a class="btn ghost icon" aria-label="Route mit Google Maps" title="Route: ${esc(e.venue)}" target="_blank" rel="noopener"
       href="https://www.google.com/maps/dir/?api=1&amp;destination=${esc(encodeURIComponent(e.venue))}&amp;travelmode=driving"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></a>` : '';
@@ -656,7 +671,7 @@ function renderNext(s) {
       <div class="next-meta">${range(e.date, e.end).replace('<br>', ' ')}${e.city ? ' · ' + esc(e.city) : ''}${when}</div>
       ${now}${ellaNote}${poolNote}${teamHint}
       <div style="margin-top:8px">${badge(e.status)}</div>
-      <div class="actions">${running ? `<a class="btn" href="${live}">Live-Ergebnisse</a>` : ''}
+      <div class="actions">${running ? direct || `<a class="btn" href="${live}">Live-Ergebnisse</a>` : ''}
         ${safeUrl(e.url) ? `<a class="btn ghost icon" href="${inSafari(safeUrl(e.url))}" aria-label="Details zum Turnier" title="Details"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6"/><circle cx="12" cy="7.5" r=".6" fill="currentColor"/></svg></a>` : ''}${tv}${cal}${maps}</div>`;
     if (running) { const el = $('#next .next-now'); fitLine(el); addEventListener('resize', () => fitLine(el)); }
   }

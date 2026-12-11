@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T22:03+00:00",
+ "updated": "2026-12-11T07:48+00:00",
  "name": "Ella Gamke",
  "fie_id": 60886,
  "errors": [],
@@ -3080,6 +3080,7 @@
     "2026-12-12": "Herren-Einzel, Damen-Einzel",
     "2026-12-13": "Herren-Team, Damen-Team"
    },
+   "qualified": null,
    "pool_url": "https://fencingtv.com/competitions/shanghai-world-cup-2026/fencers/01a25eea-8cff-7bdf-8cf8-ad9edb2008bc",
    "team_entered": false,
    "status": "Gemeldet (FIE)",

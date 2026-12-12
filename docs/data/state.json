@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T19:53+00:00",
+ "updated": "2026-12-12T20:53+00:00",
  "name": "Ella Gamke",
  "fie_id": 60886,
  "errors": [],
@@ -793,6 +793,39 @@
  ],
  "opponents": [
   {
+   "id": 53834,
+   "name": "KUS Natasza",
+   "nat": "POL",
+   "wins": 1,
+   "losses": 2,
+   "last": {
+    "date": "2026-12-11",
+    "win": true,
+    "score": "5:3",
+    "event": "Weltcup Shanghai"
+   },
+   "bouts": [
+    {
+     "date": "2026-12-11",
+     "win": true,
+     "score": "5:3",
+     "event": "Weltcup Shanghai"
+    },
+    {
+     "date": "2026-02-24",
+     "win": false,
+     "score": "2:3",
+     "event": "EM Tbilisi (U20)"
+    },
+    {
+     "date": "2025-11-28",
+     "win": false,
+     "score": "3:5",
+     "event": "Weltcup Samorin (U20)"
+    }
+   ]
+  },
+  {
    "id": 52777,
    "name": "AKTAYEVA Sofiya",
    "nat": "KAZ",
@@ -903,33 +936,6 @@
      "win": true,
      "score": "5:2",
      "event": "Weltcup Busan"
-    }
-   ]
-  },
-  {
-   "id": 53834,
-   "name": "KUS Natasza",
-   "nat": "POL",
-   "wins": 0,
-   "losses": 2,
-   "last": {
-    "date": "2026-02-24",
-    "win": false,
-    "score": "2:3",
-    "event": "EM Tbilisi (U20)"
-   },
-   "bouts": [
-    {
-     "date": "2026-02-24",
-     "win": false,
-     "score": "2:3",
-     "event": "EM Tbilisi (U20)"
-    },
-    {
-     "date": "2025-11-28",
-     "win": false,
-     "score": "3:5",
-     "event": "Weltcup Samorin (U20)"
     }
    ]
   },
@@ -1173,6 +1179,153 @@
      "win": true,
      "score": "5:4",
      "event": "Weltcup Istanbul (U20)"
+    }
+   ]
+  },
+  {
+   "id": 37904,
+   "name": "ILYOSOVA Umida",
+   "nat": "UZB",
+   "wins": 1,
+   "losses": 0,
+   "last": {
+    "date": "2026-12-11",
+    "win": true,
+    "score": "4:2",
+    "event": "Weltcup Shanghai"
+   },
+   "bouts": [
+    {
+     "date": "2026-12-11",
+     "win": true,
+     "score": "4:2",
+     "event": "Weltcup Shanghai"
+    }
+   ]
+  },
+  {
+   "id": 54079,
+   "name": "CONWAY Josephina",
+   "nat": "USA",
+   "wins": 1,
+   "losses": 0,
+   "last": {
+    "date": "2026-12-11",
+    "win": true,
+    "score": "5:4",
+    "event": "Weltcup Shanghai"
+   },
+   "bouts": [
+    {
+     "date": "2026-12-11",
+     "win": true,
+     "score": "5:4",
+     "event": "Weltcup Shanghai"
+    }
+   ]
+  },
+  {
+   "id": 61285,
+   "name": "HAN Xiaoxuan",
+   "nat": "CHN",
+   "wins": 1,
+   "losses": 0,
+   "last": {
+    "date": "2026-12-11",
+    "win": true,
+    "score": "5:3",
+    "event": "Weltcup Shanghai"
+   },
+   "bouts": [
+    {
+     "date": "2026-12-11",
+     "win": true,
+     "score": "5:3",
+     "event": "Weltcup Shanghai"
+    }
+   ]
+  },
+  {
+   "id": 63547,
+   "name": "LAM Xin Ying",
+   "nat": "SGP",
+   "wins": 1,
+   "losses": 0,
+   "last": {
+    "date": "2026-12-11",
+    "win": true,
+    "score": "5:1",
+    "event": "Weltcup Shanghai"
+   },
+   "bouts": [
+    {
+     "date": "2026-12-11",
+     "win": true,
+     "score": "5:1",
+     "event": "Weltcup Shanghai"
+    }
+   ]
+  },
+  {
+   "id": 22043,
+   "name": "CALISSI Olga Rachele",
+   "nat": "CAM",
+   "wins": 0,
+   "losses": 1,
+   "last": {
+    "date": "2026-12-11",
+    "win": false,
+    "score": "4:5",
+    "event": "Weltcup Shanghai"
+   },
+   "bouts": [
+    {
+     "date": "2026-12-11",
+     "win": false,
+     "score": "4:5",
+     "event": "Weltcup Shanghai"
+    }
+   ]
+  },
+  {
+   "id": 39578,
+   "name": "ANDREYENKA Hanna",
+   "nat": "BLR",
+   "wins": 1,
+   "losses": 0,
+   "last": {
+    "date": "2026-12-11",
+    "win": true,
+    "score": "15:11",
+    "event": "Weltcup Shanghai"
+   },
+   "bouts": [
+    {
+     "date": "2026-12-11",
+     "win": true,
+     "score": "15:11",
+     "event": "Weltcup Shanghai"
+    }
+   ]
+  },
+  {
+   "id": 49994,
+   "name": "TAKEYAMA Yuzuha",
+   "nat": "JPN",
+   "wins": 0,
+   "losses": 1,
+   "last": {
+    "date": "2026-12-11",
+    "win": false,
+    "score": "6:15",
+    "event": "Weltcup Shanghai"
+   },
+   "bouts": [
+    {
+     "date": "2026-12-11",
+     "win": false,
+     "score": "6:15",
+     "event": "Weltcup Shanghai"
     }
    ]
   },

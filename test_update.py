@@ -475,6 +475,27 @@ assert place_intl({"section": "Zonal Tournaments", "city": "Antony Paris", "name
 assert not place_intl({"section": "Zonal Tournaments", "city": "Tauberbischofsheim", "name": "Goldenes Florett"}, {"tauberbischofsheim"})
 assert place_intl({"section": "International Tournaments", "city": "Leipzig", "name": "Weltcup"}, {"leipzig"})
 assert not place_intl({"section": "National Tournaments", "city": "Dörnigheim", "name": "Internationales Turnier"}, set())
+# Story-Rückblick (Wrapped, Nutzer 12.12.2026): Treffer, knappe Siege, Gegnerinnen, Reise, Medaillen, Ranglisten, Monat, Typ
+from jahresbilanz import story, ort
+assert ort("Antony Paris")[0] == "Antony" and ort("Winsen (Luhe)")[0] == "Winsen" and ort("N.N.") == (None, None)
+sb = [{"date": "2026-06-06", "win": True, "score": "5:4", "opponent": "A", "nat": "GER"},
+      {"date": "2026-06-06", "win": True, "score": "15:3", "opponent": "A", "nat": "GER"},
+      {"date": "2026-02-01", "win": False, "score": "4:5", "opponent": "B", "nat": "FRA"},
+      {"date": "2026-02-01", "win": True, "score": "V", "opponent": "C", "nat": "ITA"}]
+sst = {"results": [{"date": "2026-02-01", "name": "Weltcup Turin", "city": "Turin", "place": 40},
+                   {"date": "2026-06-06", "name": "DM U20", "city": "Buchholz", "place": 6},
+                   {"date": "2026-06-06", "name": "DM U20 Mannschaft", "city": "Buchholz", "place": 1},
+                   {"date": "2025-06-06", "name": "Alt", "city": "Berlin", "place": 1}]}
+sh = [{"date": "2025-07-31", "source": "FIE", "rank": "679"}, {"date": "2026-07-31", "source": "FIE", "rank": "341"},
+      {"date": "2026-11-16", "source": "FIE", "rank": "350"}]
+x = story(sst, sh, 2026, sb)
+assert (x["bouts"], x["wins"], x["hits_for"], x["hits_against"], x["close_wins"], x["close_losses"]) == (4, 3, 24, 12, 1, 1), x
+assert (x["opponents"], x["nations"], x["top_opponent"]) == (3, 3, {"name": "A", "nat": "GER", "w": 2, "l": 0}), x
+assert [t["name"] for t in x["trips"]] == ["Weltcup Turin", "DM U20"] and x["countries"] == ["IT", "DE"], x["trips"]
+assert 700 < x["km"] < 1100 and x["farthest"]["city"] == "Turin", x
+assert [(m["place"], m["team"]) for m in x["medals"]] == [(1, True)], x["medals"]
+assert x["fie"] == {"start": 679, "best": 341, "end": 350} and x["dfb"] == [], (x["fie"], x["dfb"])
+assert x["best_month"] == {"name": "Juni", "wins": 2, "bouts": 2} and x["type"]["title"], x
 
 # 13. FencingTV: Livestream-Seite je FIE-Turnier aus dem FencingTV-Kalender (echte Slugs, Stand 09.12.2026)
 from update import fencingtv_slug, FENCINGTV, build_state

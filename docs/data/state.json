@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T07:51+00:00",
+ "updated": "2026-12-12T19:53+00:00",
  "name": "Ella Gamke",
  "fie_id": 60886,
  "errors": [],
@@ -265,6 +265,20 @@
   ]
  },
  "results": [
+  {
+   "key": "fie-2027-118",
+   "date": "2026-12-11",
+   "name": "Weltcup Shanghai",
+   "city": "Shanghai",
+   "place": 70,
+   "season": 2027,
+   "competition_id": 118,
+   "category": "S",
+   "source": "FIE",
+   "points": null,
+   "field": 237,
+   "photos": "Weltcup Shanghai Florett"
+  },
   {
    "date": "2026-12-06",
    "name": "Händel-Cup",
@@ -601,12 +615,68 @@
  ],
  "bouts": [
   {
-   "date": "2026-11-12",
-   "event": "Weltcup Plovdiv",
+   "date": "2026-12-11",
+   "event": "Weltcup Shanghai",
+   "win": true,
+   "score": "5:4",
+   "opponent": "CONWAY Josephina",
+   "nat": "USA"
+  },
+  {
+   "date": "2026-12-11",
+   "event": "Weltcup Shanghai",
    "win": false,
-   "score": "3:5",
-   "opponent": "AKTAYEVA Sofiya",
-   "nat": "KAZ"
+   "score": "6:15",
+   "opponent": "TAKEYAMA Yuzuha",
+   "nat": "JPN"
+  },
+  {
+   "date": "2026-12-11",
+   "event": "Weltcup Shanghai",
+   "win": true,
+   "score": "15:11",
+   "opponent": "ANDREYENKA Hanna",
+   "nat": "BLR"
+  },
+  {
+   "date": "2026-12-11",
+   "event": "Weltcup Shanghai",
+   "win": true,
+   "score": "5:3",
+   "opponent": "KUS Natasza",
+   "nat": "POL"
+  },
+  {
+   "date": "2026-12-11",
+   "event": "Weltcup Shanghai",
+   "win": true,
+   "score": "5:1",
+   "opponent": "LAM Xin Ying",
+   "nat": "SGP"
+  },
+  {
+   "date": "2026-12-11",
+   "event": "Weltcup Shanghai",
+   "win": true,
+   "score": "4:2",
+   "opponent": "ILYOSOVA Umida",
+   "nat": "UZB"
+  },
+  {
+   "date": "2026-12-11",
+   "event": "Weltcup Shanghai",
+   "win": true,
+   "score": "5:3",
+   "opponent": "HAN Xiaoxuan",
+   "nat": "CHN"
+  },
+  {
+   "date": "2026-12-11",
+   "event": "Weltcup Shanghai",
+   "win": false,
+   "score": "4:5",
+   "opponent": "CALISSI Olga Rachele",
+   "nat": "CAM"
   },
   {
    "date": "2026-11-12",
@@ -655,6 +725,14 @@
    "score": "4:15",
    "opponent": "AUDIBERT Alicia",
    "nat": "FRA"
+  },
+  {
+   "date": "2026-11-12",
+   "event": "Weltcup Plovdiv",
+   "win": false,
+   "score": "3:5",
+   "opponent": "AKTAYEVA Sofiya",
+   "nat": "KAZ"
   },
   {
    "date": "2026-09-19",
@@ -3080,7 +3158,7 @@
     "2026-12-12": "Herren-Einzel, Damen-Einzel",
     "2026-12-13": "Herren-Team, Damen-Team"
    },
-   "qualified": null,
+   "qualified": false,
    "pool_url": "https://fencingtv.com/competitions/shanghai-world-cup-2026/fencers/01a25eea-8cff-7bdf-8cf8-ad9edb2008bc",
    "team_entered": false,
    "status": "Gemeldet (FIE)",

@@ -782,18 +782,19 @@ const placeNum = (p, dot = '.') => METAL[Number(p)] ? medal(Number(p)) : `<span 
 
 // Gefechtsbilanz: FIE-Gefechte (state.opponents) plus nationale/regionale Einzelgefechte aus den
 // Ophardt-Turnierprotokollen (gefechte_national.json, per gefechte_import.py). Keine Turniere doppelt.
+// International/national nach Ort (Nutzer 12.12.2026): FIE-Turniere und Turniere im Ausland (t.intl) sind international.
 const oppKey = n => String(n).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
   .replace(/ß/g, 'ss').split(/[\s-]+/).filter(Boolean).sort().join(' ');
 function allBouts(s, nat) {
-  const fie = (s.opponents || []).flatMap(o => (o.bouts || []).map(b => ({ ...b, opponent: o.name, nat: o.nat, src: 'FIE' })));
-  const reg = ((nat && nat.tournaments) || []).flatMap(t => t.bouts.map(b => ({ ...b, date: t.date, event: t.name, age: t.age, tour: `${t.date}|${t.name}|${t.age}`, src: 'NAT' })));
+  const fie = (s.opponents || []).flatMap(o => (o.bouts || []).map(b => ({ ...b, opponent: o.name, nat: o.nat, src: 'FIE', intl: true })));
+  const reg = ((nat && nat.tournaments) || []).flatMap(t => t.bouts.map(b => ({ ...b, date: t.date, event: t.name, age: t.age, tour: `${t.date}|${t.name}|${t.age}`, src: 'NAT', intl: !!t.intl })));
   return [...fie, ...reg];
 }
 const tally = bs => { const w = bs.filter(b => b.win).length; return { w, l: bs.length - w, n: bs.length }; };
 function renderBilanz(s, nat) {
   const B = allBouts(s, nat);
   if (!B.length) { $('#bilanz').innerHTML = '<div class="sub">Noch keine Gefechtsdaten.</div>'; return; }
-  const F = B.filter(b => b.src === 'FIE'), N = B.filter(b => b.src === 'NAT');
+  const F = B.filter(b => b.intl), N = B.filter(b => !b.intl);
   const all = tally(B), tf = tally(F), tn = tally(N);
   const pct = t => t.n ? Math.round(100 * t.w / t.n) : 0;
   const since = bs => bs.length ? int(bs.map(b => String(b.date)).sort()[0].slice(0, 4)) : '';
@@ -811,13 +812,13 @@ function renderBilanz(s, nat) {
   const split = (lbl, t, sub) => `<div><div class="lbl">${lbl}</div><span class="num">${int(t.w)}:${int(t.l)}</span><div class="sub">${pct(t)} % Siege · ${sub}</div></div>`;
   $('#bilanz').innerHTML = `<div class="num big">${pct(all)}<span style="margin-left:.08em">%</span> SIEGE</div>
       <div class="sub" style="font-size:12px;letter-spacing:-.01em;text-wrap:balance">Gesamtbilanz ${int(all.w)}:${int(all.l)} aus ${int(all.n)} Einzelgefechten gegen ${int(O.length)} Gegnerinnen seit ${since(B)}</div>
-    <div class="stats bil">${split('International (FIE)', tf, `${int(tf.n)} Gefechte, ${nTour(F)} Turniere seit ${since(F)}`)}${split('National / regional', tn, `${int(tn.n)} Gefechte, ${nTour(N)} Turniere seit ${since(N)}`)}</div>
-    <div class="seg" role="group" aria-label="Gefechte filtern"><button type="button" data-f="" aria-pressed="true">Alle</button><button type="button" data-f="FIE" aria-pressed="false">International</button><button type="button" data-f="NAT" aria-pressed="false">National</button></div>
+    <div class="stats bil">${split('International', tf, `${int(tf.n)} Gefechte, ${nTour(F)} Turniere seit ${since(F)}`)}${split('National / regional', tn, `${int(tn.n)} Gefechte, ${nTour(N)} Turniere seit ${since(N)}`)}</div>
+    <div class="seg" role="group" aria-label="Gefechte filtern"><button type="button" data-f="" aria-pressed="true">Alle</button><button type="button" data-f="INT" aria-pressed="false">International</button><button type="button" data-f="NAT" aria-pressed="false">National</button></div>
     <input type="search" id="opp-q" placeholder="Gegnerin oder Nation suchen, z. B. Audibert oder ITA" aria-label="Gegnerin oder Nation suchen">
     <div class="sub" id="opp-cap" style="margin-top:10px"></div>
     <table><tbody id="opp"></tbody></table>
     <details class="more" id="opp-more"></details>
-    <div class="sub" style="margin-top:10px">Gezählt werden Einzelgefechte im Damen-Florett (Vorrunde und Direktausscheidung), ohne Freilose, Mannschafts- und Degenturniere. National/regional: Ophardt-Turnierprotokolle ab 2016; Turniere ohne lesbares Protokoll fehlen.</div>`;
+    <div class="sub" style="margin-top:10px">Gezählt werden Einzelgefechte im Damen-Florett (Vorrunde und Direktausscheidung), ohne Freilose, Mannschafts- und Degenturniere. International: alle Turniere im Ausland sowie Weltcups, EM und WM in Deutschland. National/regional: Turniere in Deutschland (Ophardt-Turnierprotokolle ab 2016); Turniere ohne lesbares Protokoll fehlen.</div>`;
   const more = $('#opp-more');
   let filt = '', q = '';
   // Antippen einer Gegnerin klappt alle erfassten Gefechte gegen sie auf (neueste zuerst, am selben Tag in Turnierfolge)
@@ -825,11 +826,11 @@ function renderBilanz(s, nat) {
     : (b.src === 'FIE' ? (Math.max(...String(b.score).split(':').map(Number)) <= 5 ? 'Vorrunde' : 'K.-o.') : '');
   const boutList = x => `<table class="duels">${x.bs.map((b, i) => [b, i])
     .sort(([a, i], [b, j]) => String(b.date).localeCompare(String(a.date)) || i - j)
-    .map(([b]) => `<tr><td>${dmy(b.date)} · ${esc(b.event)}<div class="sub">${[phaseOf(b), b.age, b.src === 'FIE' ? 'international (FIE)' : 'national/regional'].filter(Boolean).map(esc).join(' · ')}</div></td>
+    .map(([b]) => `<tr><td>${dmy(b.date)} · ${esc(b.event)}<div class="sub">${[phaseOf(b), b.age, b.src === 'FIE' ? 'international (FIE)' : b.intl ? 'international' : 'national/regional'].filter(Boolean).map(esc).join(' · ')}</div></td>
       <td class="r"><span class="nw ${b.win ? 'w' : 'l'}">${b.win ? 'S' : 'N'} ${esc(b.score)}</span></td></tr>`).join('')}</table>`;
   let shown = new Map();
   const row = x => {
-    const ft = tally(x.bs.filter(b => b.src === 'FIE')), nt = tally(x.bs.filter(b => b.src === 'NAT'));
+    const ft = tally(x.bs.filter(b => b.intl)), nt = tally(x.bs.filter(b => !b.intl));
     const both = !filt && ft.n && nt.n ? `<div class="sub">international ${ft.w}:${ft.l} · national ${nt.w}:${nt.l}</div>` : '';
     const k = oppKey(x.name);
     shown.set(k, x);
@@ -854,7 +855,7 @@ function renderBilanz(s, nat) {
     shown = new Map();
     // Je Gegnerin: Gefechte im gewählten Bereich, meiste Duelle zuerst, dann jüngstes Duell
     const list = O.map(o => {
-      const bs = filt ? o.bouts.filter(b => b.src === filt) : o.bouts;
+      const bs = filt ? o.bouts.filter(b => (filt === 'INT') === b.intl) : o.bouts;
       const last = [...bs].sort((a, b) => String(b.date).localeCompare(String(a.date)))[0];
       return { ...o, bs, t: tally(bs), last };
     }).filter(x => x.bs.length)
@@ -993,12 +994,12 @@ function renderStats(s, hist, career, jb, nat) {
     h += `<div class="sub" style="margin-top:10px">Quellen: ${safeUrl(career.source) ? `<a href="${safeUrl(career.source)}" target="_blank" rel="noopener">Ophardt-Biografie ${EXT}</a>` : 'Ophardt-Biografie'} (Stand ${dmy(career.imported)}), FIE.</div>`;
   }
 
-  // Gefechte je Jahr: international (FIE) und national/regional (Ophardt-Protokolle), zusammen die Gesamtbilanz
+  // Gefechte je Jahr: international (FIE + Ausland) und national/regional (Turniere in Deutschland), zusammen die Gesamtbilanz
   const GB = allBouts(s, nat);
   if (GB.length) {
     const years = [...new Set(GB.map(b => String(b.date).slice(0, 4)))].sort().reverse();
     const cell = bs => { const t = tally(bs); return t.n ? `<span class="num" style="font-size:17px">${int(t.w)}:${int(t.l)}</span><div class="sub">${Math.round(100 * t.w / t.n)} %</div>` : '<span class="sub">–</span>'; };
-    const yrow = (lbl, bs) => `<tr><td>${lbl}</td><td class="r">${cell(bs.filter(b => b.src === 'FIE'))}</td><td class="r">${cell(bs.filter(b => b.src === 'NAT'))}</td><td class="r">${cell(bs)}</td></tr>`;
+    const yrow = (lbl, bs) => `<tr><td>${lbl}</td><td class="r">${cell(bs.filter(b => b.intl))}</td><td class="r">${cell(bs.filter(b => !b.intl))}</td><td class="r">${cell(bs)}</td></tr>`;
     const yrows = years.map(y => yrow(y, GB.filter(b => String(b.date).startsWith(y))));
     h += `<h3>Gefechte je Jahr</h3><div class="sub">Siege:Niederlagen im Einzel, Damen-Florett</div><table>
       <tr><th></th><th class="r">Internat.</th><th class="r">National</th><th class="r">Gesamt</th></tr>
@@ -1014,7 +1015,7 @@ function renderStats(s, hist, career, jb, nat) {
     const rank = (lbl, n) => n ? rankRow(n, lbl, 'bester Platz im Jahr', false) : '';
     h += `<h3>Jahresbilanzen</h3>` + jbs.map(b => `<details class="jb"><summary>${int(b.year)}</summary><table>
       ${numRow('Gefechte gewonnen', b.nat_bouts ? `gesamt, bei ${int(b.tournaments + b.nat_tournaments)} Turnieren` : `bei ${int(b.tournaments)} internationalen Turnieren`, `${int(b.wins + (b.nat_wins || 0))}/${int(b.bouts + (b.nat_bouts || 0))}`)}
-      ${b.nat_bouts ? numRow('davon international', `${int(b.tournaments)} FIE-Turniere`, `${int(b.wins)}/${int(b.bouts)}`) + numRow('davon national/regional', `${int(b.nat_tournaments)} Turniere`, `${int(b.nat_wins)}/${int(b.nat_bouts)}`) : ''}
+      ${b.nat_bouts ? numRow('davon international', `${int(b.tournaments)} Turniere`, `${int(b.wins)}/${int(b.bouts)}`) + numRow('davon national/regional', `${int(b.nat_tournaments)} Turniere`, `${int(b.nat_wins)}/${int(b.nat_bouts)}`) : ''}
       ${b.top_win ? numRow('Höchster Sieg international', `gegen ${esc(b.top_win.opponent)} (${esc(b.top_win.nat)}) · ${esc(b.top_win.event)}`, esc(b.top_win.score)) : ''}
       ${place('National', b.best_national)}${place('International', b.best_international)}
       ${(b.team || []).map(r => rankRow(r.place, esc(r.name), `Mannschaft · ${dmy(r.date)}`)).join('')}

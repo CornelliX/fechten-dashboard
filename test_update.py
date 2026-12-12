@@ -460,6 +460,21 @@ assert any("Mannschaft" in n for n in notes) and any("Degen" in n for n in notes
 j = bilanz(st, lb, hist, 2026, {"tournaments": [{"date": "2026-01-24", "bouts": [{"win": True}, {"win": False}, {"win": True}]},
                                                 {"date": "2025-12-20", "bouts": [{"win": True}]}]})
 assert (j["nat_bouts"], j["nat_wins"], j["nat_tournaments"], j["bouts"]) == (3, 2, 1, 4), j
+# International/national nach Ort (Nutzer 12.12.2026): Nicht-FIE-Turnier im Ausland zählt international
+j = bilanz(st, lb, hist, 2026, {"tournaments": [
+    {"date": "2026-01-24", "bouts": [{"win": True}]},
+    {"date": "2026-10-03", "name": "Antony Open", "intl": True,
+     "bouts": [{"win": True, "score": "15:2", "opponent": "X Y", "nat": "FRA"}, {"win": False, "score": "5:15"}]}]})
+assert (j["nat_bouts"], j["nat_tournaments"], j["bouts"], j["wins"]) == (1, 1, 6, 4), j
+assert j["top_win"]["event"] == "Antony Open", j["top_win"]
+from gefechte_import import is_intl
+assert is_intl({"country": "ITA", "name": "Europameisterschaft U23"}) and is_intl({"name": "Weltcup", "city": "Leipzig"})
+assert not is_intl({"name": "Internationaler Händel-Cup", "city": "Halle"}) and not is_intl({"country": "GER", "name": "Int. Wittenauer Fuchs"})
+from jahresbilanz import place_intl
+assert place_intl({"section": "Zonal Tournaments", "city": "Antony Paris", "name": "Antony Open"}, {"halle"})
+assert not place_intl({"section": "Zonal Tournaments", "city": "Tauberbischofsheim", "name": "Goldenes Florett"}, {"tauberbischofsheim"})
+assert place_intl({"section": "International Tournaments", "city": "Leipzig", "name": "Weltcup"}, {"leipzig"})
+assert not place_intl({"section": "National Tournaments", "city": "Dörnigheim", "name": "Internationales Turnier"}, set())
 
 # 13. FencingTV: Livestream-Seite je FIE-Turnier aus dem FencingTV-Kalender (echte Slugs, Stand 09.12.2026)
 from update import fencingtv_slug, FENCINGTV, build_state

@@ -1,14 +1,28 @@
 """Jahresbilanz für die Silvesterseite (docs/silvester.html): python jahresbilanz.py [Jahr] [--silvester]
 
 Schreibt docs/data/jahresbilanz.json ({"2026": {...}}, ältere Jahre bleiben erhalten).
-Gefechte nur von FIE-Turnieren (nationale Einzelgefechte gibt es nirgends maschinenlesbar),
+Gefechte: FIE (state.opponents) plus Einzelgefechte aus gefechte_national.json.
+International/national nach Ort (Nutzer 12.12.2026): international sind alle Turniere im Ausland sowie Weltcup,
+EM und WM in Deutschland; "bouts"/"wins"/"tournaments" = international, "nat_*" = Turniere in Deutschland.
 Platzierungen aus der Ophardt-Laufbahn plus neueren FIE-Ergebnissen, Ranglisten aus history.csv.
 """
-import csv, json, os, secrets, sys
+import csv, json, os, re, secrets, sys
 from datetime import date
 from pathlib import Path
 
 DATA = Path(__file__).resolve().parent / "docs" / "data"
+INTL_NAME = re.compile(r"weltcup|world ?cup|welt|europameister|europe|world champ", re.I)
+# Orte in Deutschland, an denen Turniere mit internationalem/zonalem Ophardt-Bereich stattfanden (z. B. Goldenes Florett)
+GER_CITIES = {"leipzig", "nürnberg", "tauberbischofsheim", "heidenheim", "bonn", "dormagen", "koblenz", "berlin"}
+
+
+def place_intl(r, ger_cities):
+    """Platzierung aus der Ophardt-Laufbahn: international nach Ort, Weltcup/EM/WM immer international."""
+    if INTL_NAME.search(f'{r.get("name", "")} {r.get("event", "")}'):
+        return True
+    if not r["section"].startswith(("International", "Zonal")):
+        return False
+    return (r.get("city") or "").split()[0].lower() not in ger_cities if r.get("city") else True
 
 
 def _score(b):
@@ -18,14 +32,20 @@ def _score(b):
 
 def bilanz(state, laufbahn, history, jahr, national=None):
     y = str(jahr)
+    nt_all = [t for t in (national or {}).get("tournaments", []) if t["date"].startswith(y)]
+    nt = [t for t in nt_all if not t.get("intl")]           # Turniere in Deutschland
+    it = [t for t in nt_all if t.get("intl")]               # Nicht-FIE-Turniere im Ausland (z. B. EM U23, Antony)
     bouts = [dict(b, opponent=o["name"], nat=o["nat"]) for o in state.get("opponents", [])
              for b in o.get("bouts", []) if b["date"].startswith(y)]
+    bouts += [dict(b, date=t["date"], event=t["name"]) for t in it for b in t["bouts"]]
     wins = [b for b in bouts if b["win"] and all(x.isdigit() for x in b["score"].split(":"))]
     top = max(wins, key=_score, default=None)
 
     # Platzierungen: Laufbahn (mit Bereich und Einzel/Mannschaft) + FIE-Ergebnisse, die nach dem Import kamen
+    ger = GER_CITIES | {(t.get("city") or "").split()[0].lower() for t in (national or {}).get("tournaments", [])
+                        if t.get("city") and not t.get("intl")}
     rows = [{"date": r["date"], "place": r["rank"], "team": r["type"] != "Einzel",
-             "national": r["section"].startswith("National"), "name": r["name"], "city": r.get("city", "")}
+             "national": not place_intl(r, ger), "name": r["name"], "city": r.get("city", "")}
             for r in laufbahn.get("results", []) if r["date"].startswith(y) and r.get("rank")]
     known = {(r["date"], r["team"]) for r in rows}
     rows += [{"date": r["date"], "place": r["place"], "team": False, "national": False, "name": r["name"], "city": ""}
@@ -46,7 +66,6 @@ def bilanz(state, laufbahn, history, jahr, national=None):
         ranks = [int(h["rank"]) for h in history if h["source"] == source and h["date"].startswith(y) and h["rank"]]
         return min(ranks, default=None)
 
-    nt = [t for t in (national or {}).get("tournaments", []) if t["date"].startswith(y)]
     nat = [b for t in nt for b in t["bouts"]]
     return {
         "year": jahr,
@@ -57,7 +76,7 @@ def bilanz(state, laufbahn, history, jahr, national=None):
         "team": sorted(({k: r[k] for k in ("date", "place", "name")} for r in rows if r["team"] and r["place"] <= 3),
                        key=lambda r: (r["place"], r["date"])),
         "dfb_rank": best_rank("DFB"), "fie_rank": best_rank("FIE"),
-        # Nationale/regionale Einzelgefechte aus den Ophardt-Protokollen (gefechte_national.json)
+        # Einzelgefechte bei Turnieren in Deutschland (gefechte_national.json ohne "intl")
         "nat_bouts": len(nat), "nat_wins": sum(b["win"] for b in nat),
         "nat_tournaments": len({t["date"] for t in nt}),
     }

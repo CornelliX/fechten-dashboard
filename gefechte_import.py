@@ -11,6 +11,9 @@ Regeln (Nutzer 06.12.2026):
 - Mannschaftswettbewerbe und Degen-Turniere zählen nicht (werden nur im Bericht genannt).
 - Turniere, deren Gefechte schon als FIE-Gefechte im Dashboard stehen, werden nicht doppelt gezählt.
 - Datum: bei Widerspruch gilt das geprüfte Datum aus manual.json (Ergebnisse), sonst das Datum der Ophardt-Biografie.
+- International/national nach Ort (Nutzer 12.12.2026): Turniere außerhalb Deutschlands sind international (Feld
+  "country" in manuell.json, Ophardt-Protokolle sind alle GER), in Deutschland nur eindeutig internationale
+  (Weltcup, EM, WM). Das Feld "intl" im Turnier steuert die Aufteilung in Dashboard und Jahresbilanz.
 """
 import json
 import re
@@ -36,6 +39,14 @@ def days(a, b):
 def age_of(cat):
     m = re.search(r"U\d+(?:[+-]U\d+)?|Senior", cat or "")
     return (m.group(0) if m else "").replace("Senior", "Senioren")
+
+
+INTL_NAME = re.compile(r"weltcup|world ?cup|welt|europameister|europe|world champ", re.I)
+
+
+def is_intl(t):
+    """International = im Ausland oder Weltcup/EM/WM (auch in Deutschland)."""
+    return (t.get("country") or "GER") != "GER" or bool(INTL_NAME.search(t.get("name") or ""))
 
 
 def merge_files(items):
@@ -108,6 +119,9 @@ def build(pdf, manual_src, manual, laufbahn, fie_bouts):
         e = {"date": d, "name": name, "city": t.get("city"), "age": age,
              "bouts": [{k: b[k] for k in ("phase", "kind", "opponent", "nat", "win", "score") if b.get(k) is not None}
                        for b in bouts]}
+        if is_intl(t):
+            e["intl"] = True
+            e["country"] = t.get("country") or "GER"
         if len(cand) == 1 and cand[0].get("rank"):
             e["rank"] = cand[0]["rank"]
         elif hand_rank:

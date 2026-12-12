@@ -1,5 +1,5 @@
 {
- "_hinweis": "Von Hand aus den Protokoll-PDFs gelesen (Formate, die ophardt_gefechte.py nicht automatisch liest: Engarde, d'Artagnan, Fencing Worldwide). Gleiches Format wie ophardt_pdf.json. 'fix' korrigiert einzelne automatisch gelesene Namen.",
+ "_hinweis": "Von Hand aus den Protokoll-PDFs gelesen (Formate, die ophardt_gefechte.py nicht automatisch liest: Engarde, d'Artagnan, Fencing Worldwide). Gleiches Format wie ophardt_pdf.json. 'fix' korrigiert einzelne automatisch gelesene Namen. 'country' (IOC-Kürzel, Standard GER) entscheidet international/national.",
  "turniere": [
   {
    "file": "2016-06-18 Bad Elster - Sächsische Landesmeisterschaft - Florett Damen U10 Einzel.pdf",
@@ -227,7 +227,8 @@
      "win": false,
      "score": "5:15"
     }
-   ]
+   ],
+   "country": "FRA"
   },
   {
    "file": "2026-04-26 Cagliari - European U23 Championships - Florett Damen U23 Einzel (Fencing Time Live).htm",
@@ -279,7 +280,8 @@
      ]
     }
    ],
-   "de": []
+   "de": [],
+   "country": "ITA"
   }
  ],
  "fix": {

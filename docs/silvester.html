@@ -525,7 +525,9 @@ async function shareImage(c) {
 $('#year').textContent = year;
 document.title = `Ellas Fecht-Jahr ${year}`;
 if (Date.now() < reveal && !q.has('vorschau')) countdown();
-else fetch(`data/jahresbilanz.json?v=${Date.now()}`).then(r => r.json()).then(all => {
+// Fallback (Nutzer 12.12.2026): eingefrorener Stand in jahresbilanz-fallback.json, falls die Hauptdatei fehlt oder kaputt ist
+else fetch(`data/jahresbilanz.json?v=${Date.now()}`).then(r => r.json()).then(all => all[year] ? all : Promise.reject())
+  .catch(() => fetch(`data/jahresbilanz-fallback.json?v=${Date.now()}`).then(r => r.json())).then(all => {
   if (!all[year]) throw new Error('keine Daten');
   render(all[year]); fireworks();
   const b = all[year];

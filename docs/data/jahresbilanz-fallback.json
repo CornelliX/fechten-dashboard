@@ -1,0 +1,298 @@
+{
+ "stand": "2026-12-12",
+ "2026": {
+  "year": 2026,
+  "bouts": 59,
+  "wins": 27,
+  "tournaments": 8,
+  "top_win": {
+   "score": "15:4",
+   "opponent": "BULAUKINA Kseniya",
+   "nat": "BLR",
+   "event": "EM Tbilisi (U20)",
+   "date": "2026-02-24"
+  },
+  "best_national": {
+   "date": "2026-01-24",
+   "place": 2,
+   "name": "Turnier Dörnigheim"
+  },
+  "best_international": {
+   "date": "2026-02-24",
+   "place": 12,
+   "name": "EM Tbilisi (U20)"
+  },
+  "team": [
+   {
+    "date": "2026-06-06",
+    "place": 1,
+    "name": "Deutsche Meisterschaft U20 Mannschaft"
+   },
+   {
+    "date": "2026-06-27",
+    "place": 1,
+    "name": "Deutsche Mannschaftsmeisterschaft Senioren"
+   }
+  ],
+  "dfb_rank": 6,
+  "fie_rank": 312,
+  "nat_bouts": 46,
+  "nat_wins": 39,
+  "nat_tournaments": 5,
+  "story": {
+   "bouts": 105,
+   "wins": 66,
+   "hits_for": 716,
+   "hits_against": 591,
+   "close_wins": 8,
+   "close_losses": 9,
+   "nations": 32,
+   "opponents": 90,
+   "top_opponent": {
+    "name": "KOSIN Lena",
+    "nat": "GER",
+    "w": 4,
+    "l": 0
+   },
+   "trips": [
+    {
+     "date": "2026-01-17",
+     "name": "Weltcup Tbilisi (U20)",
+     "city": "Tbilisi",
+     "country": "GE",
+     "lat": 41.72,
+     "lon": 44.79
+    },
+    {
+     "date": "2026-01-24",
+     "name": "Turnier Dörnigheim",
+     "city": "Dörnigheim",
+     "country": "DE",
+     "lat": 50.13,
+     "lon": 8.84
+    },
+    {
+     "date": "2026-02-05",
+     "name": "Grand Prix Turin",
+     "city": "Turin",
+     "country": "IT",
+     "lat": 45.07,
+     "lon": 7.69
+    },
+    {
+     "date": "2026-02-24",
+     "name": "EM Tbilisi (U20)",
+     "city": "Tbilisi",
+     "country": "GE",
+     "lat": 41.72,
+     "lon": 44.79
+    },
+    {
+     "date": "2026-04-25",
+     "name": "Europameisterschaft U23",
+     "city": "Cagliari",
+     "country": "IT",
+     "lat": 39.22,
+     "lon": 9.12
+    },
+    {
+     "date": "2026-05-30",
+     "name": "Deutsche Meisterschaft Senioren",
+     "city": "Berlin",
+     "country": "DE",
+     "lat": 52.52,
+     "lon": 13.4
+    },
+    {
+     "date": "2026-06-06",
+     "name": "Deutsche Meisterschaft U20",
+     "city": "Buchholz",
+     "country": "DE",
+     "lat": 53.33,
+     "lon": 9.87
+    },
+    {
+     "date": "2026-06-13",
+     "name": "Esslinger Burg-Cup",
+     "city": "Esslingen",
+     "country": "DE",
+     "lat": 48.74,
+     "lon": 9.31
+    },
+    {
+     "date": "2026-06-27",
+     "name": "Deutsche Mannschaftsmeisterschaft Senioren",
+     "city": "Koblenz",
+     "country": "DE",
+     "lat": 50.36,
+     "lon": 7.59
+    },
+    {
+     "date": "2026-09-19",
+     "name": "Satellite Amsterdam",
+     "city": "Amsterdam",
+     "country": "NL",
+     "lat": 52.37,
+     "lon": 4.9
+    },
+    {
+     "date": "2026-10-03",
+     "name": "Antony Open",
+     "city": "Paris",
+     "country": "FR",
+     "lat": 48.86,
+     "lon": 2.35
+    },
+    {
+     "date": "2026-11-12",
+     "name": "Weltcup Plovdiv",
+     "city": "Plovdiv",
+     "country": "BG",
+     "lat": 42.14,
+     "lon": 24.75
+    },
+    {
+     "date": "2026-11-28",
+     "name": "Deutsche Hochschulmeisterschaften",
+     "city": "Göttingen",
+     "country": "DE",
+     "lat": 51.54,
+     "lon": 9.93
+    },
+    {
+     "date": "2026-12-06",
+     "name": "Händel-Cup",
+     "city": "Halle",
+     "country": "DE",
+     "lat": 51.48,
+     "lon": 11.97
+    },
+    {
+     "date": "2026-12-11",
+     "name": "Weltcup Shanghai",
+     "city": "Shanghai",
+     "country": "CN",
+     "lat": 31.23,
+     "lon": 121.47
+    }
+   ],
+   "countries": [
+    "GE",
+    "DE",
+    "IT",
+    "NL",
+    "FR",
+    "BG",
+    "CN"
+   ],
+   "km": 24798,
+   "farthest": {
+    "city": "Shanghai",
+    "country": "CN",
+    "name": "Weltcup Shanghai",
+    "date": "2026-12-11"
+   },
+   "medals": [
+    {
+     "date": "2026-06-06",
+     "place": 1,
+     "name": "Deutsche Meisterschaft U20 Mannschaft",
+     "team": true
+    },
+    {
+     "date": "2026-06-27",
+     "place": 1,
+     "name": "Deutsche Mannschaftsmeisterschaft Senioren",
+     "team": true
+    },
+    {
+     "date": "2026-01-24",
+     "place": 2,
+     "name": "Turnier Dörnigheim",
+     "team": false
+    },
+    {
+     "date": "2026-06-13",
+     "place": 3,
+     "name": "Esslinger Burg-Cup",
+     "team": false
+    },
+    {
+     "date": "2026-11-28",
+     "place": 3,
+     "name": "Deutsche Hochschulmeisterschaften Einzel",
+     "team": false
+    }
+   ],
+   "months": [
+    [
+     13,
+     18
+    ],
+    [
+     9,
+     16
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     6
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     19,
+     22
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     4,
+     8
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     13,
+     17
+    ]
+   ],
+   "best_month": {
+    "name": "Juni",
+    "wins": 19,
+    "bouts": 22
+   },
+   "fie": {
+    "start": 679,
+    "best": 312,
+    "end": 312
+   },
+   "dfb": {
+    "start": 7,
+    "best": 6,
+    "end": 7
+   },
+   "type": {
+    "title": "Die Weltenbummlerin",
+    "why": "Turniere in 7 Ländern"
+   }
+  }
+ }
+}

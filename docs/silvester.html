@@ -187,8 +187,8 @@ const dmy = s => s ? `${s.slice(8, 10)}.${s.slice(5, 7)}.` : '';
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const q = new URLSearchParams(location.search);
 const year = Number(q.get('jahr')) || new Date().getFullYear();
-// Freischaltung: 31.12., 16 Uhr deutscher Zeit (Silvester ist immer Winterzeit, UTC+1)
-const reveal = new Date(`${year}-12-31T16:00:00+01:00`);
+// Freischaltung: 31.12., 10 Uhr deutscher Zeit (Silvester ist immer Winterzeit, UTC+1; Nutzer 12.12.2026)
+const reveal = new Date(`${year}-12-31T10:00:00+01:00`);
 
 // IOC-Kürzel (FIE) → ISO-Region für deutsche Ländernamen
 const ISO = { AUT:'AT',BLR:'BY',BRA:'BR',BUL:'BG',CAN:'CA',CHN:'CN',CIV:'CI',CRO:'HR',CZE:'CZ',EGY:'EG',ESP:'ES',FRA:'FR',GBR:'GB',GEO:'GE',
@@ -264,7 +264,7 @@ function animateIn(root) {
 }
 
 function countdown() {
-  $('#sub').textContent = 'Die Bilanz wird an Silvester um 16 Uhr enthüllt.';
+  $('#sub').textContent = 'Die Bilanz wird an Silvester um 10 Uhr enthüllt.';
   $('#app').innerHTML = `<div class="count-down"><div class="clock" role="timer" aria-live="off">
     ${['Tage', 'Std', 'Min', 'Sek'].map(l => `<div><b>–</b><span>${l}</span></div>`).join('')}</div></div>`;
   const tick = () => {
@@ -529,6 +529,8 @@ else fetch(`data/jahresbilanz.json?v=${Date.now()}`).then(r => r.json()).then(al
   if (!all[year]) throw new Error('keine Daten');
   render(all[year]); fireworks();
   const b = all[year];
+  // Merker für das Dashboard: nach dem ersten Ansehen startet die Bilanz dort nicht mehr von selbst
+  if (!q.has('vorschau')) try { localStorage.setItem(`bilanz-gesehen-${year}`, '1'); } catch {}
   if (b.story) {
     $('#replay').addEventListener('click', () => openStory(b));
     openStory(b, (Number(q.get('karte')) || 1) - 1);

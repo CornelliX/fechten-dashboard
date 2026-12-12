@@ -228,6 +228,58 @@
      "score": "5:15"
     }
    ]
+  },
+  {
+   "file": "2026-04-26 Cagliari - European U23 Championships - Florett Damen U23 Einzel (Fencing Time Live).htm",
+   "quelle": "https://www.fencingtimelive.com/pools/scores/F9D4EECF1B164A68A513ED30EE9813E8/D73C845AD9934C9195F11247F2A045F7 (Pool auf Bahn 12, nach der Vorrunde ausgeschieden, Platz 53)",
+   "date": "2026-04-26",
+   "city": "Cagliari",
+   "name": "Europameisterschaft U23",
+   "category": "Florett Damen U23 Einzel",
+   "pools": [
+    {
+     "phase": "Vorrunde",
+     "bouts": [
+      {
+       "opponent": "WOJTAS Hanna",
+       "nat": "POL",
+       "win": false,
+       "score": "4:5"
+      },
+      {
+       "opponent": "ROS VINAS Martina",
+       "nat": "ESP",
+       "win": false,
+       "score": "4:5"
+      },
+      {
+       "opponent": "FERRARI Carlotta",
+       "nat": "ITA",
+       "win": false,
+       "score": "1:5"
+      },
+      {
+       "opponent": "ROGER Garance",
+       "nat": "FRA",
+       "win": false,
+       "score": "1:5"
+      },
+      {
+       "opponent": "KOPYLTSOVA Elizaveta",
+       "nat": "CYP",
+       "win": false,
+       "score": "3:5"
+      },
+      {
+       "opponent": "COJOCARI Maria",
+       "nat": "MDA",
+       "win": false,
+       "score": "2:5"
+      }
+     ]
+    }
+   ],
+   "de": []
   }
  ],
  "fix": {

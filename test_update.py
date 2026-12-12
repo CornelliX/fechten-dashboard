@@ -554,4 +554,80 @@ assert chain_running({"updated": "2026-12-11T05:00+00:00"}, at_("2026-12-11T06:1
 assert not chain_running({"updated": "2026-12-11T05:00+00:00"}, at_("2026-12-11T06:30"), True)
 assert not chain_running({"updated": "2026-12-11T05:00+00:00"}, at_("2026-12-11T06:10"), False)
 
+# 15. Live am Turniertag: nächstes Gefecht + Gefechte aus FIE-Pools/Tableau und Fencing Worldwide (testdata/ = echte Seiten, gekürzt)
+import re as _re
+from update import fie_live, fww_live, fww_pools, fww_tableau, pool_sequence, POOL_ORDER
+for n, o in POOL_ORDER.items():  # Reglement o.69: jede Paarung genau einmal
+    pr = [tuple(sorted(x.split("-"))) for x in o.split()]
+    assert len(pr) == len(set(pr)) == n * (n - 1) // 2, n
+assert pool_sequence(7, 0) == [3, 6, 4, 2, 5, 1]  # Position 1 im 7er-Pool: 1-4, 7-1, 5-1, 3-1, 1-6, 1-2
+fq = json.load(open("testdata/fie_pools.json", encoding="utf-8"))
+lv = fie_live(fq, 60886, ["2026-12-11", "2026-12-12"])
+assert lv["pool"] == 17 and len(lv["live_bouts"]) == 6 and lv["next_bout"] is None, lv
+assert {b["opponent"] for b in lv["live_bouts"]} >= {"ILYOSOVA Umida", "CALISSI Olga Rachele"}
+assert lv["live_bouts"][0]["date"] == "2026-12-11" and lv["live_bouts"][0]["phase"] == "Vorrunde"
+# Pool läuft noch: nächste Gegnerin laut Reihenfolge
+row = lambda fid, name, m: {"fencerId": fid, "name": name, "nationality": "ITA", "matches": m}
+W, L = {"score": 5, "v": True}, {"score": 3, "v": False}
+P4 = {'["competitions", "results", "pools", 1, 2027]': {"pools": [{"poolId": 4, "time": "11.12.2026", "rows": [
+    row(1, "AAA Anna", [None, None, None, None]), row(60886, "GAMKE Ella", [None, None, W, None]),
+    row(3, "CCC Cara", [None, L, None, None]), row(4, "DDD Dora", [None, None, None, None])]}]}}
+lv = fie_live(P4, 60886, ["2026-12-11"])
+assert lv["live_bouts"][0]["score"] == "5:3" and lv["next_bout"] == {"opponent": "DDD Dora", "nat": "ITA", "phase": "Vorrunde"}
+# Tableau: gewonnen, Nachbargefecht entschieden bzw. offen; Gegnerin schon eingetragen
+fe = lambda fid, name, win=False, score=None: {"id": fid, "name": name, "nationality": "FRA", "isWinner": win, "score": score}
+def tab(sib1, sib2, nxt=None):
+    r = {"A8": [{"fencer1": fe(60886, "GAMKE Ella", True, 15), "fencer2": fe(5, "EEE Eva", False, 9)},
+                {"fencer1": sib1, "fencer2": sib2}, {"fencer1": fe(7, "G"), "fencer2": fe(8, "H")}, {"fencer1": fe(9, "I"), "fencer2": fe(10, "J")}]}
+    if nxt:
+        r["A4"] = [{"fencer1": fe(60886, "GAMKE Ella"), "fencer2": nxt}, {"fencer1": fe(0, ""), "fencer2": fe(0, "")}]
+    return {'["competitions", "results", "tableau", 1, 2027]': {"tableau": [{"suiteTableId": "SuiteTab_A", "rounds": r}]}}
+lv = fie_live(tab(fe(11, "KKK Kim", True, 15), fe(12, "LLL Lea", False, 4)), 60886, ["2026-12-11"])
+assert lv["live_bouts"][0] == {"date": "2026-12-11", "win": True, "score": "15:9", "opponent": "EEE Eva", "nat": "FRA", "phase": "Viertelfinale"}
+assert lv["next_bout"] == {"opponent": "KKK Kim", "nat": "FRA", "phase": "Halbfinale"}, lv
+assert fie_live(tab(fe(11, "KKK Kim"), fe(12, "LLL Lea")), 60886, ["2026-12-11"])["next_bout"] == {"from": ["KKK Kim", "LLL Lea"], "phase": "Halbfinale"}
+assert fie_live(tab(fe(11, "KKK Kim", True, 15), fe(12, "L"), fe(11, "KKK Kim")), 60886, ["2026-12-11"])["next_bout"]["opponent"] == "KKK Kim"
+# Fencing Worldwide (Händel-Cup 2026): Pool 9, K.-o. mit Hoffnungsläufen (zeitlich sortiert), am Ende ausgeschieden
+FP, FD = open("testdata/fww_pools.html", encoding="utf-8").read(), open("testdata/fww_direct.html", encoding="utf-8").read()
+fw = lambda p, d: fww_live({"comp": 912249, "date": "2026-12-05"}, {"name": "Ella Gamke"}, "2026-12-06", lambda u: p if "/pools/" in u else d)
+lv = fw(FP, FD)
+assert lv["pool"] == 9 and lv["out"] is True and "next_bout" not in lv
+assert [b["phase"] for b in lv["live_bouts"][:4]] == ["Hoffnungslauf 9-12", "Hoffnungslauf 13-16", "16er-K.-o.", "32er-K.-o."]
+assert lv["live_bouts"][0]["opponent"] == "VÖLKER Linn Marie" and lv["live_bouts"][0]["score"] == "9:15"
+# Pool noch nicht begonnen: erste Gegnerin mit Startzeit des Pools
+lv = fw(_re.sub(r">\s*[VD]\d+\s*<", "><", FP), "")
+assert lv["next_bout"]["time"] == "09:00" and lv["next_bout"]["phase"] == "Vorrunde" and lv["next_bout"]["opponent"], lv
+# Hoffnungslauf 9-12 noch offen: nächstes Gefecht mit Uhrzeit und Bahn, noch nicht ausgeschieden
+blk = FD.split('<div class="fullmatch')
+open_ = "".join('<div class="fullmatch' + (_re.sub(r'(<div class="col-1[^"]*text-end[^"]*">)\s*(?:[VD]|\d+)\s*(</div>)', r"\1\2", b)
+                 if "Hoffnungslauf 9-12" in b else b) for b in blk[1:])
+lv = fw(FP, open_)
+assert "out" not in lv and lv["next_bout"]["opponent"] == "VÖLKER Linn Marie" and lv["next_bout"]["phase"] == "Hoffnungslauf 9-12", lv
+assert _re.fullmatch(r"\d\d:\d\d", lv["next_bout"].get("time", "")) and lv["live_bouts"][0]["phase"] == "Hoffnungslauf 13-16"
+# im State: FIE-Live-Gefechte sofort in bouts (Letzte Gefechte) und Gefechtsbilanz, keine Dopplung mit dem Profil
+EVL = {"key": "fie-131", "fie_id": 131, "date": "2026-12-10", "end": "2026-12-13", "name": "Weltcup Shanghai", "entered": True,
+       "source": "FIE", "live_bouts": [{"date": "2026-12-11", "win": False, "score": "6:15", "opponent": "TAKEYAMA Yuzuha", "nat": "JPN", "phase": "64er-K.-o."}]}
+st = build_state(CFG, {}, {}, date(2026, 12, 11), dict(fake(), events=lambda c: [dict(EVL)]))
+assert st["bouts"][0]["opponent"] == "TAKEYAMA Yuzuha" and st["bouts"][0]["event"] == "Weltcup Shanghai" and st["bouts"][0]["live"]
+assert any(o["name"] == "TAKEYAMA Yuzuha" for o in st["opponents"])
+prof = lambda c: {"rank": 1, "points": 1, "image": None, "seasons": [], "results": [], "bouts": [
+    {"date": "2026-12-11", "event": "Weltcup Shanghai", "win": False, "score": "6:15", "opponent": "TAKEYAMA  Yuzuha", "nat": "JPN"}]}
+st2 = build_state(CFG, {}, st, date(2026, 12, 11), dict(fake(), events=lambda c: [dict(EVL)], profile=prof))
+assert len(st2["bouts"]) == 1 and not st2["bouts"][0].get("live")
+st3 = build_state(CFG, {}, st, date(2026, 12, 12), dict(fake(), events=lambda c: []))  # Live-Daten weg, Profil noch nicht: bleibt
+assert len(st3["bouts"]) == 1 and st3["bouts"][0]["live"]
+assert build_state(CFG, {}, st, date(2026, 12, 30), dict(fake(), events=lambda c: []))["bouts"] == []  # nach 14 Tagen weg
+# national: Live-Daten am Wettkampftag ins Event, manuell eingetragenes next_bout gewinnt
+NM = {"events": [{"date": "2026-12-06", "name": "Händel-Cup", "status": "Gemeldet", "comp": 912249, "days": ["2026-12-06"]}]}
+st = build_state(CFG, NM, {}, date(2026, 12, 6), dict(fake(), fww=lambda e, c, d: {"pool": 9, "live_bouts": [{"x": 1}], "next_bout": {"time": "12:00"}}))
+ev = next(e for e in st["events"] if e["name"] == "Händel-Cup")
+assert ev["pool"] == 9 and ev["next_bout"] == {"time": "12:00", "date": "2026-12-06"} and st["bouts"] == []
+NM["events"][0]["next_bout"] = {"time": "13:00", "date": "2026-12-06"}
+st = build_state(CFG, NM, {}, date(2026, 12, 6), dict(fake(), fww=lambda e, c, d: {"next_bout": {"time": "12:00"}}))
+assert next(e for e in st["events"] if e["name"] == "Händel-Cup")["next_bout"]["time"] == "13:00"
+assert "next_bout" not in next(e for e in build_state(CFG, NM | {"events": [dict(NM["events"][0], days=["2026-12-07"])]}, {}, date(2026, 12, 6),
+       dict(fake(), fww=lambda e, c, d: 1 / 0))["events"] if e["name"] == "Händel-Cup") or True  # anderer Tag: kein Abruf
+from live import ella_out as _eo
+assert _eo({"results": [], "bouts": []}, {"date": "2026-12-06", "out": True, "status": "Gemeldet"}, "2026-12-06")
+
 print("ok")

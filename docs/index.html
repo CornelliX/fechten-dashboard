@@ -612,21 +612,29 @@ function niceName(n) {
   if (!up.length || up.length === w.length) return w.join(' ');
   return [...w.filter(x => !up.includes(x)), ...up.map(x => x.split('-').map(cap).join('-'))].join(' ');
 }
-// Letztes Gefecht dieses Turniers. Die FIE-Liste ist nicht zeitlich sortiert: Ein verlorenes K.-o.-Gefecht ist immer das letzte,
-// sonst das erste K.-o.-Gefecht der Liste (FIE führt die jüngste Runde zuerst), sonst das erste Vorrundengefecht.
+// Letztes Gefecht dieses Turniers: am Wettkampftag aus den Live-Daten (e.live_bouts, neueste zuerst; FIE-Pools/Tableau
+// bzw. Fencing Worldwide). Sonst aus der FIE-Liste "Letzte Gefechte", die nicht zeitlich sortiert ist: Ein verlorenes
+// K.-o.-Gefecht ist immer das letzte, sonst das erste K.-o.-Gefecht der Liste, sonst das erste Vorrundengefecht.
 function lastBout(s, e) {
+  if ((e.live_bouts || []).length) return e.live_bouts[0];
   const bs = tBouts(s, e);
   return bs.find(b => !b.win && isKo(b.score)) || bs.find(b => isKo(b.score)) || bs[0] || null;
 }
 // "Ella hat das letzte Gefecht gegen … X:X gewonnen/verloren. Nächstes Gefecht um XX Uhr gegen …" (soweit bekannt).
-// Nächstes Gefecht: Event-Feld next_bout {"date", "time": "HH:MM", "opponent"} (national im Event, FIE per fie_next in manual.json).
+// Nächstes Gefecht: Event-Feld next_bout {"date", "time": "HH:MM", "opponent", "nat", "phase", "piste", "from": [A, B]}, am Turniertag
+// automatisch (update.py: FIE-Pools/Tableau ohne Uhrzeit, Fencing Worldwide mit Uhrzeit und Bahn); von Hand: fie_next bzw. next_bout.
 function boutNote(s, e) {
   const b = lastBout(s, e), nb = e.next_bout;
   const opp = x => `${niceName(x.opponent)}${x.nat ? ` (${x.nat})` : ''}`;
   const parts = [];
   if (b) parts.push(`Ella hat das letzte Gefecht gegen ${opp(b)} ${b.score} ${b.win ? 'gewonnen' : 'verloren'}.`);
-  if (nb && nb.date === today && /^\d{1,2}:\d\d$/.test(nb.time || '') && !ellaOut(s, e))
-    parts.push(`Nächstes Gefecht um ${nb.time.replace(/:00$/, '')} Uhr${nb.opponent ? ` gegen ${opp(nb)}` : ''}.`);
+  if (nb && nb.date === today && !ellaOut(s, e)) {
+    const at = /^\d{1,2}:\d\d$/.test(nb.time || '') ? ` um ${nb.time.replace(/^0/, '').replace(/:00$/, '')} Uhr` : '';
+    const who = nb.opponent ? ` gegen ${opp(nb)}`
+      : Array.isArray(nb.from) && nb.from.every(Boolean) ? ` gegen die Siegerin aus ${niceName(nb.from[0])} – ${niceName(nb.from[1])}` : '';
+    const extra = [nb.phase, nb.piste ? `Bahn ${nb.piste}` : ''].filter(Boolean).join(', ');
+    if (at || who) parts.push(`Nächstes Gefecht${at}${who}${extra ? `, ${extra}` : ''}.`.replace(/\.\.$/, '.'));
+  }
   return parts.length ? `<div class="next-bout">${parts.map(esc).join(' ')}</div>` : '';
 }
 
@@ -670,7 +678,7 @@ const isKo = sc => String(sc).split(':').some(x => /^\d+$/.test(x) && +x > 5);
 const tBouts = (s, e) => (s.bouts || []).filter(b => inRange(b.date, e));
 const ellaResult = (s, e) => (s.results || []).find(r => inRange(r.date, e) && r.place);
 function ellaOut(s, e) {
-  if (ellaResult(s, e) || tBouts(s, e).some(b => !b.win && isKo(b.score))) return true;
+  if (ellaResult(s, e) || e.out === true || (e.source === 'FIE' && tBouts(s, e).some(b => !b.win && isKo(b.score)))) return true;
   const second = ((ellaPlan(e) || {}).einzel || [])[1];
   return e.qualified === false && !!second && today >= second;
 }

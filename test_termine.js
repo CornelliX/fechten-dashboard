@@ -60,4 +60,17 @@ assert.strictEqual(L.boutNote({ bouts: [...pool, ...ko] }, nb).includes('Nächst
 assert.strictEqual(live('2026-12-12').boutNote({ bouts: [] }, nb), '', 'nächstes Gefecht von gestern: nicht zeigen');
 // Team-Tag nach dem Einzel: Team-Start geht vor
 assert.strictEqual(live('2026-12-13').runningText({ ...SH, team_entered: true, program: {} }, withRes).startsWith('Ella startet heute im Team'), true);
+// Live-Daten: letztes Gefecht aus e.live_bouts (neueste zuerst), nächstes Gefecht mit/ohne Uhrzeit, national "out"
+const LB = { ...SH, live_bouts: [{ win: true, score: '15:9', opponent: 'MAHUTKA Malin Ava', nat: 'GER', phase: '32er-K.-o.' }] };
+assert.strictEqual(L.lastBout({ bouts: [...pool, ...ko] }, LB).opponent, 'MAHUTKA Malin Ava');
+assert.strictEqual(L.boutNote({ bouts: [] }, { ...LB, next_bout: { date: '2026-12-11', time: '12:55', opponent: 'DAMMROFF Lotte', nat: 'NED', phase: '16er-K.-o.', piste: '2' } }),
+  '<div class="next-bout">Ella hat das letzte Gefecht gegen Malin Ava Mahutka (GER) 15:9 gewonnen. Nächstes Gefecht um 12:55 Uhr gegen Lotte Dammroff (NED), 16er-K.-o., Bahn 2.</div>');
+assert.strictEqual(L.boutNote({ bouts: [] }, { ...SH, next_bout: { date: '2026-12-11', opponent: 'KUS Natasza', nat: 'POL', phase: 'Vorrunde' } }),
+  '<div class="next-bout">Nächstes Gefecht gegen Natasza Kus (POL), Vorrunde.</div>');
+assert.strictEqual(L.boutNote({ bouts: [] }, { ...SH, next_bout: { date: '2026-12-11', time: '09:00', from: ['KIM Hoyeon', 'TIE Zhihe'], phase: 'Halbfinale' } }),
+  '<div class="next-bout">Nächstes Gefecht um 9 Uhr gegen die Siegerin aus Hoyeon Kim – Zhihe Tie, Halbfinale.</div>');
+assert.strictEqual(L.boutNote({ bouts: [] }, { ...SH, next_bout: { date: '2026-12-11', phase: 'Haupttableau' } }), '');
+const nat = { ...handel, out: true };
+assert.strictEqual(live('2026-12-06').ellaOut({ results: [] }, nat), true, 'national ausgeschieden (Fencing Worldwide)');
+assert.strictEqual(live('2026-12-06').ellaOut({ bouts: [{ date: '2026-12-06', win: false, score: '9:15' }] }, handel), false, 'national: K.-o.-Niederlage allein ist kein Aus (Hoffnungslauf)');
 console.log('ok');

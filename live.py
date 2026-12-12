@@ -65,7 +65,7 @@ def ella_result(state, e):
 def ella_out(state, e, today):
     """Ist Ella im Einzel dieses Turniers ausgeschieden? Platzierung liegt vor, im K.-o. verloren oder für den
     zweiten Einzeltag nicht qualifiziert."""
-    if ella_result(state, e):
+    if ella_result(state, e) or e.get("out"):
         return True
     if any(not b.get("win") and is_ko(b.get("score")) for b in tournament_bouts(state, e)):
         return True

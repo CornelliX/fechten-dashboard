@@ -425,8 +425,20 @@ def fetch_events(cfg):
                 pass
         if me and ev.get("live") and days and (date.fromisoformat(days[0]) - timedelta(days=1)).isoformat() <= date.today().isoformat() <= days[-1]:
             ev["pool_url"] = ev["live"] + "/pools"  # Pool-Einteilung (öffentlich, ohne Login)
-            try:  # Ellas Pool-Nummer: Einteilung erscheint am Vorabend
-                ev.update(pool_info(get(ev["pool_url"]), cfg["fie_id"]))
+            try:  # Ellas Pool-Nummer (Einteilung erscheint am Vorabend), am Wettkampftag Gefechte + nächstes Gefecht
+                page = get(ev["pool_url"])
+                try:
+                    lv = fie_live(nuxt_queries(page), cfg["fie_id"], days)
+                except Exception:
+                    lv = {}
+                if lv.get("pool"):
+                    ev["pool"] = lv["pool"]
+                else:
+                    ev.update(pool_info(page, cfg["fie_id"]))
+                if berlin_today().isoformat() >= days[0]:
+                    ev.update({k: v for k, v in lv.items() if k == "live_bouts"})
+                    if lv.get("next_bout"):
+                        ev["next_bout"] = dict(lv["next_bout"], date=berlin_today().isoformat())
             except Exception:
                 pass
         if ev.get("team_days") and me and start <= date.today() + timedelta(days=45):
@@ -499,7 +511,219 @@ def pool_info(html, fid):
     return {"pool_debug": before[-300:]}
 
 
+# ---------- Live am Turniertag: Gefechte und nächstes Gefecht ----------
+# Reihenfolge der Poolgefechte laut FIE-Reglement o.69 (Pool mit 4-8 Fechterinnen; Positionen auf dem Poolblatt).
+POOL_ORDER = {
+    4: "1-4 2-3 1-3 2-4 3-4 1-2",
+    5: "1-2 3-4 5-1 2-3 5-4 1-3 2-5 4-1 3-5 4-2",
+    6: "1-2 4-3 6-5 3-1 2-6 5-4 1-6 3-5 4-2 5-1 6-4 2-3 1-4 5-2 3-6",
+    7: "1-4 2-5 3-6 7-1 5-4 2-3 6-7 5-1 4-3 6-2 5-7 3-1 4-6 7-2 3-5 1-6 2-4 7-3 6-5 1-2 4-7",
+    8: "2-3 1-5 7-4 6-8 1-2 3-4 5-6 8-7 4-1 5-2 8-3 6-7 4-2 8-1 7-5 3-6 2-8 5-4 6-1 3-7 4-8 2-6 3-5 1-7 4-6 8-5 7-2 1-3",
+}
+
+
+def pool_sequence(n, me):
+    """Ellas Gegnerinnen (0-basierte Positionen) in der Reihenfolge der Poolgefechte; me = Ellas Position (0-basiert)."""
+    order = POOL_ORDER.get(n)
+    if not order:
+        return [i for i in range(n) if i != me]
+    out = []
+    for pair in order.split():
+        a, b = (int(x) - 1 for x in pair.split("-"))
+        if me in (a, b):
+            out.append(b if a == me else a)
+    return out
+
+
+def round_de(size):
+    return {2: "Finale", 4: "Halbfinale", 8: "Viertelfinale"}.get(size, f"{size}er-K.-o.")
+
+
+def _clean(n):
+    return " ".join(str(n or "").split())
+
+
+def _is_me(name, cfg_name):
+    return set(_fold(_clean(name)).split()) == set(_fold(cfg_name).split()) if name else False
+
+
+def fie_live(queries, fid, days):
+    """Ellas Gefechte und nächstes Gefecht aus der FIE-Wettbewerbsseite (__NUXT_DATA__ von …/event/<comp>/pools).
+
+    Liefert {"pool": Nr., "live_bouts": [neueste zuerst], "next_bout": {...} oder None}. Die FIE nennt keine Uhrzeiten
+    je Gefecht, daher beim nächsten Gefecht nur Gegnerin und Runde. Tableau-Gefechte: Suite A (Vorrunden-Tableau) am
+    ersten Einzeltag, weitere Suiten (Haupttableau) am letzten.
+    """
+    pools = (pick(queries, '["competitions", "results", "pools"') or {}).get("pools") or []
+    suites = (pick(queries, '["competitions", "results", "tableau"') or {}).get("tableau") or []
+    out, bouts, nxt = {}, [], None
+    for pool in pools:
+        rows = pool.get("rows") or []
+        me = next((i for i, r in enumerate(rows) if r.get("fencerId") == fid), None)
+        if me is None:
+            continue
+        out["pool"] = pool.get("poolId")
+        m = re.match(r"(\d\d)\.(\d\d)\.(\d{4})", str(pool.get("time") or ""))
+        day = f"{m.group(3)}-{m.group(2)}-{m.group(1)}" if m else (days[0] if days else None)
+        for o in pool_sequence(len(rows), me):
+            mine, theirs = (rows[me].get("matches") or [])[o:o + 1], (rows[o].get("matches") or [])[me:me + 1]
+            if mine and mine[0] and theirs and theirs[0]:
+                bouts.append({"date": day, "win": bool(mine[0].get("v")), "score": f"{mine[0].get('score')}:{theirs[0].get('score')}",
+                              "opponent": _clean(rows[o].get("name")), "nat": rows[o].get("nationality") or "", "phase": "Vorrunde"})
+            elif nxt is None:
+                nxt = {"opponent": _clean(rows[o].get("name")), "nat": rows[o].get("nationality") or "", "phase": "Vorrunde"}
+        break
+    pool_bouts = bouts
+    ko, ko_next = [], None
+    for si, suite in enumerate(suites):
+        rounds = list((suite.get("rounds") or {}).items())
+        for ri, (rid, matches) in enumerate(rounds):
+            size = int(re.sub(r"\D", "", rid) or 0) or len(matches) * 2
+            for mi, m in enumerate(matches):
+                f1, f2 = m.get("fencer1") or {}, m.get("fencer2") or {}
+                if fid not in (f1.get("id"), f2.get("id")) or m.get("isBye"):
+                    continue
+                me, other = (f1, f2) if f1.get("id") == fid else (f2, f1)
+                day = days[0] if si == 0 else days[-1] if days else None
+                if me.get("isWinner") or other.get("isWinner"):
+                    ko.append({"date": day, "win": bool(me.get("isWinner")), "score": f"{me.get('score')}:{other.get('score')}",
+                               "opponent": _clean(other.get("name")), "nat": other.get("nationality") or "", "phase": round_de(size)})
+                    # Gegnerin der nächsten Runde: Siegerin des Nachbargefechts (nicht beim Übergang ins Haupttableau,
+                    # dort wird neu gesetzt)
+                    if me.get("isWinner") and size > 2 and (ri + 1 < len(rounds) or si == len(suites) - 1):
+                        sib = matches[mi ^ 1] if (mi ^ 1) < len(matches) else None
+                        nsize = size // 2
+                        if sib:
+                            a, b = sib.get("fencer1") or {}, sib.get("fencer2") or {}
+                            w = a if a.get("isWinner") else b if b.get("isWinner") else None
+                            if sib.get("isBye"):
+                                w = a if a.get("id") else b
+                            ko_next = ({"opponent": _clean(w.get("name")), "nat": w.get("nationality") or ""} if w and w.get("id")
+                                       else {"from": [_clean(a.get("name")), _clean(b.get("name"))]}) | {"phase": round_de(nsize)}
+                        else:
+                            ko_next = {"phase": round_de(nsize)}
+                    elif me.get("isWinner") and size > 2:
+                        ko_next = {"phase": "Haupttableau"}
+                    else:
+                        ko_next = None
+                elif other.get("id"):
+                    ko_next = {"opponent": _clean(other.get("name")), "nat": other.get("nationality") or "", "phase": round_de(size)}
+                else:
+                    ko_next = {"phase": round_de(size)}
+    if ko:
+        out["live_bouts"] = list(reversed(ko)) + list(reversed(pool_bouts))
+        out["next_bout"] = ko_next
+    else:
+        out["live_bouts"] = list(reversed(pool_bouts))
+        out["next_bout"] = nxt
+    if not out["live_bouts"]:
+        del out["live_bouts"]
+    return out
+
+
+FWW = "https://www.fencingworldwide.com/de"
+
+
+def _hm(s):
+    m = re.search(r"(\d{1,2}):(\d\d)", s or "")
+    return f"{int(m.group(1)):02d}:{m.group(2)}" if m else None
+
+
+def fww_pools(html, name, day):
+    """Fencing-Worldwide-Poolseite: Ellas Poolgefechte (Reihenfolge laut Reglement) und nächste Gegnerin.
+    Uhrzeit nur für das erste Poolgefecht (Beginn des Pools)."""
+    for part in re.split(r'<a name="pool-', html)[1:]:
+        rows = part.split('<td class="nation"')[1:]
+        cells = [re.findall(r"<td[^>]*>(.*?)</td>", "<td" + r, re.S) for r in rows]
+        names = [_text(re.sub(r"<small>.*", "", c[1], flags=re.S)) if len(c) > 1 else "" for c in cells]
+        me = next((i for i, n in enumerate(names) if _is_me(n, name)), None)
+        if me is None:
+            continue
+        nat = [_text(c[0]).split()[-1] if c and _text(c[0]) else "" for c in cells]
+        n = len(cells)
+        res = lambda i, j: _text(cells[i][3 + j]) if len(cells[i]) > 3 + j else ""
+        nr = re.match(r"(\d+)", part)
+        head = part[:part.find("<table")]
+        out = {"pool": int(nr.group(1)) if nr else None, "live_bouts": [], "next_bout": None}
+        for o in pool_sequence(n, me):
+            a, b = res(me, o), res(o, me)
+            if re.fullmatch(r"[VD]\d+", a) and re.fullmatch(r"[VD]\d+", b):
+                out["live_bouts"].insert(0, {"date": day, "win": a[0] == "V", "score": f"{a[1:]}:{b[1:]}",
+                                             "opponent": names[o], "nat": nat[o], "phase": "Vorrunde"})
+            elif out["next_bout"] is None:
+                out["next_bout"] = {"opponent": names[o], "nat": nat[o], "phase": "Vorrunde",
+                                    **({"time": t} if not out["live_bouts"] and (t := _hm(_text(head))) else {})}
+        return out
+    return {}
+
+
+def fww_tableau(html, name, day):
+    """Fencing-Worldwide-K.-o.-Seite (…/direct/N): Ellas Gefechte und nächstes Gefecht mit Uhrzeit und Bahn.
+    Auch Hoffnungsläufe (DFB-Turniere): Eine Niederlage ist erst das Aus, wenn kein offenes Gefecht mehr folgt.
+    Die Seite listet Hoffnungsläufe nicht zeitlich; sortiert wird nach der Uhrzeit der Gefechte."""
+    done, pending = [], []
+    for idx, blk in enumerate( html.split('<div class="fullmatch')[1:]):
+        label = _text(re.search(r'd-lg-none small">(.*?)<a', blk, re.S).group(1)) if 'd-lg-none small">' in blk else ""
+        parts = blk.split('class="row gx-0')[1:4]
+        if len(parts) < 3:
+            continue
+
+        def fencer(p):
+            a = re.search(r"data-codenr=\"\d+\">(.*?)</a>", p, re.S)
+            cols = re.findall(r'<div class="col-1[^"]*text-end[^"]*">(.*?)</div>', p, re.S)
+            nat = re.findall(r'<span class="mini">(.*?)</span>', p, re.S)
+            return {"name": _text(a.group(1)) if a else "", "nat": _text(nat[-1]) if nat else "",
+                    "status": _text(cols[-2]) if len(cols) >= 2 else "", "score": _text(cols[-1]) if cols else ""}
+        f1, f2, info = fencer(parts[0]), fencer(parts[2]), parts[1]
+        if not (_is_me(f1["name"], name) or _is_me(f2["name"], name)):
+            continue
+        me, other = (f1, f2) if _is_me(f1["name"], name) else (f2, f1)
+        phase = re.sub(r":\s*\d+$", "", label).replace(" Tableau", "er-K.-o.").replace("erer", "er").strip()
+        if "Freilos" in parts[2] + parts[0] and not other["name"]:
+            continue
+        clock = re.search(r"fa-clock[^>]*></i>(.*?)<br", info, re.S)
+        t = _hm(clock.group(1) if clock else "")
+        key = (t or "99:99", idx)
+        if me["status"] in ("V", "D"):
+            done.append((key, {"date": day, "win": me["status"] == "V", "score": f"{me['score']}:{other['score']}",
+                               "opponent": other["name"], "nat": other["nat"], "phase": phase}))
+        else:
+            piste = re.search(r"fa-road[^>]*></i>\s*(?:<a[^>]*>)?\s*([\w-]+)", info)
+            nb = {"opponent": other["name"] or None, "nat": other["nat"], "phase": phase,
+                  "time": t, "piste": piste.group(1) if piste else None}
+            pending.append((key, {k: v for k, v in nb.items() if v}))
+    bouts = [b for _, b in sorted(done, key=lambda x: x[0], reverse=True)]
+    nxt = min(pending, key=lambda x: x[0])[1] if pending else None
+    return {"live_bouts": bouts, "next_bout": nxt}
+
+
+def fww_live(e, cfg, day, fetch=None):
+    """Nationales Turnier am Wettkampftag: Pools und K.-o. von Fencing Worldwide (Event-Feld comp)."""
+    fetch = fetch or get
+    base = f"{FWW}/{int(e['comp'])}-{str(e['date'])[:4]}"
+    pools = fww_pools(fetch(e.get("pools_url") or base + "/pools/1"), cfg["name"], day)
+    try:
+        ko = fww_tableau(fetch(e.get("tableau_url") or base + "/direct/2"), cfg["name"], day)
+    except Exception:
+        ko = {"live_bouts": [], "next_bout": None}
+    out = {k: v for k, v in pools.items() if k == "pool" and v}
+    lb = ko["live_bouts"] + pools.get("live_bouts", [])
+    if lb:
+        out["live_bouts"] = lb
+    nb = ko["next_bout"] if ko["live_bouts"] or ko["next_bout"] and pools.get("next_bout") is None else pools.get("next_bout")
+    if nb:
+        out["next_bout"] = nb
+    if ko["live_bouts"] and not ko["next_bout"] and not ko["live_bouts"][0]["win"]:
+        out["out"] = True  # letztes K.-o.-Gefecht verloren, kein weiteres offen (auch kein Hoffnungslauf)
+    return out
+
+
 BERLIN = "Europe/Berlin"
+
+
+def berlin_today():
+    from zoneinfo import ZoneInfo
+    return datetime.now(ZoneInfo(BERLIN)).date()
 
 
 def german_times(times):
@@ -556,7 +780,7 @@ def event_status(ev, manual):
 def build_state(cfg, manual, old, today, fetchers=None):
     f = {"ranking": fetch_ranking, "profile": fetch_profile, "events": fetch_events, "results": fetch_results,
          "field": fetch_field, "opponents": fetch_opponents, "dfb_news": fetch_dfb_news,
-         "photo_albums": fetch_photo_albums, "dartagnan": fetch_dartagnan, "fencingtv": fetch_fencingtv,
+         "photo_albums": fetch_photo_albums, "dartagnan": fetch_dartagnan, "fencingtv": fetch_fencingtv, "fww": fww_live,
          **(fetchers or {})}
     season, errors = season_of(today), []
 
@@ -644,6 +868,35 @@ def build_state(cfg, manual, old, today, fetchers=None):
                         **time_fields(dict(m["times"], tz=m.get("tz", BERLIN)) if isinstance(m.get("times"), dict) else None))
                    for m in manual.get("events", [])]
 
+    # Nationale Turniere am Wettkampftag: Gefechte + nächstes Gefecht von Fencing Worldwide (Event-Feld comp)
+    bday = berlin_today().isoformat() if today == date.today() else today.isoformat()
+    for i, e in enumerate(all_events):
+        if e.get("source") == "FIE" or not str(e.get("comp") or "").isdigit():
+            continue
+        days = e.get("days") or [d.isoformat() for d in (date.fromisoformat(e["date"]) + timedelta(days=k)
+                for k in range((date.fromisoformat(e.get("end") or e["date"]) - date.fromisoformat(e["date"])).days + 1))]
+        if bday not in days or not str(e.get("status") or "").startswith("Gemeldet"):
+            continue
+        lv = attempt("Fencing Worldwide", lambda: f["fww"](e, cfg, bday))
+        if lv:
+            nb = lv.pop("next_bout", None)
+            all_events[i] = dict(e, **{k: v for k, v in lv.items() if k not in e},
+                                 **({"next_bout": dict(nb, date=bday)} if nb and "next_bout" not in e else {}))
+
+    # Live-Gefechte der FIE-Turniere (Pools/Tableau) sofort in "Letzte Gefechte" und Gefechtsbilanz; bleiben bis zu
+    # 14 Tage im State, bis das FIE-Profil sie selbst führt
+    prof_bouts = prof["bouts"] if prof else old.get("bouts", [])
+    have = {(b["date"], opp_key(b["opponent"]), b["score"]) for b in prof_bouts}
+    live_new = [dict(b, event=e["name"], live=True) for e in all_events if e.get("source") == "FIE" for b in e.get("live_bouts", [])]
+    live_old = [b for b in old.get("bouts", []) if b.get("live") and str(b.get("date")) >= (today - timedelta(days=14)).isoformat()]
+    extra, seen = [], set(have)
+    for b in live_new + live_old:
+        k = (b["date"], opp_key(b["opponent"]), b["score"])
+        if b.get("date") and k not in seen:
+            seen.add(k)
+            extra.append(b)
+    bouts = extra + prof_bouts
+
     dfb = manual.get("dfb", {})
     # Vorheriger Stand je Rangliste: wird bei jeder Platz-/Punkteänderung durch den alten Stand ersetzt
     old_dfb, old_fie = old.get("dfb") or {}, old.get("fie") or {}
@@ -664,9 +917,9 @@ def build_state(cfg, manual, old, today, fetchers=None):
         "fie_prev": fie_prev,
         "explain": {"dfb": explain_dfb(dfb_prev, dfb), "fie": explain_fie(fie_prev, fie)},
         "results": sorted(results.values(), key=lambda r: str(r["date"]), reverse=True),
-        "bouts": prof["bouts"] if prof else old.get("bouts", []),
+        "bouts": bouts,
         "opponents": merge_latest_bouts(opponents if opponents is not None else old.get("opponents", []),
-                                        prof["bouts"] if prof else old.get("bouts", []), old.get("opponents", [])),
+                                        bouts, old.get("opponents", [])),
         "dfb_news": dfb_news if dfb_news is not None else old.get("dfb_news"),
         "photo_albums": photo_albums,
         "events": sorted(all_events, key=lambda e: e["date"]),

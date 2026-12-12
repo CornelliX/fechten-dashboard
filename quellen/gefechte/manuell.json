@@ -161,6 +161,73 @@
      "score": "9:15"
     }
    ]
+  },
+  {
+   "file": "2026-10-04 Antony - Eurofence League Circuit Antony - Florett Damen Senior Einzel (Engarde).htm",
+   "quelle": "https://engarde-service.com/competition/life/elcantony2026/efcantonyd (poules1.htm Poule 7, tableau128-32.htm)",
+   "date": "2026-10-04",
+   "city": "Antony",
+   "name": "Antony Open",
+   "category": "Florett Damen Senior Einzel",
+   "pools": [
+    {
+     "phase": "Vorrunde",
+     "bouts": [
+      {
+       "opponent": "TALBOT Noely",
+       "nat": "FRA",
+       "win": false,
+       "score": "3:4"
+      },
+      {
+       "opponent": "RODARIE Chloe",
+       "nat": "FRA",
+       "win": false,
+       "score": "3:4"
+      },
+      {
+       "opponent": "BARDES Sophie",
+       "nat": "ITA",
+       "win": false,
+       "score": "3:5"
+      },
+      {
+       "opponent": "HENSSIEN Camille",
+       "nat": "FRA",
+       "win": true,
+       "score": "5:1"
+      },
+      {
+       "opponent": "MERLY Domitille",
+       "nat": "FRA",
+       "win": true,
+       "score": "5:3"
+      },
+      {
+       "opponent": "CADIEU Lahna",
+       "nat": "FRA",
+       "win": true,
+       "score": "5:1"
+      }
+     ]
+    }
+   ],
+   "de": [
+    {
+     "phase": "128er Tableau",
+     "opponent": "ANATOLE Carla",
+     "nat": "FRA",
+     "win": true,
+     "score": "15:14"
+    },
+    {
+     "phase": "64er Tableau",
+     "opponent": "EBERT Leonie",
+     "nat": "GER",
+     "win": false,
+     "score": "5:15"
+    }
+   ]
   }
  ],
  "fix": {

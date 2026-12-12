@@ -88,7 +88,7 @@ An Wettkampftagen, für die Ella gemeldet ist, kommt ab 9 Uhr (GitHub startet ge
 
 ## Silvester-Bilanz
 
-Jedes Jahr am 31.12. um 16 Uhr erscheint Ellas Fecht-Jahresbilanz auf `silvester.html` (vorher Countdown, Vorschau mit `?vorschau`). Workflow `silvester.yml` rechnet sie mit `jahresbilanz.py --silvester` aus, setzt einen Eintrag mit Link in „Letzte News“ und schickt Mail und ntfy-Push (gleiche Secrets wie oben). Danach steht jedes Jahr zugeklappt unter Statistik → Jahresbilanzen. Gefechte zählen nur von FIE-Turnieren; der beste DFB-Rang stammt aus `history.csv` (seit Oktober 2026).
+Jedes Jahr am 31.12. um 10 Uhr erscheint Ellas Fecht-Jahresbilanz auf `silvester.html` als Story im Wrapped-Stil (vorher Countdown, Vorschau mit `?vorschau`). Beim ersten Öffnen des Dashboards danach (bis 6.1.) startet sie auf jedem Gerät einmal von selbst, später nur über die farbige Bilanz-News (Vorschau der News: `index.html?silvester`). Workflow `silvester.yml` rechnet sie mit `jahresbilanz.py --silvester` aus, setzt einen Eintrag mit Link in „Letzte News“ und schickt Mail und ntfy-Push (gleiche Secrets wie oben). Danach steht jedes Jahr zugeklappt unter Statistik → Jahresbilanzen. Gefechte zählen nur von FIE-Turnieren; der beste DFB-Rang stammt aus `history.csv` (seit Oktober 2026).
 
 Fällt fie.org aus oder ändert die Seitenstruktur, bleibt der letzte Stand stehen und die Seite zeigt oben einen gelben Hinweis mit der Fehlermeldung. GitHub pausiert geplante Workflows nach 60 Tagen ohne Commits; der tägliche Commit (Zeitstempel in `state.json`) verhindert das. Falls die Mails trotzdem ausbleiben: unter Actions nachsehen, ob der Workflow deaktiviert wurde.
 

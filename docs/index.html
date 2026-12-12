@@ -53,6 +53,16 @@ ul.feed { list-style: none; margin: 0; padding: 0; }
 .feed li { display: grid; grid-template-columns: 84px 1fr; gap: 8px; padding: 8px 0; border-top: 1px solid var(--line); }
 .feed li:first-child { border-top: 0; }
 .feed time { color: var(--muted); font-size: 13px; }
+/* Bilanz-News im Stil der Silvester-Story (Verlauf Pink → Violett → Cyan, Gold-Akzent) */
+.feed li.bilanz { border-top: 0; margin: 6px 0; padding: 12px 14px; border-radius: 16px; color: #fff; align-items: center;
+  background: radial-gradient(120% 140% at 100% 0%, #ff4fa3 0%, transparent 55%), radial-gradient(90% 120% at 0% 100%, #3ce3ff 0%, transparent 55%),
+    linear-gradient(120deg, #2a0f4f, #0b0820); box-shadow: 0 6px 22px rgb(255 79 163 / .3); }
+.feed li.bilanz + li { border-top: 0; }
+.feed li.bilanz time { color: #ffd25a; font-weight: 700; }
+.feed li.bilanz a { color: #fff; text-decoration: none; font-weight: 700; display: block; }
+.feed li.bilanz .go { display: inline-block; margin-top: 8px; padding: 6px 14px; min-height: 32px; border-radius: 999px;
+  background: #ffd25a; color: #0b0820; font-size: 14px; font-weight: 700; }
+.feed li.bilanz a:focus-visible { outline: 3px solid #3ce3ff; outline-offset: 3px; border-radius: 8px; }
 table { width: 100%; border-collapse: collapse; font-size: 15px; }
 td a { display: inline-block; padding-block: 3px; }  /* Klickfläche >= 24 px */
 td, th { text-align: left; padding: 7px 6px; border-top: 1px solid var(--line); vertical-align: top; -webkit-hyphens: auto; hyphens: auto; }
@@ -371,6 +381,18 @@ const nocache = { cache: 'no-store' };
       <video src="weihnachten.mp4" ${still ? 'controls' : 'autoplay'} muted loop playsinline aria-label="Weihnachtsgruß: Frohes Fecht!"></video></section>`);
   } }
 
+// Silvester-Bilanz: ab 31.12., 10 Uhr deutscher Zeit (Nutzer 12.12.2026)
+const bilanzAb = y => Date.parse(`${Number(y)}-12-31T10:00:00+01:00`);
+// Beim ersten Öffnen ab der Freischaltung (bis 6.1.) startet die Bilanz einmal von selbst, danach nur über die News
+function bilanzAutostart(jb) {
+  const d = new Date(), y = d.getMonth() === 11 ? d.getFullYear() : d.getMonth() === 0 && d.getDate() <= 6 ? d.getFullYear() - 1 : 0;
+  if (!y || Date.now() < bilanzAb(y) || !(jb || {})[y] || new URLSearchParams(location.search).has('silvester')) return false;
+  try { if (localStorage.getItem(`bilanz-gesehen-${y}`)) return false; localStorage.setItem(`bilanz-gesehen-${y}`, '1'); }
+  catch { return false; }  // ohne Speicher lieber gar nicht, sonst käme sie bei jedem Öffnen
+  location.replace(`silvester.html?jahr=${y}`);
+  return true;
+}
+
 Promise.all([
   fetch('data/state.json', nocache).then(r => r.json()),
   fetch('data/changes.json', nocache).then(r => r.json()),
@@ -378,7 +400,7 @@ Promise.all([
   fetch('data/laufbahn.json', nocache).then(r => r.ok ? r.json() : null).catch(() => null),
   fetch('data/jahresbilanz.json', nocache).then(r => r.ok ? r.json() : {}).catch(() => ({})),
   fetch('data/gefechte_national.json', nocache).then(r => r.ok ? r.json() : null).catch(() => null),
-]).then(([s, changes, csv, career, jb, nat]) => render(s, changes, parseCsv(csv), career, jb, nat))
+]).then(([s, changes, csv, career, jb, nat]) => bilanzAutostart(jb) || render(s, changes, parseCsv(csv), career, jb, nat))
   .catch(e => { $('#meta').textContent = 'Daten konnten nicht geladen werden: ' + e.message; });
 
 // News-Fotos hochladen: nur auf Geräten mit hinterlegtem GitHub-Token (einmalig über ?upload). Das Foto wird
@@ -1006,8 +1028,8 @@ function renderStats(s, hist, career, jb, nat) {
       ${yrow('<b>Alle Jahre</b>', GB)}${yrows.join('')}</table>`;
   }
 
-  // Jahresbilanzen: Archiv der Silvesterseiten, jedes Jahr erst ab 31.12., 16 Uhr, zugeklappt
-  const jbs = Object.values(jb || {}).filter(b => Date.now() >= Date.parse(`${int(b.year)}-12-31T16:00:00+01:00`))
+  // Jahresbilanzen: Archiv der Silvesterseiten, jedes Jahr erst ab 31.12., 10 Uhr, zugeklappt
+  const jbs = Object.values(jb || {}).filter(b => Date.now() >= bilanzAb(b.year))
     .sort((a, b) => b.year - a.year);
   if (jbs.length) {
     const numRow = (main, sub, val) => `<tr><td>${main}<div class="sub">${sub}</div></td><td class="r"><span class="num" style="font-size:18px">${val}</span></td></tr>`;
@@ -1091,8 +1113,15 @@ function render(s, changes, hist, career, jb, nat) {
   // Feed: eigene Änderungen + neueste Meldung von fechten.org (gleiche Form, nur Quelle und Überschrift)
   // "BREAKING NEWS!" in Rot (Akzentfarbe, hell und dunkel lesbar)
   const newsText = t => esc(t).replace(/^BREAKING NEWS!\s*/, '<span class="breaking">BREAKING NEWS!</span> ');
-  const items = changes.map(c => ({ date: String(c.date), html: safeUrl(c.url)
-    ? `<a href="${safeUrl(c.url)}" target="_blank" rel="noopener">${newsText(c.text)} ${EXT}</a>` : newsText(c.text) }));
+  // Vorschau der Bilanz-News mit ?silvester (nur Anzeige, ändert keine Daten)
+  if (new URLSearchParams(location.search).has('silvester') && !changes.some(c => /silvester\.html/.test(c.url || '')))
+    changes = [{ date: `${new Date().getFullYear()}-12-31`, text: `Ellas Fecht-Jahr ${new Date().getFullYear()}: Die Jahresbilanz ist da!`,
+                 url: `silvester.html?jahr=${new Date().getFullYear()}&vorschau` }, ...changes];
+  const bilanzNews = c => /silvester\.html/.test(c.url || '');
+  const items = changes.map(c => bilanzNews(c)
+    ? { date: String(c.date), cls: 'bilanz', html: `<a href="silvester.html?${esc(String(c.url).split('?')[1] || '')}">🎆 ${esc(c.text)}<span class="go">▶ Rückblick ansehen</span></a>` }
+    : { date: String(c.date), html: safeUrl(c.url)
+    ? `<a href="${safeUrl(c.url)}" target="_blank" rel="noopener">${newsText(c.text)} ${EXT}</a>` : newsText(c.text) });
   const n = s.dfb_news;
   if (n && safeUrl(n.url)) items.push({ date: String(n.date),
     html: `Deutscher Fechter-Bund: <a href="${safeUrl(n.url)}" target="_blank" rel="noopener">${esc(n.title)} ${EXT}</a>` });
@@ -1101,7 +1130,7 @@ function render(s, changes, hist, career, jb, nat) {
   // Nur die 5 neuesten sichtbar, ältere im aufklappbaren Archiv (ponytail: ganzer Feed im DOM, bei Hunderten Einträgen kürzen)
   // Foto pro News: docs/news-img/<id>.jpg, id aus Datum + Text. Kein Foto → 404, Bild verschwindet still.
   const li = i => { const id = newsId(i);
-    return `<li><time>${dmy(i.date)}</time><span>${i.html}${photoBtn(id)}<img class="nimg" src="news-img/${id}.jpg" alt="" loading="lazy" onerror="this.remove()"></span></li>`; };
+    return `<li${i.cls ? ` class="${i.cls}"` : ''}><time>${dmy(i.date)}</time><span>${i.html}${photoBtn(id)}<img class="nimg" src="news-img/${id}.jpg" alt="" loading="lazy" onerror="this.remove()"></span></li>`; };
   $('#feed').innerHTML = items.slice(0, 5).map(li).join('')
     || '<li><span></span><span class="sub">Noch keine Änderungen.</span></li>';
   $('#feed').insertAdjacentHTML('afterend', items.length > 5

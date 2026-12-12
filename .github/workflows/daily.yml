@@ -31,6 +31,9 @@ jobs:
       - run: node test_termine.js
       - id: u
         run: python update.py
+      - name: Jahresbilanz aktuell halten (nur im Dezember, z. B. Ranglistenplätze)
+        continue-on-error: true   # die Silvesterseite hat jahresbilanz-fallback.json als Rückfall
+        run: '[ "$(TZ=Europe/Berlin date +%m)" != 12 ] || python jahresbilanz.py > /dev/null'
       - name: Daten speichern
         run: |
           set -euo pipefail

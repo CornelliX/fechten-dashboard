@@ -2,10 +2,10 @@ name: Silvester-Bilanz
 
 on:
   schedule:
-    # 31.12., 15:07 UTC = 16:07 Uhr MEZ (die Seite schaltet sich um 16 Uhr frei); zweiter Lauf als Absicherung,
+    # 31.12., 9:07 UTC = 10:07 Uhr MEZ (die Seite schaltet sich um 10 Uhr frei); zweiter Lauf als Absicherung,
     # das Skript benachrichtigt nur einmal (der News-Eintrag ist der Merker).
-    - cron: "7 15 31 12 *"
-    - cron: "37 15 31 12 *"
+    - cron: "7 9 31 12 *"
+    - cron: "37 9 31 12 *"
   workflow_dispatch:            # falls beide Läufe ausfallen: Actions → "Silvester-Bilanz" → Run workflow
 
 permissions:

@@ -167,15 +167,46 @@ def parse_opponents(items, fid):
             bouts.append({"date": e["date"][:10], "win": bool(me.get("isWinner")),
                           "score": f"{me.get('score')}:{other.get('score')}",
                           "event": f"{event_de(e['name'])} {e['location']}" + (" (U20)" if e.get("category") == "J" else "")})
-        if not bouts:
-            continue
-        # gleicher Tag: K.-o.-Gefecht (über 5 Treffer) kam nach der Vorrunde
-        bouts.sort(key=lambda b: (b["date"], any(x.isdigit() and int(x) > 5 for x in b["score"].split(":"))), reverse=True)
-        wins = sum(b["win"] for b in bouts)
-        rows.append({"id": o["id"], "name": " ".join(o["name"].split()), "nat": (o.get("flag") or "").upper(),
-                     "wins": wins, "losses": len(bouts) - wins, "last": bouts[0],
-                     "bouts": bouts})  # alle Gefechte, neueste zuerst (für die Jahresbilanz)
+        if bouts:
+            rows.append(opp_row(o["id"], o["name"], (o.get("flag") or "").upper(), bouts))
+    return sort_opponents(rows)
+
+
+def opp_row(oid, name, nat, bouts):
+    """Zeile der Gefechtsbilanz je Gegnerin; alle Gefechte, neueste zuerst (für die Jahresbilanz)."""
+    # gleicher Tag: K.-o.-Gefecht (über 5 Treffer) kam nach der Vorrunde
+    bouts = sorted(bouts, key=lambda b: (b["date"], any(x.isdigit() and int(x) > 5 for x in b["score"].split(":"))), reverse=True)
+    wins = sum(b["win"] for b in bouts)
+    return {"id": oid, "name": " ".join(name.split()), "nat": nat, "wins": wins, "losses": len(bouts) - wins,
+            "last": bouts[0], "bouts": bouts}
+
+
+def sort_opponents(rows):
     return sorted(rows, key=lambda r: (r["wins"] + r["losses"], r["last"]["date"]), reverse=True)  # häufigste, dann jüngste
+
+
+def opp_key(name):
+    """Gegnerin unabhängig von Schreibweise/Reihenfolge der Namen (wie oppKey in index.html)."""
+    return " ".join(sorted(_fold(name).replace("ß", "ss").replace("-", " ").split()))
+
+
+def merge_latest_bouts(opponents, bouts, old_opponents=()):
+    """Die FIE-Gegnerinnen-Liste (opponents) hinkt den "letzten Gefechten" des Profils (latest-bouts) oft Tage
+    hinterher (Shanghai 11.12.2026: in "Letzte Gefechte", aber nicht in der Gefechtsbilanz). Fehlende Gefechte
+    werden ergänzt und mit "latest": True markiert; sie bleiben im State, bis die FIE sie selbst führt."""
+    rows = {opp_key(o["name"]): dict(o, bouts=list(o["bouts"])) for o in opponents}
+    seen = {(b["date"], k, b["score"]) for k, o in rows.items() for b in o["bouts"]}
+    carried = [dict(b, opponent=o["name"], nat=o.get("nat")) for o in old_opponents for b in o.get("bouts", []) if b.get("latest")]
+    touched = set()
+    for b in list(bouts) + carried:
+        k = opp_key(b["opponent"])
+        if not k or (b["date"], k, b["score"]) in seen:
+            continue
+        seen.add((b["date"], k, b["score"]))
+        o = rows.setdefault(k, {"id": None, "name": b["opponent"], "nat": b.get("nat") or "", "bouts": []})
+        o["bouts"].append({"date": b["date"], "win": bool(b["win"]), "score": b["score"], "event": b["event"], "latest": True})
+        touched.add(k)
+    return sort_opponents([opp_row(o["id"], o["name"], o["nat"], o["bouts"]) if k in touched else o for k, o in rows.items()])
 
 
 def fetch_opponents(cfg):
@@ -593,6 +624,7 @@ def build_state(cfg, manual, old, today, fetchers=None):
     fie_times = manual.get("fie_times", {})  # FIE-Turnier-ID → {"tz": Ortszeitzone, Datum: "HH:MM" Ortszeit}
     fie_pool = manual.get("fie_pool", {})  # FIE-Turnier-ID → Pool-Nummer oder {"nr": 5, "url": "…"} (falls die Automatik nichts findet)
     fie_ella = manual.get("fie_ella", {})  # FIE-Turnier-ID → Link zu Ellas Ergebnisseite (FencingTV-Fechterseite, ID je Turnier neu)
+    fie_next = manual.get("fie_next", {})  # FIE-Turnier-ID → nächstes Gefecht {"date", "time": "HH:MM", "opponent", "nat"} (von Hand)
     fie_tv = manual.get("fie_tv", {})  # FIE-Turnier-ID → FencingTV-Slug oder URL (nur falls die Automatik danebenliegt)
     old_tv = {e.get("key"): e.get("tv") for e in old.get("events", [])}
 
@@ -605,7 +637,8 @@ def build_state(cfg, manual, old, today, fetchers=None):
                        **({"team": fie_team[str(e["fie_id"])]} if fie_team.get(str(e["fie_id"])) else {}),
                        **time_fields(fie_times.get(str(e["fie_id"]))), **({"tv": t} if (t := tv(e)) else {}),
                        **pool_override(fie_pool.get(str(e["fie_id"]))),
-                       **({"ella_url": u} if str(u := fie_ella.get(str(e["fie_id"]), "")).startswith("https://") else {}))
+                       **({"ella_url": u} if str(u := fie_ella.get(str(e["fie_id"]), "")).startswith("https://") else {}),
+                       **({"next_bout": n} if isinstance(n := fie_next.get(str(e["fie_id"])), dict) else {}))
                   for e in fie_events]
     all_events += [dict(m, key=f"m-{m['date']}-{m['name']}", source="Ophardt (manuell)",
                         **time_fields(dict(m["times"], tz=m.get("tz", BERLIN)) if isinstance(m.get("times"), dict) else None))
@@ -632,7 +665,8 @@ def build_state(cfg, manual, old, today, fetchers=None):
         "explain": {"dfb": explain_dfb(dfb_prev, dfb), "fie": explain_fie(fie_prev, fie)},
         "results": sorted(results.values(), key=lambda r: str(r["date"]), reverse=True),
         "bouts": prof["bouts"] if prof else old.get("bouts", []),
-        "opponents": opponents if opponents is not None else old.get("opponents", []),
+        "opponents": merge_latest_bouts(opponents if opponents is not None else old.get("opponents", []),
+                                        prof["bouts"] if prof else old.get("bouts", []), old.get("opponents", [])),
         "dfb_news": dfb_news if dfb_news is not None else old.get("dfb_news"),
         "photo_albums": photo_albums,
         "events": sorted(all_events, key=lambda e: e["date"]),

@@ -1,0 +1,83 @@
+name: Turnier live
+
+# An Ellas Wettkampftagen alle 15 Minuten aktualisieren: ab Startzeit höchstens 9 Stunden, an Einzeltagen nur,
+# bis sie ausgeschieden ist (Regeln in live.py). Sonst endet jeder Lauf nach Sekunden mit "Nichts zu tun".
+#
+# GitHub-Cron ist unzuverlässig (Läufe kommen Stunden zu spät oder fallen aus). Deshalb startet der Cron nur die
+# Kette: Ist ein Live-Fenster offen, wartet ein zweiter Job knapp 15 Minuten und startet den Workflow neu
+# (workflow_dispatch). Cron-Läufe tun nichts, solange die Kette läuft (state.json jünger als 20 Minuten, live.py --cron).
+# Der Aktualisierungs-Job teilt die concurrency-Gruppe mit "Täglich aktualisieren": nie zwei gleichzeitig, keine Push-Konflikte.
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write   # Selbstneustart per workflow_dispatch
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    concurrency: update
+    outputs:
+      next: ${{ steps.next.outputs.live }}
+    env:
+      MAIL_USER: ${{ secrets.MAIL_USER }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - id: g
+        env:
+          CRON: ${{ github.event_name == 'schedule' && '--cron' || '' }}
+        run: python live.py $CRON
+      - id: u
+        if: steps.g.outputs.live == 'true'
+        run: python update.py
+      - id: save
+        name: Daten speichern
+        if: steps.g.outputs.live == 'true'
+        run: |
+          set -euo pipefail
+          git config user.name "fecht-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data
+          git diff --cached --quiet && exit 0
+          git commit -m "Live $(date -u +%F)"
+          git pull --rebase || { git rebase --abort; exit 1; }
+          git push
+          echo "saved=true" >> "$GITHUB_OUTPUT"
+      - name: Mail an alle (Ella-News)
+        if: steps.save.outputs.saved == 'true' && steps.u.outputs.send == 'true' && env.MAIL_USER != ''
+        uses: dawidd6/action-send-mail@4226df7daafa6fc901a43789c49bf7ab309066e7 # v3.11.0
+        with:
+          server_address: ${{ secrets.MAIL_SERVER }}
+          server_port: ${{ secrets.MAIL_PORT }}
+          username: ${{ secrets.MAIL_USER }}
+          password: ${{ secrets.MAIL_PASS }}
+          from: Ellas Fecht-Dashboard <${{ secrets.MAIL_USER }}>
+          to: ${{ secrets.MAIL_TO }}
+          subject: ${{ steps.u.outputs.subject }}
+          body: ${{ steps.u.outputs.body }}
+      - id: next
+        name: Noch live? (mit neuem Stand prüfen)
+        if: steps.g.outputs.live == 'true'
+        run: python live.py
+
+  wait:
+    needs: live
+    if: needs.live.outputs.next == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: In 15 Minuten wieder
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sleep 780
+          gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/live.yml/dispatches" -f ref=main

@@ -71,6 +71,12 @@ Nur Python-Standardbibliothek, nichts zu installieren.
 - FIE-Turniere haben ein Fernseher-Symbol: „FencingTV-Livestream“ (Turnierseite auf fencingtv.com, der FIE-Streamingplattform) und „FencingTV-Login“. Anmeldung nötig; beides öffnet in der Homescreen-App in Safari, damit der Login dort gespeichert bleibt. Zugangsdaten liegen nirgends im Repo. Die Turnierseite findet das Update selbst im FencingTV-Kalender (Ort + Turnierart + Jahr im Slug); liegt es daneben oder vergibt FencingTV ein falsches Jahr, in `manual.json` unter `fie_tv` eintragen (FIE-Turnier-ID → Slug oder URL).
 - „Live-Ergebnisse“ führt zu `live` (national: Fencing Worldwide, FIE: Live-Seite von Ellas Einzel), „Details“ zu `url`.
 
+## Turniertag live (alle 15 Minuten)
+
+An Ellas Wettkampftagen aktualisiert der Workflow `live.yml` („Turnier live“, Regeln in `live.py`) das Dashboard alle 15 Minuten: ab Startzeit (`times`, sonst `start`, sonst 8 Uhr) höchstens 9 Stunden lang, an Team-Tagen nur, wenn Ella im Team gemeldet ist. An Einzeltagen hört er auf, sobald Ella ausgeschieden ist (Platzierung liegt vor, K.-o.-Gefecht verloren oder für Tag 2 nicht qualifiziert); danach gilt wieder der normale Rhythmus. Weil GitHub-Cron unzuverlässig ist, startet der Cron nur eine Kette: Jeder Live-Lauf wartet knapp 15 Minuten und startet den Workflow selbst neu. Automatisch kommen so nur FIE-Daten (Gefechte, Platzierung, Tableau); nationale Ergebnisse bleiben Handarbeit in `manual.json`.
+
+Karte während des Turniers: Überschrift „Aktuelles Turnier“, solange es läuft und Ella gemeldet ist. Darunter „Ella hat das letzte Gefecht gegen … X:X gewonnen/verloren.“ und, falls bekannt, „Nächstes Gefecht um XX Uhr gegen …“ (von Hand: national `next_bout` im Event, FIE `fie_next` in `manual.json`, jeweils `{"date": "JJJJ-MM-TT", "time": "14:30", "opponent": "NAME Vorname", "nat": "ITA"}`). Ist Ella ausgeschieden, zeigt die Karte bis zum Ende des Tages ihre Platzierung („Ella belegt Platz 70 von 237!“ bzw. „Platzierung folgt“), erst am nächsten Tag das nächste Turnier. „Letzte Gefechte“ zählen sofort in der Gefechtsbilanz mit, auch wenn die FIE-Gegnerinnenliste noch hinterherhinkt (`merge_latest_bouts` in `update.py`).
+
 ## Turnier-Tag-Mail
 
 An Wettkampftagen, für die Ella gemeldet ist, kommt ab 9 Uhr (GitHub startet geplante Läufe manchmal stark verspätet, spätestens bis 21 Uhr) eine Mail „Turnier-Tag! Let's go, Ella!“ mit Direktlink (Workflow `turniertag.yml`, Skript `turniertag.py`).

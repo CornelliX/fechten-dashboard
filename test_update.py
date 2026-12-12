@@ -504,4 +504,54 @@ for r in _man.get("results", []):
                for t in _nat["tournaments"]), \
         f"Gefechte fehlen für {r['date']} {r['name']}: Protokoll-PDF einlesen (README, Nach einem nationalen Turnier)"
 
+# 13. Gefechtsbilanz: "Letzte Gefechte" (latest-bouts) erscheinen sofort, auch wenn die FIE-Gegnerinnenliste hinterherhinkt
+from update import merge_latest_bouts
+API = [{"id": 7, "name": "AUDIBERT Alicia", "nat": "FRA", "wins": 1, "losses": 0,
+        "last": {"date": "2026-11-12", "win": True, "score": "5:4", "event": "Weltcup Plovdiv"},
+        "bouts": [{"date": "2026-11-12", "win": True, "score": "5:4", "event": "Weltcup Plovdiv"}]}]
+LATEST = [{"date": "2026-12-11", "event": "Weltcup Shanghai", "win": False, "score": "6:15", "opponent": "TAKEYAMA Yuzuha", "nat": "JPN"},
+          {"date": "2026-12-11", "event": "Weltcup Shanghai", "win": True, "score": "15:11", "opponent": "AUDIBERT  Alicia", "nat": "FRA"},
+          {"date": "2026-11-12", "event": "Weltcup Plovdiv", "win": True, "score": "5:4", "opponent": "AUDIBERT Alicia", "nat": "FRA"}]
+m = merge_latest_bouts(API, LATEST)
+assert sum(len(o["bouts"]) for o in m) == 3, m  # Plovdiv nicht doppelt
+aud = next(o for o in m if o["name"] == "AUDIBERT Alicia")
+assert (aud["wins"], aud["losses"], aud["last"]["score"], aud["id"]) == (2, 0, "15:11", 7)
+tak = next(o for o in m if o["name"] == "TAKEYAMA Yuzuha")
+assert (tak["wins"], tak["losses"], tak["nat"], tak["bouts"][0]["latest"]) == (0, 1, "JPN", True)
+assert sum(len(o["bouts"]) for o in merge_latest_bouts(API, [], m)) == 3  # bleibt, auch wenn latest-bouts weiterrückt
+API2 = API + [{"id": 9, "name": "TAKEYAMA Yuzuha", "nat": "JPN", "wins": 0, "losses": 1, "last": LATEST[0],
+               "bouts": [{"date": "2026-12-11", "win": False, "score": "6:15", "event": "Weltcup Shanghai"}]}]
+assert sum(len(o["bouts"]) for o in merge_latest_bouts(API2, LATEST, m)) == 3  # FIE hat nachgezogen: keine Dopplung
+assert build_state(CFG, MANUAL, {}, TODAY, dict(fake(), profile=lambda c: {"rank": 1, "points": 1, "image": None, "seasons": [], "results": [],
+             "bouts": LATEST[:1]}))["opponents"][0]["name"] == "TAKEYAMA Yuzuha"
+
+# 14. Turniertag live (live.py): alle 15 Minuten ab Startzeit, höchstens 9 Stunden, bis Ella ausgeschieden ist
+from datetime import datetime as _dt
+from live import live_now, ella_out, chain_running, BERLIN
+EV = {"key": "fie-131", "name": "Weltcup Shanghai", "source": "FIE", "date": "2026-12-10", "end": "2026-12-13",
+      "status": "Gemeldet (FIE)", "entered": True, "ella_days": ["2026-12-11", "2026-12-12"], "team_days": ["2026-12-13"],
+      "times": {"2026-12-11": "2026-12-11T02:00", "2026-12-12": "2026-12-12T03:45", "2026-12-13": "2026-12-13T01:00"}}
+at_ = lambda s: _dt.fromisoformat(s).replace(tzinfo=BERLIN)
+st = {"events": [EV], "bouts": [], "results": []}
+assert live_now(st, at_("2026-12-11T01:50"))[0]            # kurz vor dem Start
+assert live_now(st, at_("2026-12-11T10:59"))[0]            # 9 Stunden lang
+assert not live_now(st, at_("2026-12-11T11:01"))[0]
+assert not live_now(st, at_("2026-12-10T12:00"))[0]        # Herren-Tag
+assert not live_now(st, at_("2026-12-13T02:00"))[0]        # Team ohne Ella
+assert live_now({**st, "events": [dict(EV, team_entered=True)]}, at_("2026-12-13T02:00"))[0]
+ko_loss = {"date": "2026-12-11", "win": False, "score": "6:15", "opponent": "X"}
+assert not live_now({**st, "bouts": [ko_loss]}, at_("2026-12-11T06:00"))[0]  # im K.-o. raus → normaler Rhythmus
+assert live_now({**st, "bouts": [dict(ko_loss, score="4:5")]}, at_("2026-12-11T06:00"))[0]  # Vorrunde verloren: weiter
+assert not live_now({**st, "results": [{"date": "2026-12-11", "place": 70}]}, at_("2026-12-12T05:00"))[0]
+assert not live_now({"events": [dict(EV, qualified=False)], "bouts": []}, at_("2026-12-12T05:00"))[0]
+assert live_now({"events": [dict(EV, qualified=True)], "bouts": []}, at_("2026-12-12T05:00"))[0]
+assert not live_now({"events": [dict(EV, status="Keine Meldung bekannt", entered=False)]}, at_("2026-12-11T05:00"))[0]
+NAT = {"name": "Händel-Cup", "date": "2026-12-05", "end": "2026-12-06", "status": "Gemeldet", "days": ["2026-12-06"], "start": "09:00"}
+assert live_now({"events": [NAT]}, at_("2026-12-06T17:59"))[0] and not live_now({"events": [NAT]}, at_("2026-12-06T18:01"))[0]
+assert not live_now({"events": [NAT]}, at_("2026-12-05T10:00"))[0]
+# Cron-Lauf, während die Kette der Selbstneustarts läuft: nichts tun
+assert chain_running({"updated": "2026-12-11T05:00+00:00"}, at_("2026-12-11T06:10"), True)
+assert not chain_running({"updated": "2026-12-11T05:00+00:00"}, at_("2026-12-11T06:30"), True)
+assert not chain_running({"updated": "2026-12-11T05:00+00:00"}, at_("2026-12-11T06:10"), False)
+
 print("ok")

@@ -12,24 +12,24 @@
   ],
   "dfb": {
     "rank": 7,
-    "points": 47.25,
-    "calculated": "2026-12-06",
+    "points": 50.25,
+    "calculated": "2026-12-13",
     "url": "https://fencing.ophardt.online/de/display-ranking/html/ger/senior/f/f/i?id=16",
     "top10": [
       {
         "rank": 1,
         "name": "Carlotta Sophie Morandi",
-        "points": 157
+        "points": 147
       },
       {
         "rank": 2,
-        "name": "Kim Kirschen",
-        "points": 74
+        "name": "Leonie Ebert",
+        "points": 78
       },
       {
         "rank": 3,
-        "name": "Leonie Ebert",
-        "points": 69.25
+        "name": "Kim Kirschen",
+        "points": 74
       },
       {
         "rank": 4,
@@ -38,33 +38,33 @@
       },
       {
         "rank": 5,
-        "name": "Anna Sophie Kothieringer",
-        "points": 59.75
+        "name": "Aliya Dhuique-Hein",
+        "points": 51.25
       },
       {
         "rank": 6,
-        "name": "Aliya Dhuique-Hein",
-        "points": 50.25
+        "name": "Anna Sophie Kothieringer",
+        "points": 50.75
       },
       {
         "rank": 7,
         "name": "Ella Gamke",
-        "points": 47.25
+        "points": 50.25
       },
       {
         "rank": 8,
-        "name": "Anne Kleibrink",
-        "points": 45
+        "name": "Merle Herwig",
+        "points": 43.25
       },
       {
         "rank": 9,
-        "name": "Merle Herwig",
-        "points": 42.25
+        "name": "Veranika Seiffert",
+        "points": 41.75
       },
       {
         "rank": 10,
-        "name": "Veranika Seiffert",
-        "points": 41.75
+        "name": "Celia Hohenadel",
+        "points": 34
       }
     ]
   },
@@ -84,9 +84,21 @@
     },
     "_hinweis": "FIE-Turnier-ID → Startzeiten je Tag in ORTSZEIT plus Zeitzone, z. B. {\"tz\": \"Asia/Shanghai\", \"2026-12-11\": \"09:00\"}. Das Update rechnet in deutsche Zeit um. Nationale Turniere: \"times\" im Event (deutsche Zeit)."
   },
-  "fie_pool": {"_hinweis": "FIE-Turnier-ID → Ellas Pool-Nummer, z. B. 5, oder {\"nr\": 5, \"url\": \"Link zum Pool\"}. Nur nötig, wenn update.py die Nummer nicht selbst von fie.org liest. Nationale Turniere: \"pool\" und \"pool_url\" im Event.", "131": {"nr": 17, "url": "https://fencingtv.com/competitions/shanghai-world-cup-2026/fencers/01a25eea-8cff-7bdf-8cf8-ad9edb2008bc"}},
-  "fie_ella": {"_hinweis": "FIE-Turnier-ID → Link zu Ellas Ergebnisseite (FencingTV-Fechterseite …/competitions/<slug>/fencers/<ID>; die ID ist je Turnier neu). Erscheint während des Turniers als Knopf „Ella“ neben Pools/Tableau. Nationale Turniere: \"ella_url\" im Event.", "131": "https://fencingtv.com/competitions/shanghai-world-cup-2026/fencers/01a25eea-8cff-7bdf-8cf8-ad9edb2008bc"},
-  "fie_tv": {"_hinweis": "FIE-Turnier-ID → FencingTV-Slug oder URL; nur nötig, wenn update.py die Seite nicht selbst findet", "131": "shanghai-world-cup-2026"},
+  "fie_pool": {
+    "_hinweis": "FIE-Turnier-ID → Ellas Pool-Nummer, z. B. 5, oder {\"nr\": 5, \"url\": \"Link zum Pool\"}. Nur nötig, wenn update.py die Nummer nicht selbst von fie.org liest. Nationale Turniere: \"pool\" und \"pool_url\" im Event.",
+    "131": {
+      "nr": 17,
+      "url": "https://fencingtv.com/competitions/shanghai-world-cup-2026/fencers/01a25eea-8cff-7bdf-8cf8-ad9edb2008bc"
+    }
+  },
+  "fie_ella": {
+    "_hinweis": "FIE-Turnier-ID → Link zu Ellas Ergebnisseite (FencingTV-Fechterseite …/competitions/<slug>/fencers/<ID>; die ID ist je Turnier neu). Erscheint während des Turniers als Knopf „Ella“ neben Pools/Tableau. Nationale Turniere: \"ella_url\" im Event.",
+    "131": "https://fencingtv.com/competitions/shanghai-world-cup-2026/fencers/01a25eea-8cff-7bdf-8cf8-ad9edb2008bc"
+  },
+  "fie_tv": {
+    "_hinweis": "FIE-Turnier-ID → FencingTV-Slug oder URL; nur nötig, wenn update.py die Seite nicht selbst findet",
+    "131": "shanghai-world-cup-2026"
+  },
   "fie_team": {
     "_hinweis": "FIE-Turnier-ID → Team, für das Ella im Team-Wettbewerb gemeldet ist (z. B. \"Deutschland\"). Dann zeigt das Dashboard an den Team-Tagen 'Ella startet heute im Team …'."
   },

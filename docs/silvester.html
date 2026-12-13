@@ -99,15 +99,22 @@ a { color: var(--cyan); }
 .st-x { min-width: 44px; min-height: 44px; border: 0; background: none; color: #fff; font-size: 28px; line-height: 1; cursor: pointer; }
 .st-card { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; justify-content: safe center; overflow-y: auto;
   padding: calc(max(10px, env(safe-area-inset-top)) + 70px) 26px calc(max(16px, env(safe-area-inset-bottom)) + 84px); }
-/* Startkarte: Zeichnung füllt oben die ganze Breite, läuft weich in den Hintergrund aus, Text sitzt im Auslauf */
-.st-card.intro { justify-content: flex-end; }
-.st-hero { position: absolute; z-index: -1; left: 0; right: 0; top: calc(max(10px, env(safe-area-inset-top)) + 44px);
-  width: 100%; height: 57%; object-fit: contain; object-position: 50% 0;
-  -webkit-mask-image: linear-gradient(#000 68%, transparent 99%); mask-image: linear-gradient(#000 68%, transparent 99%); }
-.st-card.intro .st-k { text-shadow: 0 1px 12px #0b0820, 0 0 2px #0b0820; }
-.st-card.intro .st-big { font-size: clamp(112px, 34vw, 150px); margin-top: 4px; }
-.st-card.intro .st-line { margin-top: 10px; }
-@media (max-height: 720px) { .st-hero { height: 48%; } .st-card.intro .st-big { font-size: 96px; } .st-card.intro .st-meta { font-size: 13px; margin-top: 6px; } }
+/* Startkarte als Poster: Lichtkegel hinter Ella, Zeichnung läuft unten aus, Text liegt zentriert im Auslauf (optischer Halt) */
+.st-card.intro { justify-content: center; text-align: center; }
+.st-poster { position: relative; display: flex; flex-direction: column; align-items: center; width: 100%; max-width: 440px; margin: 0 auto; }
+.st-poster::before { content: ""; position: absolute; z-index: -1; left: 50%; top: -4%; width: 130%; aspect-ratio: 1; transform: translateX(-50%);
+  background: radial-gradient(closest-side, rgb(255 79 163 / .38), rgb(122 60 255 / .28) 45%, transparent 72%); }
+.st-poster::after { content: ""; position: absolute; z-index: -1; left: 50%; width: 120%; height: 140px; transform: translateX(-50%);
+  top: calc(min(56vh, 520px) - 130px); background: radial-gradient(closest-side, rgb(255 210 90 / .22), transparent 75%); }
+.st-hero { display: block; width: auto; max-width: 100%; height: min(56vh, 520px); object-fit: contain;
+  -webkit-mask-image: linear-gradient(#000 62%, transparent 98%); mask-image: linear-gradient(#000 62%, transparent 98%); }
+.st-poster .st-text { margin-top: clamp(-96px, -11vh, -48px); position: relative; }
+.st-card.intro .st-k { text-shadow: 0 1px 14px #0b0820, 0 0 3px #0b0820; }
+.st-card.intro .st-big { font-size: clamp(110px, 34vw, 168px); margin-top: 2px; text-shadow: 0 8px 30px rgb(11 8 32 / .6); }
+.st-card.intro .st-line, .st-card.intro .st-meta { margin-left: auto; margin-right: auto; }
+.st-card.intro .st-line { margin-top: 8px; }
+@media (max-height: 720px) { .st-hero { height: 47vh; } .st-poster::after { top: calc(47vh - 120px); }
+  .st-card.intro .st-big { font-size: 92px; } .st-card.intro .st-line { font-size: 17px; } .st-card.intro .st-meta { font-size: 13px; margin-top: 6px; } }
 .st-k { font: 700 14px/1.2 Inter, sans-serif; letter-spacing: .2em; text-transform: uppercase; color: var(--a); }
 .st-big { font: italic 800 clamp(96px, 34vw, 190px)/.88 "Barlow Condensed", sans-serif; letter-spacing: -.02em; margin: 10px 0 0;
   overflow-wrap: anywhere; }
@@ -329,10 +336,10 @@ function storyCards(b) {
   const add = (accent, title, html, img) => cards.push({ accent, title, html, img });
 
   // Titelbild je Jahr (docs/img/ella-bilanz-<Jahr>.webp, freigestellt); fehlt es, verschwindet es still
-  add('violet', 'Rückblick', `<img class="st-hero" src="img/ella-bilanz-${year}.webp" alt="Zeichnung: Ella im Fechtanzug mit Maske" onerror="this.remove()">`
-    + R(`<div class="st-k">Ellas Fecht-Jahr</div>`) + R(`<div class="st-big">${year}</div>`, .2)
-    + R(`<div class="st-line">Ein Jahr auf der Planche, Karte für Karte.</div>`, .5)
-    + R(`<div class="st-meta">Tippe rechts für weiter, links für zurück. Gedrückt halten pausiert.</div>`, .8),
+  add('violet', 'Rückblick', `<div class="st-poster"><img class="st-hero" src="img/ella-bilanz-${year}.webp" alt="Zeichnung: Ella im Fechtanzug mit Maske" onerror="this.remove()">
+    <div class="st-text">` + R(`<div class="st-k">Ellas Fecht-Jahr</div>`, .2) + R(`<div class="st-big">${year}</div>`, .35)
+    + R(`<div class="st-line">Ein Jahr auf der Planche, Karte für Karte.</div>`, .6)
+    + R(`<div class="st-meta">Tippe rechts für weiter, links für zurück. Gedrückt halten pausiert.</div>`, .9) + `</div></div>`,
     { k: 'Ellas Fecht-Jahr', big: String(year), lines: ['Der Rückblick'], hero: `img/ella-bilanz-${year}.webp` });
   cards[0].cls = 'intro';
 
@@ -503,23 +510,29 @@ async function shareImage(c) {
   g = x.createRadialGradient(W * .85, 0, 0, W * .85, 0, W * 1.1); g.addColorStop(0, c1); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
   x.fillStyle = 'rgba(255,255,255,.5)'; for (let i = 0; i < 70; i++) { x.beginPath(); x.arc((i * 397) % W, (i * 233) % (H * .6), (i % 3) + 1, 0, 7); x.fill(); }
   const fit = (t, font, max, size) => { let s = size; do { x.font = font.replace('#', s); s -= 4; } while (x.measureText(t).width > max && s > 40); return s + 4; };
+  let X = 90;  // linker Rand bzw. Mitte bei der Startkarte (zentriert)
   const wrap = (t, y, font, lh, color) => { x.font = font; x.fillStyle = color; const words = String(t).split(' '); let l = '';
-    for (const w of words) { if (x.measureText(l + w).width > W - 180 && l) { x.fillText(l.trim(), 90, y); y += lh; l = ''; } l += w + ' '; }
-    x.fillText(l.trim(), 90, y); return y + lh; };
+    for (const w of words) { if (x.measureText(l + w).width > W - 180 && l) { x.fillText(l.trim(), X, y); y += lh; l = ''; } l += w + ' '; }
+    x.fillText(l.trim(), X, y); return y + lh; };
   x.textBaseline = 'alphabetic';
   x.font = '700 34px Inter'; x.fillStyle = 'rgba(255,255,255,.8)'; x.fillText(`ELLAS FECHT-JAHR ${year}`.split('').join(String.fromCharCode(8202)), 90, 170);
   let y = 620;
   if (im.hero) {
     const img = await new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = im.hero; });
     if (img) {
+      // Lichtkegel hinter Ella, Bodenlicht am Auslauf, Text zentriert darauf
+      let g2 = x.createRadialGradient(W / 2, 640, 0, W / 2, 640, 640);
+      g2.addColorStop(0, 'rgba(255,79,163,.38)'); g2.addColorStop(.45, 'rgba(122,60,255,.28)'); g2.addColorStop(1, 'rgba(0,0,0,0)');
+      x.fillStyle = g2; x.fillRect(0, 0, W, H);
       const w = 860, h = img.height * w / img.width, tmp = document.createElement('canvas'); tmp.width = w; tmp.height = h;
       const t = tmp.getContext('2d'); t.drawImage(img, 0, 0, w, h);
       t.globalCompositeOperation = 'destination-in'; const f = t.createLinearGradient(0, 0, 0, h);
       f.addColorStop(.68, '#000'); f.addColorStop(.99, 'rgba(0,0,0,0)'); t.fillStyle = f; t.fillRect(0, 0, w, h);
-      x.drawImage(tmp, (W - w) / 2, 200); y = 1250;
+      x.drawImage(tmp, (W - w) / 2, 200); y = 1210;
+      x.textAlign = 'center'; X = W / 2;
     }
   }
-  x.font = '700 40px Inter'; x.fillStyle = acc; x.fillText(im.k.toUpperCase(), 90, y); y += 40;
+  x.font = '700 40px Inter'; x.fillStyle = acc; x.fillText(im.k.toUpperCase(), X, y); y += 40;
   if (im.sum) {
     im.sum.forEach(([v, l], i) => { const cx = 90 + (i % 2) * 460, cy = y + 40 + Math.floor(i / 2) * 250;
       x.fillStyle = 'rgba(255,255,255,.1)'; x.beginPath(); x.roundRect(cx, cy, 440, 220, 36); x.fill();
@@ -530,11 +543,12 @@ async function shareImage(c) {
     wrap(`Prost auf ${year + 1}!`, y + 40, '500 44px Inter', 60, 'rgba(255,255,255,.85)');
   } else {
     const s = fit(im.big, 'italic 800 #px "Barlow Condensed"', W - 180, 380);
-    x.fillStyle = '#fff'; x.fillText(im.big, 84, y + s * .82); y += s * .82 + 40;
+    x.fillStyle = '#fff'; x.fillText(im.big, X === 90 ? 84 : X, y + s * .82); y += s * .82 + 40;
     if (im.unit) { x.font = '800 90px "Barlow Condensed"'; x.fillText(im.unit, 90, y + 70); y += 120; }
     y += 30;
     for (const l of im.lines.filter(Boolean)) y = wrap(l, y + 20, '500 48px Inter', 64, 'rgba(255,255,255,.9)') + 10;
   }
+  x.textAlign = 'left';
   x.fillStyle = acc; x.fillRect(90, H - 190, 120, 8);
   x.font = '700 34px Inter'; x.fillStyle = 'rgba(255,255,255,.75)'; x.fillText('🤺 Damen-Florett', 90, H - 120);
   const blob = await new Promise(r => cv.toBlob(r, 'image/png'));

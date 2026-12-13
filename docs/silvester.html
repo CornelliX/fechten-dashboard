@@ -99,6 +99,11 @@ a { color: var(--cyan); }
 .st-x { min-width: 44px; min-height: 44px; border: 0; background: none; color: #fff; font-size: 28px; line-height: 1; cursor: pointer; }
 .st-card { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; justify-content: safe center; overflow-y: auto;
   padding: calc(max(10px, env(safe-area-inset-top)) + 70px) 26px calc(max(16px, env(safe-area-inset-bottom)) + 84px); }
+.st-hero { display: block; width: auto; max-width: 100%; height: min(46vh, 460px); object-fit: contain; margin: -24px auto 0;
+  -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
+.st-hero + .rise .st-k { margin-top: -6px; }
+.st-hero ~ .rise .st-big { font-size: clamp(80px, 26vw, 150px); }
+@media (max-height: 720px) { .st-hero { height: 33vh; } .st-hero ~ .rise .st-big { font-size: 74px; } }
 .st-k { font: 700 14px/1.2 Inter, sans-serif; letter-spacing: .2em; text-transform: uppercase; color: var(--a); }
 .st-big { font: italic 800 clamp(96px, 34vw, 190px)/.88 "Barlow Condensed", sans-serif; letter-spacing: -.02em; margin: 10px 0 0;
   overflow-wrap: anywhere; }
@@ -319,10 +324,12 @@ function storyCards(b) {
   const cards = [];
   const add = (accent, title, html, img) => cards.push({ accent, title, html, img });
 
-  add('violet', 'Rückblick', R(`<div class="st-k">Ellas Fecht-Jahr</div>`) + R(`<div class="st-big">${year}</div>`, .2)
+  // Titelbild je Jahr (docs/img/ella-bilanz-<Jahr>.webp, freigestellt); fehlt es, verschwindet es still
+  add('violet', 'Rückblick', `<img class="st-hero rise" src="img/ella-bilanz-${year}.webp" alt="Zeichnung: Ella im Fechtanzug mit Maske" onerror="this.remove()">`
+    + R(`<div class="st-k">Ellas Fecht-Jahr</div>`) + R(`<div class="st-big">${year}</div>`, .2)
     + R(`<div class="st-line">Ein Jahr auf der Planche, Karte für Karte.</div>`, .5)
     + R(`<div class="st-meta">Tippe rechts für weiter, links für zurück. Gedrückt halten pausiert.</div>`, .8),
-    { k: 'Ellas Fecht-Jahr', big: String(year), lines: ['Der Rückblick'] });
+    { k: 'Ellas Fecht-Jahr', big: String(year), lines: ['Der Rückblick'], hero: `img/ella-bilanz-${year}.webp` });
 
   if (s.trips.length) {
     const far = s.farthest;
@@ -496,6 +503,16 @@ async function shareImage(c) {
   x.textBaseline = 'alphabetic';
   x.font = '700 34px Inter'; x.fillStyle = 'rgba(255,255,255,.8)'; x.fillText(`ELLAS FECHT-JAHR ${year}`.split('').join(String.fromCharCode(8202)), 90, 170);
   let y = 620;
+  if (im.hero) {
+    const img = await new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = im.hero; });
+    if (img) {
+      const h = 880, w = img.width * h / img.height, tmp = document.createElement('canvas'); tmp.width = w; tmp.height = h;
+      const t = tmp.getContext('2d'); t.drawImage(img, 0, 0, w, h);
+      t.globalCompositeOperation = 'destination-in'; const f = t.createLinearGradient(0, 0, 0, h);
+      f.addColorStop(.7, '#000'); f.addColorStop(1, 'rgba(0,0,0,0)'); t.fillStyle = f; t.fillRect(0, 0, w, h);
+      x.drawImage(tmp, (W - w) / 2, 220); y = 1160;
+    }
+  }
   x.font = '700 40px Inter'; x.fillStyle = acc; x.fillText(im.k.toUpperCase(), 90, y); y += 40;
   if (im.sum) {
     im.sum.forEach(([v, l], i) => { const cx = 90 + (i % 2) * 460, cy = y + 40 + Math.floor(i / 2) * 250;

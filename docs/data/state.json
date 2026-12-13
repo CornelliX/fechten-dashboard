@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T22:48+00:00",
+ "updated": "2026-12-13T06:05+00:00",
  "name": "Ella Gamke",
  "fie_id": 60886,
  "errors": [],
@@ -3312,75 +3312,6 @@
     "2026-12-12": "Herren-Einzel, Damen-Einzel",
     "2026-12-13": "Herren-Team, Damen-Team"
    },
-   "qualified": false,
-   "pool_url": "https://fencingtv.com/competitions/shanghai-world-cup-2026/fencers/01a25eea-8cff-7bdf-8cf8-ad9edb2008bc",
-   "pool": 17,
-   "live_bouts": [
-    {
-     "date": "2026-12-11",
-     "win": false,
-     "score": "6:15",
-     "opponent": "TAKEYAMA Yuzuha",
-     "nat": "JPN",
-     "phase": "64er-K.-o."
-    },
-    {
-     "date": "2026-12-11",
-     "win": true,
-     "score": "15:11",
-     "opponent": "ANDREYENKA Hanna",
-     "nat": "BLR",
-     "phase": "128er-K.-o."
-    },
-    {
-     "date": "2026-12-11",
-     "win": true,
-     "score": "4:2",
-     "opponent": "ILYOSOVA Umida",
-     "nat": "UZB",
-     "phase": "Vorrunde"
-    },
-    {
-     "date": "2026-12-11",
-     "win": true,
-     "score": "5:4",
-     "opponent": "CONWAY Josephina",
-     "nat": "USA",
-     "phase": "Vorrunde"
-    },
-    {
-     "date": "2026-12-11",
-     "win": true,
-     "score": "5:3",
-     "opponent": "HAN Xiaoxuan",
-     "nat": "CHN",
-     "phase": "Vorrunde"
-    },
-    {
-     "date": "2026-12-11",
-     "win": true,
-     "score": "5:1",
-     "opponent": "LAM Xin Ying",
-     "nat": "SGP",
-     "phase": "Vorrunde"
-    },
-    {
-     "date": "2026-12-11",
-     "win": false,
-     "score": "4:5",
-     "opponent": "CALISSI Olga Rachele",
-     "nat": "CAM",
-     "phase": "Vorrunde"
-    },
-    {
-     "date": "2026-12-11",
-     "win": true,
-     "score": "5:3",
-     "opponent": "KUS Natasza",
-     "nat": "POL",
-     "phase": "Vorrunde"
-    }
-   ],
    "team_entered": false,
    "status": "Gemeldet (FIE)",
    "times": {
@@ -3396,6 +3327,8 @@
     "2026-12-13": "08:00"
    },
    "tv": "https://fencingtv.com/competitions/shanghai-world-cup-2026",
+   "pool": 17,
+   "pool_url": "https://fencingtv.com/competitions/shanghai-world-cup-2026/fencers/01a25eea-8cff-7bdf-8cf8-ad9edb2008bc",
    "ella_url": "https://fencingtv.com/competitions/shanghai-world-cup-2026/fencers/01a25eea-8cff-7bdf-8cf8-ad9edb2008bc"
   },
   {

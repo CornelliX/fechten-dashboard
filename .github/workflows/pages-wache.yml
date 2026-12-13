@@ -1,0 +1,35 @@
+name: Pages-Wache
+
+# GitHub Pages bricht Veröffentlichungen gelegentlich ab („Deployment failed, try again later“, 13.12.2026).
+# Dann liefert die Seite halbe oder leere Dateien aus, bis die nächste Veröffentlichung klappt.
+# Diese Wache stößt eine fehlgeschlagene Veröffentlichung bis zu dreimal neu an.
+on:
+  workflow_run:
+    workflows: ["pages build and deployment"]
+    types: [completed]
+  schedule:
+    - cron: "23 * * * *"   # Rückfallebene, falls workflow_run für den Pages-Lauf nicht auslöst
+  workflow_dispatch:
+
+permissions:
+  actions: write
+
+jobs:
+  wache:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Letzte Pages-Veröffentlichung prüfen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          R: ${{ github.repository }}
+        run: |
+          run=$(gh api "repos/$R/actions/runs?per_page=30" \
+            --jq '[.workflow_runs[] | select(.name == "pages build and deployment")][0] | "\(.id) \(.status) \(.conclusion) \(.run_attempt)"')
+          echo "Letzter Pages-Lauf: $run"
+          read -r id status conclusion attempt <<< "$run"
+          if [ "$status" = "completed" ] && [ "$conclusion" = "failure" ] && [ "$attempt" -lt 4 ]; then
+            echo "Fehlgeschlagen, Versuch $attempt → neu anstoßen"
+            gh api -X POST "repos/$R/actions/runs/$id/rerun-failed-jobs"
+          else
+            echo "Alles in Ordnung (oder schon dreimal neu versucht)."
+          fi

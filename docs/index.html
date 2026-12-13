@@ -59,8 +59,8 @@ ul.feed { list-style: none; margin: 0; padding: 0; }
     linear-gradient(120deg, #2a0f4f, #0b0820); box-shadow: 0 6px 22px rgb(255 79 163 / .3); }
 .feed li.bilanz + li { border-top: 0; }
 .feed li.bilanz time { color: #ffd25a; font-weight: 700; }
-.feed li.bilanz a { color: #fff; text-decoration: none; font-weight: 700; display: block; }
-.feed li.bilanz .go { display: inline-block; margin-top: 8px; padding: 6px 14px; min-height: 32px; border-radius: 999px;
+.feed li.bilanz a { color: #fff; text-decoration: none; font-weight: 700; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.feed li.bilanz .go { display: inline-block; margin-left: auto; padding: 6px 14px; min-height: 32px; border-radius: 999px;
   background: #ffd25a; color: #0b0820; font-size: 14px; font-weight: 700; }
 .feed li.bilanz a:focus-visible { outline: 3px solid #3ce3ff; outline-offset: 3px; border-radius: 8px; }
 table { width: 100%; border-collapse: collapse; font-size: 15px; }
@@ -1156,7 +1156,7 @@ function render(s, changes, hist, career, jb, nat) {
   // Nur die 5 neuesten sichtbar, ältere im aufklappbaren Archiv (ponytail: ganzer Feed im DOM, bei Hunderten Einträgen kürzen)
   // Foto pro News: docs/news-img/<id>.jpg, id aus Datum + Text. Kein Foto → 404, Bild verschwindet still.
   const li = i => { const id = newsId(i);
-    return `<li${i.cls ? ` class="${i.cls}"` : ''}><time>${dmy(i.date)}</time><span>${i.html}${photoBtn(id)}<img class="nimg" src="news-img/${id}.jpg" alt="" loading="lazy" onerror="this.remove()"></span></li>`; };
+    return `<li${i.cls ? ` class="${i.cls}"` : ''}><time>${dmy(i.date)}</time><span>${i.html}${i.cls === 'bilanz' ? '' : photoBtn(id)}<img class="nimg" src="news-img/${id}.jpg" alt="" loading="lazy" onerror="this.remove()"></span></li>`; };
   $('#feed').innerHTML = items.slice(0, 5).map(li).join('')
     || '<li><span></span><span class="sub">Noch keine Änderungen.</span></li>';
   $('#feed').insertAdjacentHTML('afterend', items.length > 5

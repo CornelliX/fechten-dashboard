@@ -393,15 +393,41 @@ function bilanzAutostart(jb) {
   return true;
 }
 
-Promise.all([
-  fetch('data/state.json', nocache).then(r => r.json()),
-  fetch('data/changes.json', nocache).then(r => r.json()),
-  fetch('data/history.csv', nocache).then(r => r.text()),
-  fetch('data/laufbahn.json', nocache).then(r => r.ok ? r.json() : null).catch(() => null),
-  fetch('data/jahresbilanz.json', nocache).then(r => r.ok ? r.json() : {}).catch(() => ({})),
-  fetch('data/gefechte_national.json', nocache).then(r => r.ok ? r.json() : null).catch(() => null),
-]).then(([s, changes, csv, career, jb, nat]) => bilanzAutostart(jb) || render(s, changes, parseCsv(csv), career, jb, nat))
-  .catch(e => { $('#meta').textContent = 'Daten konnten nicht geladen werden: ' + e.message; });
+// Daten laden. Bricht bei GitHub Pages eine Veröffentlichung ab, kommen kurzzeitig leere oder halbe Dateien an
+// (13.12.2026: Safari „The string did not match the expected pattern“). Dann klar melden und selbst neu versuchen.
+const getText = async u => {
+  const r = await fetch(u, nocache);
+  if (!r.ok) throw new Error(`${u}: HTTP ${r.status}`);
+  return r.text();
+};
+const getJson = async u => { const t = await getText(u);
+  try { return JSON.parse(t); } catch { throw new Error(`${u}: unvollständig (${t.length} Zeichen)`); } };
+const optJson = (u, leer) => getJson(u).catch(() => leer);
+function ladeDaten(versuch = 1) {
+  const v = versuch > 1 ? `?v=${Date.now()}` : '';  // ab dem 2. Versuch an jedem Cache vorbei
+  Promise.all([
+    getJson('data/state.json' + v),
+    getJson('data/changes.json' + v),
+    getText('data/history.csv' + v),
+    optJson('data/laufbahn.json' + v, null),
+    optJson('data/jahresbilanz.json' + v, {}),
+    optJson('data/gefechte_national.json' + v, null),
+  ]).then(([s, changes, csv, career, jb, nat]) => {
+    try { bilanzAutostart(jb) || render(s, changes, parseCsv(csv), career, jb, nat); }
+    catch (e) { console.error(e); $('#meta').textContent = 'Fehler beim Anzeigen: ' + e.message; }  // kein Neuversuch, sonst doppelte Inhalte
+  }, e => {
+      console.error(e);
+      const meta = $('#meta');
+      if (versuch < 4) {
+        const sek = 15 * versuch;
+        meta.textContent = `Daten konnten gerade nicht geladen werden (GitHub aktualisiert die Seite vermutlich). Neuer Versuch in ${sek} Sekunden …`;
+        setTimeout(() => ladeDaten(versuch + 1), sek * 1000);
+      } else {
+        meta.textContent = `Daten konnten nicht geladen werden. Bitte in ein paar Minuten neu laden. (${e.message})`;
+      }
+    });
+}
+ladeDaten();
 
 // News-Fotos hochladen: nur auf Geräten mit hinterlegtem GitHub-Token (einmalig über ?upload). Das Foto wird
 // verkleinert und per GitHub-API nach docs/news-img/ committet; GitHub Pages zeigt es allen nach ca. 1 Minute.

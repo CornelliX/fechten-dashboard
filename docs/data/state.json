@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-14T05:54+00:00",
+ "updated": "2026-12-14T12:06+00:00",
  "name": "Ella Gamke",
  "fie_id": 60886,
  "errors": [],
  "fie": {
   "season": 2027,
-  "rank": 312,
-  "points": 1.125,
+  "rank": 270,
+  "points": 2.125,
   "image": "https://static.fie.org/uploads/39/195809-Athlete_Gamke.jpg",
   "seasons": [
    {
@@ -27,34 +27,28 @@
   ],
   "top_ger": [
    {
-    "rank": 30,
+    "rank": 31,
     "name": "EBERT Leonie",
     "points": 55.0,
     "id": 33746
    },
    {
-    "rank": 38,
+    "rank": 39,
     "name": "MORANDI Carlotta",
-    "points": 48.0,
+    "points": 46.0,
     "id": 48580
    },
    {
-    "rank": 70,
-    "name": "KLEIBRINK Anne",
-    "points": 22.0,
-    "id": 17481
-   },
-   {
-    "rank": 83,
+    "rank": 82,
     "name": "KIRSCHEN Kim",
     "points": 18.75,
     "id": 28461
    },
    {
-    "rank": 165,
-    "name": "KOTHIERINGER Anna Sophie",
-    "points": 6.5,
-    "id": 47434
+    "rank": 85,
+    "name": "KLEIBRINK Anne",
+    "points": 18.0,
+    "id": 17481
    },
    {
     "rank": 186,
@@ -63,40 +57,46 @@
     "id": 51657
    },
    {
-    "rank": 223,
+    "rank": 191,
+    "name": "KOTHIERINGER Anna Sophie",
+    "points": 5.5,
+    "id": 47434
+   },
+   {
+    "rank": 215,
     "name": "SEIFFERT Veranika",
-    "points": 3.75,
+    "points": 4.0,
     "id": 58205
    },
    {
-    "rank": 309,
-    "name": "DHUIQUE-HEIN Aliya",
-    "points": 1.25,
-    "id": 42363
-   },
-   {
-    "rank": 310,
-    "name": "HERWIG Merle",
-    "points": 1.25,
-    "id": 58333
-   },
-   {
-    "rank": 312,
+    "rank": 270,
     "name": "GAMKE Ella",
-    "points": 1.125,
+    "points": 2.125,
     "id": 60886
    },
    {
-    "rank": 338,
-    "name": "HERWIG Finja",
-    "points": 1.0,
-    "id": 58334
+    "rank": 308,
+    "name": "DHUIQUE-HEIN Aliya",
+    "points": 1.5,
+    "id": 42363
    },
    {
-    "rank": 341,
-    "name": "KIRSCH Anne",
-    "points": 0.875,
-    "id": 36454
+    "rank": 314,
+    "name": "HERWIG Merle",
+    "points": 1.5,
+    "id": 58333
+   },
+   {
+    "rank": 318,
+    "name": "TROPMANN Anastasia",
+    "points": 1.25,
+    "id": 58375
+   },
+   {
+    "rank": 321,
+    "name": "HERWIG Finja",
+    "points": 1.25,
+    "id": 58334
    }
   ],
   "breakdown": [
@@ -116,6 +116,12 @@
     "key": "127_2027",
     "label": "Weltcup Plovdiv 2026",
     "points": 0.25,
+    "counted": true
+   },
+   {
+    "key": "118_2027",
+    "label": "Weltcup Shanghai 2026",
+    "points": 1.0,
     "counted": true
    }
   ],
@@ -239,11 +245,29 @@
   ]
  },
  "fie_prev": {
-  "rank": 341,
-  "points": 0.625,
-  "breakdown": null,
-  "date": "2026-07-31",
-  "label": "Saisonabschluss 2025/26"
+  "rank": 312,
+  "points": 1.125,
+  "breakdown": [
+   {
+    "key": "458_2026",
+    "label": "Grand Prix Turin 2026",
+    "points": 0.375,
+    "counted": true
+   },
+   {
+    "key": "397_2027",
+    "label": "Satellite Amsterdam 2026",
+    "points": 0.5,
+    "counted": true
+   },
+   {
+    "key": "127_2027",
+    "label": "Weltcup Plovdiv 2026",
+    "points": 0.25,
+    "counted": true
+   }
+  ],
+  "date": "2026-12-14"
  },
  "explain": {
   "dfb": [
@@ -254,12 +278,14 @@
    "Aktueller Stand: berechnet am 13.12.2026 (Ophardt)."
   ],
   "fie": [
-   "Seit Saisonabschluss 2025/26:",
-   "Platz 341 → 312, 0,625 → 1,125 Punkte (+0,5).",
+   "Seit dem 14.12.2026:",
+   "Platz 312 → 270, 1,125 → 2,125 Punkte (+1).",
+   "– Neu gewertet: Weltcup Shanghai 2026 (+1)",
    "Aktuell gewertet:",
    "– Grand Prix Turin 2026: 0,375",
    "– Satellite Amsterdam 2026: 0,5",
    "– Weltcup Plovdiv 2026: 0,25",
+   "– Weltcup Shanghai 2026: 1",
    "So rechnet die FIE-Weltrangliste: Gewertet werden die Ergebnisse der letzten zwölf Monate. Die Punkte eines Turniers fallen weg, sobald es im neuen Jahr wieder ausgetragen wird. Es zählt nur eine begrenzte Zahl bester Ergebnisse, der Rest wird gestrichen."
   ]
  },
@@ -274,7 +300,7 @@
    "competition_id": 118,
    "category": "S",
    "source": "FIE",
-   "points": null,
+   "points": 1.0,
    "field": 237,
    "photos": "Weltcup Shanghai Florett"
   },
@@ -3287,52 +3313,6 @@
    },
    "key": "m-2026-12-05-21. Händel-Cup (DFB-Qualifikation)",
    "source": "Ophardt (manuell)"
-  },
-  {
-   "key": "fie-131",
-   "fie_id": 131,
-   "date": "2026-12-10",
-   "end": "2026-12-13",
-   "name": "Weltcup Shanghai",
-   "city": "Shanghai",
-   "country": "CHN",
-   "type": "World Cup",
-   "entered": true,
-   "url": "https://fie.org/tournaments/2027/131",
-   "source": "FIE",
-   "ella_days": [
-    "2026-12-11",
-    "2026-12-12"
-   ],
-   "live": "https://fie.org/tournaments/2027/131/event/118",
-   "team_days": [
-    "2026-12-13"
-   ],
-   "team_url": "https://fie.org/tournaments/2027/131/event/755",
-   "program": {
-    "2026-12-10": "Herren-Einzel",
-    "2026-12-11": "Herren-Einzel, Damen-Einzel",
-    "2026-12-12": "Herren-Einzel, Damen-Einzel",
-    "2026-12-13": "Herren-Team, Damen-Team"
-   },
-   "team_entered": false,
-   "status": "Gemeldet (FIE)",
-   "times": {
-    "2026-12-10": "2026-12-10T02:00",
-    "2026-12-11": "2026-12-11T02:00",
-    "2026-12-12": "2026-12-12T03:45",
-    "2026-12-13": "2026-12-13T01:00"
-   },
-   "times_local": {
-    "2026-12-10": "09:00",
-    "2026-12-11": "09:00",
-    "2026-12-12": "10:45",
-    "2026-12-13": "08:00"
-   },
-   "tv": "https://fencingtv.com/competitions/shanghai-world-cup-2026",
-   "pool": 17,
-   "pool_url": "https://fencingtv.com/competitions/shanghai-world-cup-2026/fencers/01a25eea-8cff-7bdf-8cf8-ad9edb2008bc",
-   "ella_url": "https://fencingtv.com/competitions/shanghai-world-cup-2026/fencers/01a25eea-8cff-7bdf-8cf8-ad9edb2008bc"
   },
   {
    "key": "fie-171",

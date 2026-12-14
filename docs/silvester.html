@@ -109,7 +109,9 @@ a { color: var(--cyan); }
 .st-hero { display: block; width: auto; max-width: 100%; height: min(56vh, 520px); object-fit: contain;
   -webkit-mask-image: linear-gradient(#000 62%, transparent 98%); mask-image: linear-gradient(#000 62%, transparent 98%); }
 .st-poster .st-text { margin-top: clamp(-96px, -11vh, -48px); position: relative; }
-.st-card.intro .st-k { text-shadow: 0 1px 14px #0b0820, 0 0 3px #0b0820; }
+.st-card.intro .st-k { display: inline-block; padding: 7px 14px; border-radius: 999px; color: #0b0820; font-weight: 800;
+  background: linear-gradient(90deg, #ffd25a, #ff8cc6); box-shadow: 0 6px 22px rgb(11 8 32 / .55), 0 0 0 1px rgb(255 255 255 / .25) inset;
+  transform: rotate(-2deg); }
 .st-card.intro .st-big { font-size: clamp(110px, 34vw, 168px); margin-top: 2px; text-shadow: 0 8px 30px rgb(11 8 32 / .6); }
 .st-card.intro .st-line, .st-card.intro .st-meta { margin-left: auto; margin-right: auto; }
 .st-card.intro .st-line { margin-top: 8px; }
@@ -532,7 +534,12 @@ async function shareImage(c) {
       x.textAlign = 'center'; X = W / 2;
     }
   }
-  x.font = '700 40px Inter'; x.fillStyle = acc; x.fillText(im.k.toUpperCase(), X, y); y += 40;
+  if (X !== 90) {  // Startkarte: Kicker als goldene Pille wie auf der Seite
+    x.font = '800 38px Inter'; const kw = x.measureText(im.k.toUpperCase()).width + 60, kh = 66;
+    const pg = x.createLinearGradient(W / 2 - kw / 2, 0, W / 2 + kw / 2, 0); pg.addColorStop(0, '#ffd25a'); pg.addColorStop(1, '#ff8cc6');
+    x.save(); x.translate(W / 2, y - 12); x.rotate(-.035); x.fillStyle = pg; x.beginPath(); x.roundRect(-kw / 2, -kh / 2, kw, kh, 33); x.fill();
+    x.fillStyle = '#0b0820'; x.textBaseline = 'middle'; x.fillText(im.k.toUpperCase(), 0, 2); x.restore(); x.textBaseline = 'alphabetic'; y += 50;
+  } else { x.font = '700 40px Inter'; x.fillStyle = acc; x.fillText(im.k.toUpperCase(), X, y); y += 40; }
   if (im.sum) {
     im.sum.forEach(([v, l], i) => { const cx = 90 + (i % 2) * 460, cy = y + 40 + Math.floor(i / 2) * 250;
       x.fillStyle = 'rgba(255,255,255,.1)'; x.beginPath(); x.roundRect(cx, cy, 440, 220, 36); x.fill();

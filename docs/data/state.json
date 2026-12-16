@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T00:33+00:00",
+ "updated": "2026-12-16T07:28+00:00",
  "name": "Ella Gamke",
  "fie_id": 60886,
  "errors": [],
@@ -3460,11 +3460,11 @@
   {
    "key": "fie-165",
    "fie_id": 165,
-   "date": "2027-05-29",
-   "end": "2027-06-09",
-   "name": "EM 2027",
-   "city": "TBD",
-   "country": "FIE",
+   "date": "2027-06-17",
+   "end": "2027-06-22",
+   "name": "EM Istanbul",
+   "city": "Istanbul",
+   "country": "TUR",
    "type": "Zone Championships",
    "entered": false,
    "url": "https://fie.org/tournaments/2027/165",

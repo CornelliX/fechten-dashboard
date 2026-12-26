@@ -453,12 +453,11 @@ function storyCards(b) {
     <ellipse class="eye-l" cx="34" cy="40" rx="6.5" ry="9" fill="#0b0820"/><ellipse cx="66" cy="40" rx="6.5" ry="9" fill="#0b0820"/>
     <path d="M27 60 Q50 84 73 60" fill="none" stroke="#0b0820" stroke-width="6" stroke-linecap="round"/>
     <circle cx="24" cy="58" r="6" fill="#ff8cc6" opacity=".7"/><circle cx="76" cy="58" r="6" fill="#ff8cc6" opacity=".7"/></svg>`;
-  add('cyan', 'Blaue Flecken', R(`<div class="st-k">Und zum Schluss</div>`)
-    + R(`<div class="st-line" style="margin-top:6px">Blaue Flecken aus Training und Turnieren:</div>`, .2)
+  add('cyan', 'Blaue Flecken', R(`<div class="st-k" style="font-size:20px">Blaue Flecken</div>`)
     + `<div class="st-big st-67" aria-label="6767">${[['6', .7], ['7', .95], ['6', 1.6], ['7', 1.85]]
         .map(([d, t]) => `<span class="fl" style="--d:${t}s">${d}</span>`).join('')}${SMILEY}</div>`
-    + R(`<div class="st-meta">Gezählt von der Familie. Ganz grob geschätzt.</div>`, 2.6),
-    { k: 'Und zum Schluss', big: '6767', lines: ['Blaue Flecken aus Training und Turnieren 😉'], smiley: true });
+    + R(`<div class="st-meta">Grobe Schätzung</div>`, 2.6),
+    { k: 'Blaue Flecken', big: '6767', lines: ['Grobe Schätzung'], smiley: true });
   return cards;
 }
 

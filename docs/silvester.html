@@ -78,7 +78,7 @@ a { color: var(--cyan); }
 .count-down { text-align: center; margin-top: 40px; }
 .clock { display: flex; justify-content: center; gap: 10px; margin-top: 16px; }
 .clock div { min-width: 72px; padding: 12px 8px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); }
-.clock b { display: block; font: 800 44px/1 "Barlow Condensed", sans-serif; color: var(--gold); font-variant-numeric: tabular-nums; }
+.clock b { display: block; font: 800 44px/1 "Barlow Condensed", sans-serif; color: var(--gold); }
 .clock span { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; }
 
 
@@ -126,6 +126,17 @@ a { color: var(--cyan); }
 .st-meta { color: rgb(255 255 255 / .78); font-size: 16px; margin-top: 10px; max-width: 34ch; }
 .st-line b, .st-meta b { color: var(--a); }
 .st-flags { font-size: 34px; letter-spacing: 6px; margin-top: 12px; }
+.st-flags-s { font-size: 20px; letter-spacing: 2px; white-space: nowrap; }
+.st-map { width: 100%; margin: 14px 0 4px; overflow: visible; }
+.st-map .land { stroke: rgb(255 255 255 / .2); stroke-width: .62; stroke-linecap: round; fill: none; }
+.st-map .ln { fill: none; stroke: var(--a); stroke-width: .45; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: .9;
+  filter: drop-shadow(0 0 .6px var(--a)); animation: draw .38s ease-out var(--d) forwards; }
+.st-map .pt { fill: #fff; opacity: 0; transform-box: fill-box; transform-origin: center; animation: pin .5s ease-out var(--d) forwards; }
+.st-map .home { fill: #ffd25a; stroke: #0b0820; stroke-width: .3; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes pin { 0% { opacity: 0; transform: scale(3); } to { opacity: 1; transform: none; } }
+.st-kmrow { font-size: clamp(64px, 20vw, 120px); margin-top: 2px; } .st-kmrow .st-unit { font-size: .4em; margin-left: .15em; }
+.st-where { min-height: 1.4em; font-size: 17px; color: rgb(255 255 255 / .9); }
 .st-ring { width: 150px; height: 150px; margin-top: 18px; }
 .st-ring circle { fill: none; stroke-width: 12; }
 .st-ring .val { stroke: var(--a); stroke-linecap: round; transform: rotate(-90deg); transform-origin: 50% 50%;
@@ -171,8 +182,10 @@ a { color: var(--cyan); }
   .st-sum b { font-size: 32px; } .st-sum div { padding: 8px 10px; } .st-sum { gap: 8px; } .st-months { height: 90px; }
 }
 /* Schlusskarte (Joke): 6-7-6-7 flackert nacheinander auf, daneben zwinkert ein Smiley */
-.st-67 { display: flex; align-items: center; gap: .12em; font-size: clamp(84px, 25vw, 150px); }
-.st-67 .fl { display: inline-block; opacity: 0; animation: flick .75s ease-out var(--d) forwards; }
+.st-67 { display: flex; align-items: center; gap: 0; font-size: clamp(84px, 25vw, 150px); }
+.st-67 .fl { display: inline-block; opacity: 0; animation: on .01s linear var(--d) forwards, glow .6s ease-out calc(var(--d) + .42s) forwards; }
+@keyframes on { to { opacity: 1; } }
+@keyframes glow { 40% { text-shadow: 0 0 26px var(--a), 0 0 6px #fff; } to { opacity: 1; text-shadow: 0 0 14px var(--a); } }
 @keyframes flick { 0% { opacity: 0; } 15% { opacity: 1; } 28% { opacity: .15; } 42% { opacity: 1; } 55% { opacity: .35; }
   70%, 100% { opacity: 1; text-shadow: 0 0 22px var(--a), 0 0 4px #fff; } }
 .st-67 .wink { width: .9em; height: 1.125em; margin-left: .14em; flex: none; opacity: 0; transform: scale(.3) rotate(-20deg);
@@ -182,6 +195,7 @@ a { color: var(--cyan); }
 .st-67 .eye-l { transform-box: fill-box; transform-origin: center; animation: wink 3.2s ease-in-out 5.6s infinite; }
 @keyframes wink { 0%, 5%, 25%, 100% { transform: none; } 9%, 20% { transform: scaleY(.12); } }
 @media (prefers-reduced-motion: reduce) {
+  .st-map .ln { animation: none; stroke-dashoffset: 0; } .st-map .pt { animation: none; opacity: 1; }
   .st-67 .fl, .st-67 .wink { animation: none; opacity: 1; transform: none; } .st-67 .eye-l { animation: none; transform: scaleY(.12); }
 }
 @media (min-width: 700px) { .st-card { left: 50%; width: 480px; transform: translateX(-50%); } }
@@ -370,6 +384,50 @@ const smileySvg = (zu) => `<svg class="wink" viewBox="0 0 120 150" xmlns="http:/
   <path d="M60 13C89 13 97 34 96 58C95 82 81 98 60 100C39 98 25 82 24 58C23 34 31 13 60 13Z" fill="none" stroke="#2a2e39" stroke-width="3"/>
   <path d="M38 6Q60 -1 82 6" fill="none" stroke="#2a2e39" stroke-width="4" stroke-linecap="round"/></svg>`;
 
+// Stilisierte Weltkarte (Europa bis Ostasien) als Punktraster, aus Natural Earth 1:110m (gemeinfrei).
+// Zeilen von 62° bis 18° Nord, je 1°; Lauflängen (hex) abwechselnd Wasser/Land; x = (Länge + 12) · 0,74
+const WORLD = 'd.9.3.52|d.9.3.52|d.a.3.1.4.4c|d.3.1.6.4.50|5.2.b.4.5.50|5.3.8.1.1.4.3.52|5.2.8.2.1.2.5.52|4.1.1.2.8.1.8.52|2.3.2.2.7.5b|3.2.1.4.3.5e|2.2.2.4.2.5f|6.4.1.60|5.1.4.61|8.63|6.65|8.1d.1.45|8.18.2.1.2.46|8.b.1.b.3.2.1.46|8.7.2.2.2.a.7.45|2.a.5.3.2.8.a.43|3.9.6.3.3.6.4.1.5.42.1|3.7.a.2.2.6.1.4a.2|3.6.7.1.4.1.2.2.3.45.1.5.3|2.7.c.1.3.1.3.44.5.2.3|3.6.a.2.4.2.2.44.5.3.2|3.5.6.1.1.2.2.1.4.1.4.46.3.2.2|9.8.13.3e.5.2.2|5.c.b.1.4.2.1.3e.5.2.2|4.d.13.3e.8.1|3.f.11.40.6.2|2.13.3.3.8.40.7.1|2.14.2.6.1.45.7|2.2b.2.34.8|2.2b.2.35.7|0.2d.2.34.8|0.22.2.a.3.31.9|0.23.1.a.6.2e.9|0.23.2.b.2.1.8.26.2.1.7|0.24.2.e.7.26.1.1.8|0.24.2.f.8.22.3.1.8|0.25.1.f.8.f.1.10.e|0.25.1.f.8.1.1.b.4.b.12|0.25.2.d.b.a.5.a.13|0.25.3.c.b.9.7.9.2.1.10|0.26.2.b.c.8.8.9.b.1.7';
+const MAP = { L0: -12, B1: 62, CX: .74, W: 106.6, H: 44 }, HOME = { city: 'Tauberbischofsheim', lat: 49.62, lon: 9.66 };
+const mp = (lat, lon) => [(lon - MAP.L0) * MAP.CX, MAP.B1 - lat];
+const landDots = () => { const d = []; WORLD.split('|').forEach((r, y) => { let x = 0, land = false;
+  r.split('.').forEach(n => { n = parseInt(n, 16); if (land) for (let k = 0; k < n; k++) d.push([x + k, y]); x += n; land = !land; }); }); return d; };
+const kmBetween = (a, b) => { const R = 6371, t = Math.PI / 180, dLa = (b.lat - a.lat) * t, dLo = (b.lon - a.lon) * t;
+  const h = Math.sin(dLa / 2) ** 2 + Math.cos(a.lat * t) * Math.cos(b.lat * t) * Math.sin(dLo / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); };
+// Bogen von Tauberbischofsheim zur Turnierstadt (Kontrollpunkt über der Mitte, je weiter, desto höher)
+const arc = (t) => { const [x0, y0] = mp(HOME.lat, HOME.lon), [x1, y1] = mp(t.lat, t.lon), dx = x1 - x0, dy = y1 - y0, L = Math.hypot(dx, dy);
+  const lift = Math.min(L * .28, 14); return { x0, y0, x1, y1, cx: (x0 + x1) / 2 + dy / L * lift * (dx < 0 ? -1 : 1), cy: (y0 + y1) / 2 - Math.abs(dx / L) * lift }; };
+const TRIP_T0 = .9, TRIP_DT = .42;  // Start und Abstand der Linien in Sekunden
+function mapSvg(trips) {
+  const dots = landDots().map(([x, y]) => `M${x} ${y}h0`).join('');
+  const [hx, hy] = mp(HOME.lat, HOME.lon);
+  const lines = trips.map((t, i) => { const a = arc(t);
+    return `<path class="ln" pathLength="1" style="--d:${(TRIP_T0 + i * TRIP_DT).toFixed(2)}s" d="M${a.x0.toFixed(2)} ${a.y0.toFixed(2)}Q${a.cx.toFixed(2)} ${a.cy.toFixed(2)} ${a.x1.toFixed(2)} ${a.y1.toFixed(2)}"/>`
+      + `<circle class="pt" style="--d:${(TRIP_T0 + i * TRIP_DT + .32).toFixed(2)}s" cx="${a.x1.toFixed(2)}" cy="${a.y1.toFixed(2)}" r=".9"/>`; }).join('');
+  return `<svg class="st-map" viewBox="-1 -1 ${MAP.W + 2} ${MAP.H + 2}" role="img" aria-label="Weltkarte mit ${trips.length} Turnierstädten">
+    <path class="land" d="${dots}"/>${lines}<circle class="home" cx="${hx.toFixed(2)}" cy="${hy.toFixed(2)}" r="1.3"/></svg>`;
+}
+// Karte „Weltenbummlerin“: Kilometer (hin und zurück ab Tauberbischofsheim) und Stadtname laufen mit den Linien mit
+function runTrips(root, trips) {
+  const km = root.querySelector('.st-km'), lab = root.querySelector('.st-where'), legs = trips.map(t => 2 * kmBetween(HOME, t));
+  const total = legs.reduce((a, b) => a + b, 0), t0 = performance.now();
+  if (reduce) { km.textContent = fmt(Math.round(total)); return; }
+  const step = now => { if (!root.isConnected) return;
+    const t = (now - t0) / 1000; let sum = 0, cur = -1;
+    legs.forEach((l, i) => { const k = Math.min(1, Math.max(0, (t - TRIP_T0 - i * TRIP_DT) / .38)); sum += l * k; if (k > 0) cur = i; });
+    km.textContent = fmt(Math.round(sum));
+    if (cur >= 0) lab.textContent = `${trips[cur].city} · ${trips[cur].name}`;
+    if (t < TRIP_T0 + trips.length * TRIP_DT + .5) requestAnimationFrame(step);
+    else lab.textContent = `${trips.length} Turniere, am weitesten weg: ${[...trips].sort((a, b) => kmBetween(HOME, b) - kmBetween(HOME, a))[0].city}`; };
+  requestAnimationFrame(step);
+}
+// 6767: jede Ziffer zählt zu ihrem Zeitpunkt kurz von 0 hoch
+function runDigits(root) {
+  root.querySelectorAll('.st-67 .fl').forEach(el => { const to = +el.dataset.d, d = parseFloat(el.style.getPropertyValue('--d')) * 1000;
+    if (reduce) { el.textContent = to; return; }
+    setTimeout(() => { if (!root.isConnected) return; const t0 = performance.now();
+      const step = now => { const k = Math.min(1, (now - t0) / 420); el.textContent = Math.round(to * k); if (k < 1 && root.isConnected) requestAnimationFrame(step); };
+      requestAnimationFrame(step); }, d); });
+}
 function storyCards(b) {
   const s = b.story, N = s.bouts, pct = N ? Math.round(100 * s.wins / N) : 0, w = b.top_win;
   const R = (h, d = 0) => `<div class="rise" style="animation-delay:${d}s">${h}</div>`;
@@ -385,12 +443,14 @@ function storyCards(b) {
   cards[0].cls = 'intro';
 
   if (s.trips.length) {
-    const far = s.farthest;
-    add('cyan', 'Unterwegs', R(`<div class="st-k">Unterwegs</div>`) + R(`<div class="st-big">${count(s.trips.length)}</div><div class="st-unit">Turniere</div>`, .15)
-      + R(`<div class="st-line">in <b>${s.countries.length} Ländern</b></div><div class="st-flags">${s.countries.map(flag).join(' ')}</div>`, .4)
-      + R(`<div class="st-meta">${esc([...new Set(s.trips.filter(t => t.country && t.country !== 'DE').map(t => t.city))].join(' · '))}</div>`, .7)
-      + R(`<div class="st-line" style="margin-top:22px"><b>${fmt(s.km)} km</b> Luftlinie von Turnier zu Turnier${far ? `, am weitesten weg: ${esc(far.city)}` : ''}</div>`, 1),
-      { k: 'Unterwegs', big: String(s.trips.length), unit: 'Turniere', lines: [`in ${s.countries.length} Ländern ${s.countries.map(flag).join(' ')}`, `${fmt(s.km)} km Luftlinie`] });
+    const trips = s.trips.filter(t => t.lat != null), total = Math.round(trips.reduce((a, t) => a + 2 * kmBetween(HOME, t), 0));
+    add('cyan', 'Weltenbummlerin', R(`<div class="st-k">Weltenbummlerin</div>`)
+      + R(`<div class="st-line" style="margin-top:6px"><b>${s.trips.length} Turniere</b> in <b>${s.countries.length} Ländern</b> <span class="st-flags-s">${s.countries.map(flag).join(' ')}</span></div>`, .1)
+      + R(mapSvg(trips), .25)
+      + R(`<div class="st-big st-kmrow"><span class="st-km">0</span><span class="st-unit"> km</span></div>`, .35)
+      + R(`<div class="st-meta">hin und zurück ab Tauberbischofsheim, Luftlinie</div><div class="st-where st-line"> </div>`, .5),
+      { k: 'Weltenbummlerin', big: `${fmt(total)} km`, map: trips, lines: [`${s.trips.length} Turniere in ${s.countries.length} Ländern ${s.countries.map(flag).join(' ')}`, 'hin und zurück ab Tauberbischofsheim, Luftlinie'] });
+    Object.assign(cards[cards.length - 1], { dur: Math.ceil(TRIP_T0 + trips.length * TRIP_DT + 3.5), run: el => runTrips(el, trips) });
   }
 
   add('lime', 'Gefechte', R(`<div class="st-k">Gefechte gewonnen</div>`) + R(`<div class="st-big">${count(s.wins)}</div>`, .15)
@@ -424,7 +484,7 @@ function storyCards(b) {
   }
 
   if (w) {
-    add('pink', 'Höchster Sieg', R(`<div class="st-k">Höchster Sieg</div>`) + R(`<div class="st-big">${esc(w.score)}</div>`, .15)
+    add('pink', 'Höchster Sieg', R(`<div class="st-k">Höchster Sieg</div>`) + R(`<div class="st-big">${String(w.score).split(':').map(n => count(+n)).join(':')}</div>`, .15)
       + R(`<div class="st-line">gegen <b>${esc(person(w.opponent))}</b> (${esc(land(w.nat))})</div>`, .4)
       + R(`<div class="st-meta">${esc(w.event)} · ${dmy(w.date)}${year}</div>`, .7),
       { k: 'Höchster Sieg', big: w.score, lines: [`gegen ${person(w.opponent)} (${land(w.nat)})`, w.event] });
@@ -464,6 +524,16 @@ function storyCards(b) {
       { k: `Ellas Fecht-Typ ${year}`, big: s.type.title, lines: [s.type.why] });
   }
 
+  // Karte mit Augenzwinkern vor der Zusammenfassung (Nutzer 26.12.2026): die Zahl ist ein Witz, 6-7-6-7, jede Ziffer zählt hoch
+  // Smiley mit Fechtmaske: Metallrand, Gitter vor dem Gesicht, Latz unten; Augen und Zwinkern scheinen durchs Gitter
+  const SMILEY = smileySvg(false);
+  add('cyan', 'Blaue Flecken', R(`<div class="st-k" style="font-size:20px">Blaue Flecken</div>`)
+    + `<div class="st-big st-67" aria-label="6767">${[['6', .9], ['7', 1.35], ['6', 2.35], ['7', 2.8]]
+        .map(([d, t]) => `<span class="fl" data-d="${d}" style="--d:${t}s">0</span>`).join('')}${SMILEY}</div>`
+    + R(`<div class="st-meta">(Grobe Schätzung)</div>`, 3.8),
+    { k: 'Blaue Flecken', big: '6767', lines: ['(Grobe Schätzung)'], smiley: true });
+  cards[cards.length - 1].run = runDigits;
+
   const sum = [[s.trips.length, 'Turniere'], [s.countries.length, 'Länder'], [s.wins, 'Siege'], [fmt(s.hits_for), 'Treffer'],
     [s.medals.length, 'Medaillen'], [fie ? `${fie.best}.` : '–', 'Weltrangliste']];
   add('violet', 'Zusammenfassung', R(`<div class="st-k">Das war ${year}</div>`)
@@ -472,14 +542,6 @@ function storyCards(b) {
     + R(`<div class="st-line" style="margin-top:16px">Prost auf <b>${year + 1}</b>! 🥂
       <button class="st-all" data-act="all">Alles auf einen Blick ›</button></div>`, .6),
     { k: 'Rückblick', sum, type: s.type && s.type.title });
-  // Schlusskarte mit Augenzwinkern (Nutzer 26.12.2026): die Zahl ist ein Witz, 6-7-6-7
-  // Smiley mit Fechtmaske: Metallrand, Gitter vor dem Gesicht, Latz unten; Augen und Zwinkern scheinen durchs Gitter
-  const SMILEY = smileySvg(false);
-  add('cyan', 'Blaue Flecken', R(`<div class="st-k" style="font-size:20px">Blaue Flecken</div>`)
-    + `<div class="st-big st-67" aria-label="6767">${[['6', .9], ['7', 1.35], ['6', 2.35], ['7', 2.8]]
-        .map(([d, t]) => `<span class="fl" style="--d:${t}s">${d}</span>`).join('')}${SMILEY}</div>`
-    + R(`<div class="st-meta">(Grobe Schätzung)</div>`, 3.8),
-    { k: 'Blaue Flecken', big: '6767', lines: ['(Grobe Schätzung)'], smiley: true });
   return cards;
 }
 
@@ -500,11 +562,13 @@ function openStory(b, start = 0) {
     [...$('#stBars').children].forEach((sp, k) => { sp.className = k < i ? 'done' : k === i && dur ? 'now' : k === i ? 'done' : ''; });
     const bar = $('#stBars').children[i].firstElementChild;
     bar.style.animation = 'none'; bar.offsetWidth; bar.style.animation = '';  // Animation neu starten
+    bar.style.animationDuration = c.dur && dur ? `${c.dur}s` : '';
     requestAnimationFrame(() => setTimeout(() => {
       $('#stCard').querySelectorAll('.st-ring .val').forEach(r => r.style.strokeDasharray = `${(r.dataset.p / 100 * 314).toFixed(1)} 999`);
       $('#stCard').querySelectorAll('.st-months [data-h]').forEach(x => x.style.height = x.dataset.h + '%');
     }, 60));
     animateIn($('#stCard'));
+    if (c.run) c.run($('#stCard'));
     history.replaceState(null, '', `?jahr=${year}${q.has('vorschau') ? '&vorschau' : ''}&karte=${i + 1}`);
   };
   ST = { i: 0, show, cards, b };
@@ -587,6 +651,16 @@ async function shareImage(c) {
     x.save(); x.translate(W / 2, y - 12); x.rotate(-.035); x.fillStyle = pg; x.beginPath(); x.roundRect(-kw / 2, -kh / 2, kw, kh, 33); x.fill();
     x.fillStyle = '#0b0820'; x.textBaseline = 'middle'; x.fillText(im.k.toUpperCase(), 0, 2); x.restore(); x.textBaseline = 'alphabetic'; y += 50;
   } else { x.font = '700 40px Inter'; x.fillStyle = acc; x.fillText(im.k.toUpperCase(), X, y); y += 40; }
+  if (im.map) {  // Weltkarte mit allen Linien ab Tauberbischofsheim
+    const mw = W - 140, k = mw / MAP.W, ox = 70, oy = y + 40;
+    x.fillStyle = 'rgba(255,255,255,.22)'; for (const [dx, dy] of landDots()) { x.beginPath(); x.arc(ox + dx * k, oy + dy * k, k * .31, 0, 7); x.fill(); }
+    x.strokeStyle = acc; x.lineWidth = k * .45; x.lineCap = 'round'; x.shadowColor = acc; x.shadowBlur = 10;
+    for (const t of im.map) { const a = arc(t); x.beginPath(); x.moveTo(ox + a.x0 * k, oy + a.y0 * k); x.quadraticCurveTo(ox + a.cx * k, oy + a.cy * k, ox + a.x1 * k, oy + a.y1 * k); x.stroke(); }
+    x.shadowBlur = 0; x.fillStyle = '#fff';
+    for (const t of im.map) { const [px, py] = mp(t.lat, t.lon); x.beginPath(); x.arc(ox + px * k, oy + py * k, k * .9, 0, 7); x.fill(); }
+    const [hx, hy] = mp(HOME.lat, HOME.lon); x.fillStyle = '#ffd25a'; x.beginPath(); x.arc(ox + hx * k, oy + hy * k, k * 1.3, 0, 7); x.fill();
+    y = oy + MAP.H * k + 60;
+  }
   if (im.sum) {
     im.sum.forEach(([v, l], i) => { const cx = 90 + (i % 2) * 460, cy = y + 40 + Math.floor(i / 2) * 250;
       x.fillStyle = 'rgba(255,255,255,.1)'; x.beginPath(); x.roundRect(cx, cy, 440, 220, 36); x.fill();

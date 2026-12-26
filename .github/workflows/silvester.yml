@@ -2,19 +2,41 @@ name: Silvester-Bilanz
 
 on:
   schedule:
-    # 31.12., 9:07 UTC = 10:07 Uhr MEZ (die Seite schaltet sich um 10 Uhr frei); zweiter Lauf als Absicherung,
-    # das Skript benachrichtigt nur einmal (der News-Eintrag ist der Merker).
-    - cron: "7 9 31 12 *"
-    - cron: "37 9 31 12 *"
-  workflow_dispatch:            # falls beide Läufe ausfallen: Actions → "Silvester-Bilanz" → Run workflow
+    # Ziel: 31.12., kurz nach 10 Uhr MEZ (dann schaltet sich die Seite frei). GitHub startet geplante Läufe oft
+    # 3 bis 8 Stunden zu spät oder gar nicht (Dez. 2026). Daher viele frühe Starts: Wer zu früh kommt, wartet bis
+    # 10:01 Uhr. Das Skript benachrichtigt nur einmal (der News-Eintrag ist der Merker).
+    - cron: "7 22,23 30 12 *"
+    - cron: "7 0-9 31 12 *"
+    - cron: "37 9,10,12 31 12 *"
+  workflow_dispatch:            # falls alle Läufe ausfallen: Actions → "Silvester-Bilanz" → Run workflow
 
 permissions:
   contents: write
 
-concurrency: update             # gleiche Gruppe wie daily.yml: beide schreiben changes.json
-
 jobs:
+  warten:                       # eigene Gruppe, damit das Warten daily.yml nicht blockiert
+    runs-on: ubuntu-latest
+    concurrency: silvester-warten
+    outputs:
+      los: ${{ steps.w.outputs.los }}
+    steps:
+      - id: w
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          rest=$(( $(date -ud "$(date -u +%Y)-12-31 09:01" +%s) - $(date -u +%s) ))
+          # Von Hand gestartet oder erst nach Mitternacht (Januar) gelaufen: sofort los
+          if [ "$EVENT" != schedule ] || [ "$(date -u +%m)" = 01 ]; then rest=0; fi
+          if [ "$rest" -gt 21000 ]; then   # ein Job darf höchstens 6 Stunden laufen
+            echo "Noch $rest Sekunden, ein späterer Lauf übernimmt."; exit 0
+          fi
+          if [ "$rest" -gt 0 ]; then echo "Warte $rest Sekunden bis 10:01 Uhr."; sleep "$rest"; fi
+          echo "los=true" >> "$GITHUB_OUTPUT"
+
   bilanz:
+    needs: warten
+    if: needs.warten.outputs.los == 'true'
+    concurrency: update         # gleiche Gruppe wie daily.yml: beide schreiben changes.json
     runs-on: ubuntu-latest
     env:
       MAIL_USER: ${{ secrets.MAIL_USER }}

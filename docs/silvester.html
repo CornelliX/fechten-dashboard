@@ -478,8 +478,8 @@ function storyCards(b) {
   add('cyan', 'Blaue Flecken', R(`<div class="st-k" style="font-size:20px">Blaue Flecken</div>`)
     + `<div class="st-big st-67" aria-label="6767">${[['6', .9], ['7', 1.35], ['6', 2.35], ['7', 2.8]]
         .map(([d, t]) => `<span class="fl" style="--d:${t}s">${d}</span>`).join('')}${SMILEY}</div>`
-    + R(`<div class="st-meta">Grobe Schätzung</div>`, 3.8),
-    { k: 'Blaue Flecken', big: '6767', lines: ['Grobe Schätzung'], smiley: true });
+    + R(`<div class="st-meta">(Grobe Schätzung)</div>`, 3.8),
+    { k: 'Blaue Flecken', big: '6767', lines: ['(Grobe Schätzung)'], smiley: true });
   return cards;
 }
 

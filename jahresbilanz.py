@@ -207,12 +207,17 @@ def silvester_news(feed, jahr, base):
     return [{"date": f"{jahr}-12-31", "text": f"Ellas Fecht-Jahr {jahr}: Die Jahresbilanz ist da!", "url": url}] + feed, True
 
 
+def bilanz_jahr(heute, silvester=False):
+    """Startet GitHub den Silvesterlauf erst nach Mitternacht, gilt weiter das alte Jahr."""
+    return heute.year - (silvester and heute.month == 1)
+
+
 if __name__ == "__main__":
     # python jahresbilanz.py [Jahr]          Bilanz berechnen und speichern (Vorschau)
     # python jahresbilanz.py --silvester     wie oben fürs aktuelle Jahr + News + Benachrichtigungstext (silvester.yml)
     silvester = "--silvester" in sys.argv
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    jahr = int(args[0]) if args else date.today().year
+    jahr = int(args[0]) if args else bilanz_jahr(date.today(), silvester)
     load = lambda n: json.loads((DATA / n).read_text(encoding="utf-8"))
     with open(DATA / "history.csv", encoding="utf-8") as f:
         history = list(csv.DictReader(f))

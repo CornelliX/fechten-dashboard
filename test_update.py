@@ -344,7 +344,10 @@ assert j["best_international"]["place"] == 12, j["best_international"]   # Plovd
 assert j["team"] == [{"date": "2026-06-06", "place": 1, "name": "DM U20 Mannschaft"}], j["team"]
 assert (j["dfb_rank"], j["fie_rank"]) == (6, 312), j
 # Silvester: News-Eintrag mit Link vorn, zweiter Lauf ändert nichts
-from jahresbilanz import silvester_news
+from jahresbilanz import bilanz_jahr, silvester_news
+from datetime import date as _dj
+assert bilanz_jahr(_dj(2026, 12, 31), True) == 2026 and bilanz_jahr(_dj(2027, 1, 1), True) == 2026   # verspäteter Lauf
+assert bilanz_jahr(_dj(2027, 1, 1)) == 2027
 feed, neu = silvester_news([{"date": "2026-12-30", "text": "alt"}], 2026, "https://x/")
 assert neu and feed[0] == {"date": "2026-12-31", "text": "Ellas Fecht-Jahr 2026: Die Jahresbilanz ist da!",
                            "url": "https://x/silvester.html?jahr=2026"} and len(feed) == 2, feed

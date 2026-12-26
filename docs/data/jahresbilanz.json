@@ -34,7 +34,7 @@
    }
   ],
   "dfb_rank": 6,
-  "fie_rank": 312,
+  "fie_rank": 270,
   "nat_bouts": 46,
   "nat_wins": 39,
   "nat_tournaments": 5,
@@ -280,8 +280,8 @@
    },
    "fie": {
     "start": 679,
-    "best": 312,
-    "end": 312
+    "best": 270,
+    "end": 270
    },
    "dfb": {
     "start": 7,

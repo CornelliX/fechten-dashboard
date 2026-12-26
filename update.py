@@ -1136,10 +1136,10 @@ def ics(events, name, stamp):
 
 
 def xmas(feed, today):
-    """Am 24.12. einmal "Frohes Fecht!" mit Link zum Weihnachtsvideo (das Dashboard zeigt es an dem Tag oben)."""
+    """Am 24.12. einmal "Frohes Fecht!" mit Link zum animierten Weihnachtsbild (das Dashboard zeigt es an dem Tag oben)."""
     if today.strftime("%m-%d") != "12-24" or any(c.get("date") == today.isoformat() and c["text"] == "Frohes Fecht!" for c in feed):
         return []
-    return [{"text": "Frohes Fecht!", "url": "https://cornellix.github.io/fechten-dashboard/weihnachten.mp4"}]
+    return [{"text": "Frohes Fecht!", "url": "https://cornellix.github.io/fechten-dashboard/weihnachten.webp"}]
 
 
 def manual_news(feed, manual):

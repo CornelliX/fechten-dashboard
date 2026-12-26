@@ -16,6 +16,30 @@
  "results": [
   {
    "section": "International Tournaments",
+   "date": "2026-12-10",
+   "end": "2026-12-13",
+   "rank": 70,
+   "city": "Shanghai",
+   "event": "World Cup",
+   "name": "Weltcup",
+   "weapon": "Florett",
+   "age": "Senior",
+   "type": "Einzel"
+  },
+  {
+   "section": "National Tournaments",
+   "date": "2026-12-05",
+   "end": "2026-12-06",
+   "rank": 11,
+   "city": "Halle",
+   "event": "International Händel-Cup",
+   "name": "Internationaler Händel-Cup",
+   "weapon": "Florett",
+   "age": "Senior",
+   "type": "Einzel"
+  },
+  {
+   "section": "International Tournaments",
    "date": "2026-11-12",
    "end": "2026-11-15",
    "rank": 171,
@@ -1722,8 +1746,8 @@
  "rankings": [
   {
    "level": "International",
-   "rank": 338,
-   "points": 0.625,
+   "rank": 270,
+   "points": 2.125,
    "season": 2026,
    "title": "FIE (unofficial)",
    "weapon": "Florett",
@@ -1731,8 +1755,17 @@
   },
   {
    "level": "National",
-   "rank": 6,
-   "points": 47.25,
+   "rank": 23,
+   "points": 10.0,
+   "season": 2026,
+   "title": "Level7 - Sport für alle",
+   "weapon": "Florett",
+   "age": "Senior"
+  },
+  {
+   "level": "National",
+   "rank": 7,
+   "points": 50.25,
    "season": 2026,
    "title": "Deutsche Rangliste",
    "weapon": "Florett",
@@ -1740,8 +1773,8 @@
   },
   {
    "level": "Regional",
-   "rank": 3,
-   "points": 432.0,
+   "rank": 2,
+   "points": 420.0,
    "season": 2026,
    "title": "Nordbadische Rangliste",
    "weapon": "Florett",
@@ -1821,7 +1854,7 @@
   },
   {
    "level": "Continental",
-   "rank": 277,
+   "rank": 279,
    "points": 0.0,
    "season": 2024,
    "title": "EFC extracted FIE Ranking (unofficial)",
@@ -2207,5 +2240,5 @@
    "age": "U13"
   }
  ],
- "imported": "2026-11-16"
+ "imported": "2026-12-16"
 }

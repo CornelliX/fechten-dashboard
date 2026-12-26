@@ -42,8 +42,8 @@ header img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; b
 .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; min-width: 0; }
 .wide { grid-column: 1 / -1; }
-.xmas { padding: 0; overflow: hidden; background: #0b0820; border: 0; }
-.xmas video { display: block; width: 100%; max-width: 520px; margin: 0 auto; }
+.card.xmas { padding: 0; overflow: hidden; background: #0b0820; border: 0; }
+.xmas img { display: block; width: 100%; height: auto; max-width: 520px; margin: 0 auto; color: #fff; background: url(weihnachten.jpg) center / cover; }
 .kpi .num { font-size: 56px; line-height: 1; font-weight: 700; }
 .lbl { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
 .trend { font-weight: 600; font-size: 14px; margin-left: 6px; }
@@ -373,13 +373,14 @@ const calHttps = new URL('data/termine.ics', location.href).href;
 const calWebcal = calHttps.replace(/^https?:/, 'webcal:');
 const nocache = { cache: 'no-store' };
 
-// 24.12.: Weihnachtsgruß ganz oben, stummes Video in Schleife (wirkt wie ein GIF, ist aber viel kleiner); Vorschau mit ?weihnachten
+// 24.12.: Weihnachtsgruß ganz oben als animiertes Bild, Standbild als Hintergrund; Vorschau mit ?weihnachten
+// (24.12.2026: das frühere <video> lud auf dem iPhone nicht und ließ nur einen dunklen Kasten stehen)
 { const d = new Date();
-  if ((d.getMonth() === 11 && d.getDate() === 24) || new URLSearchParams(location.search).has('weihnachten')) {
-    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    document.querySelector('.grid').insertAdjacentHTML('afterbegin', `<section class="card wide xmas">
-      <video src="weihnachten.mp4" ${still ? 'controls' : 'autoplay'} muted loop playsinline aria-label="Weihnachtsgruß: Frohes Fecht!"></video></section>`);
-  } }
+  if ((d.getMonth() === 11 && d.getDate() === 24) || new URLSearchParams(location.search).has('weihnachten'))
+    document.querySelector('.grid').insertAdjacentHTML('afterbegin', `<section class="card wide xmas"><picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="weihnachten.jpg">
+      <img src="weihnachten.webp" width="720" height="720" alt="Weihnachtsgruß: Frohes Fecht!" onerror="this.onerror=null;this.src='weihnachten.jpg'"></picture></section>`);
+}
 
 // Silvester-Bilanz: ab 31.12., 10 Uhr deutscher Zeit (Nutzer 12.12.2026)
 const bilanzAb = y => Date.parse(`${Number(y)}-12-31T10:00:00+01:00`);
@@ -480,7 +481,7 @@ async function uploadNewsPhoto(id, file, text) {
   zoom.append(Object.assign(document.createElement('img'), { alt: '' }));
   zoom.addEventListener('click', () => zoom.close());
   document.addEventListener('click', e => { const img = e.target.closest('.nimg');
-    if (img) { zoom.firstChild.src = img.src; zoom.showModal(); } });
+    if (img) { zoom.firstChild.src = img.currentSrc || img.src; zoom.showModal(); } });
   // pick.click() löst selbst einen Klick aus, der hochblubbert: btn nur bei Treffer setzen, sonst geht die Zuordnung verloren
   document.addEventListener('click', e => { const b = e.target.closest('.nphoto'); if (b) { btn = b; pick.click(); } });
   pick.addEventListener('change', async () => {
@@ -1144,9 +1145,12 @@ function render(s, changes, hist, career, jb, nat) {
     changes = [{ date: `${new Date().getFullYear()}-12-31`, text: `Ellas Fecht-Jahr ${new Date().getFullYear()}: Die Jahresbilanz ist da!`,
                  url: `silvester.html?jahr=${new Date().getFullYear()}&vorschau` }, ...changes];
   const bilanzNews = c => /silvester\.html/.test(c.url || '');
+  // „Frohes Fecht!“: das verlinkte Weihnachtsbild auch direkt in der Meldung zeigen (Nutzer 25.12.2026)
+  const xmasNews = c => /\/weihnachten\.webp$/.test(c.url || '');
+  const xmasImg = `<picture><source media="(prefers-reduced-motion: reduce)" srcset="weihnachten.jpg"><img class="nimg" src="weihnachten.webp" width="240" height="240" alt="Weihnachtsgruß: Frohes Fecht!" loading="lazy" onerror="this.onerror=null;this.src='weihnachten.jpg'"></picture>`;
   const items = changes.map(c => bilanzNews(c)
     ? { date: String(c.date), cls: 'bilanz', html: `<a href="silvester.html?${esc(String(c.url).split('?')[1] || '')}">🎆 ${esc(c.text)}<span class="go">▶ Rückblick ansehen</span></a>` }
-    : { date: String(c.date), html: safeUrl(c.url)
+    : { date: String(c.date), img: xmasNews(c) ? xmasImg : '', html: safeUrl(c.url)
     ? `<a href="${safeUrl(c.url)}" target="_blank" rel="noopener">${newsText(c.text)} ${EXT}</a>` : newsText(c.text) });
   const n = s.dfb_news;
   if (n && safeUrl(n.url)) items.push({ date: String(n.date),
@@ -1156,7 +1160,7 @@ function render(s, changes, hist, career, jb, nat) {
   // Nur die 5 neuesten sichtbar, ältere im aufklappbaren Archiv (ponytail: ganzer Feed im DOM, bei Hunderten Einträgen kürzen)
   // Foto pro News: docs/news-img/<id>.jpg, id aus Datum + Text. Kein Foto → 404, Bild verschwindet still.
   const li = i => { const id = newsId(i);
-    return `<li${i.cls ? ` class="${i.cls}"` : ''}><time>${dmy(i.date)}</time><span>${i.html}${i.cls === 'bilanz' ? '' : photoBtn(id)}<img class="nimg" src="news-img/${id}.jpg" alt="" loading="lazy" onerror="this.remove()"></span></li>`; };
+    return `<li${i.cls ? ` class="${i.cls}"` : ''}><time>${dmy(i.date)}</time><span>${i.html}${i.cls === 'bilanz' || i.img ? '' : photoBtn(id)}${i.img || `<img class="nimg" src="news-img/${id}.jpg" alt="" loading="lazy" onerror="this.remove()">`}</span></li>`; };
   $('#feed').innerHTML = items.slice(0, 5).map(li).join('')
     || '<li><span></span><span class="sub">Noch keine Änderungen.</span></li>';
   $('#feed').insertAdjacentHTML('afterend', items.length > 5

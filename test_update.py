@@ -357,7 +357,7 @@ assert [c for c in diff({"results": []}, {"updated": NOW, "results": [dict(late,
 from update import xmas
 from datetime import date as _d
 x = xmas([], _d(2026, 12, 24))
-assert x == [{"text": "Frohes Fecht!", "url": "https://cornellix.github.io/fechten-dashboard/weihnachten.mp4"}], x
+assert x == [{"text": "Frohes Fecht!", "url": "https://cornellix.github.io/fechten-dashboard/weihnachten.webp"}], x
 assert xmas([{"date": "2026-12-24", **x[0]}], _d(2026, 12, 24)) == [] and xmas([], _d(2026, 12, 23)) == []
 assert xmas([{"date": "2025-12-24", **x[0]}], _d(2026, 12, 24)) == x   # jedes Jahr neu
 print("ok")

@@ -126,12 +126,14 @@ def km(a, b):
 
 def fecht_typ(s):
     """Augenzwinkernder 'Fecht-Typ' wie Spotifys Hörer-Typ: die auffälligste Zahl des Jahres gewinnt."""
+    # Typen, die schon eine eigene Karte haben (Weltenbummlerin, Nervenstärke, Podest), stehen nicht mehr zur Wahl (Nutzer 26.12.2026)
     n = max(s["bouts"], 1)
+    gold_team = [m for m in s["medals"] if m.get("team") and m.get("place") == 1]
+    dm = gold_team and all(m["name"].startswith("Deutsche") for m in gold_team)
+    gold_team_text = f'{len(gold_team)}× {"Deutsche Meisterin" if dm else "Gold"} mit der Mannschaft'
     cand = [
-        (s["close_wins"] / n * 8, "Die Nervenstarke", f'{s["close_wins"]} Siege mit nur einem Treffer Vorsprung'),
-        (len(s["countries"]) / 4, "Die Weltenbummlerin", f'Turniere in {len(s["countries"])} Ländern'),
         (s["wins"] / n * 1.4, "Die Siegerin", f'{round(100 * s["wins"] / n)} % ihrer Gefechte gewonnen'),
-        (len(s["medals"]) / 3, "Die Medaillensammlerin", f'{len(s["medals"])} Podestplätze'),
+        (len(gold_team) * .6, "Die Teamplayerin", gold_team_text),
         (s["hits_for"] / max(s["hits_against"], 1) * .8, "Die Treffsichere",
          f'{s["hits_for"]} Treffer gesetzt, nur {s["hits_against"]} kassiert'),
     ]

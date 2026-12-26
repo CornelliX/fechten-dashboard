@@ -136,7 +136,7 @@ a { color: var(--cyan); }
 @keyframes draw { to { stroke-dashoffset: 0; } }
 @keyframes pin { 0% { opacity: 0; transform: scale(3); } to { opacity: 1; transform: none; } }
 .st-kmrow { font-size: clamp(64px, 20vw, 120px); margin-top: 2px; } .st-kmrow .st-unit { font-size: .4em; margin-left: .15em; }
-.st-where { min-height: 1.4em; font-size: 17px; color: rgb(255 255 255 / .9); }
+.st-where { min-height: 2.8em; font-size: 17px; color: rgb(255 255 255 / .9); }
 .st-ring { width: 150px; height: 150px; margin-top: 18px; }
 .st-ring circle { fill: none; stroke-width: 12; }
 .st-ring .val { stroke: var(--a); stroke-linecap: round; transform: rotate(-90deg); transform-origin: 50% 50%;
@@ -156,6 +156,7 @@ a { color: var(--cyan); }
 .st-medals .meta { color: rgb(255 255 255 / .75); }
 .st-rank { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
 .st-rank .st-big { font-size: clamp(70px, 22vw, 130px); }
+.st-rank2 .st-big { font-size: clamp(56px, 16vw, 90px); }
 .st-rank .from { font: 800 clamp(34px, 10vw, 54px)/1 "Barlow Condensed", sans-serif; opacity: .6; text-decoration: line-through; }
 .st-sum { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
 .st-sum div { background: rgb(255 255 255 / .1); border: 1px solid rgb(255 255 255 / .18); border-radius: 16px; padding: 10px 12px; }
@@ -254,7 +255,7 @@ const medal = (n, size = 48) => { const [fill, edge, ring, ink] = METAL[n]; retu
   <path d="M5 0h5l4 12H9z" fill="var(--pink)"/><path d="M19 0h-5l-4 12h5z" fill="var(--cyan)"/>
   <circle cx="12" cy="19.5" r="9.5" fill="${fill}" stroke="${edge}"/><circle cx="12" cy="19.5" r="8.3" fill="none" stroke="${ring}" stroke-width=".8" stroke-opacity=".8"/>
   <text x="12" y="24.4" text-anchor="middle" style="fill:${ink};font:800 14px Inter,sans-serif">${n}</text></svg>`; };
-const count = (n, extra = '') => n == null ? '–' : `<span class="count" data-to="${Number(n)}">${reduce ? n : 0}</span>${extra}`;
+const count = (n, extra = '', from = 0) => n == null ? '–' : `<span class="count" data-to="${Number(n)}" data-from="${Number(from)}">${reduce ? n : from}</span>${extra}`;
 
 function card(title, accent, body, wide = false) {
   return `<section class="card pop${wide ? ' wide' : ''}" style="--accent:var(--${accent})"><h2>${title}</h2>${body}</section>`;
@@ -298,9 +299,9 @@ function animateIn(root) {
     el.classList.add('in');
     el.querySelectorAll('.bar i').forEach(i => i.style.width = i.dataset.w + '%');
     el.querySelectorAll('.count').forEach(c => {
-      const to = Number(c.dataset.to); if (reduce) { c.textContent = to; return; }
-      const t0 = performance.now(), dur = 1100;
-      const step = t => { const k = Math.min(1, (t - t0) / dur); c.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
+      const to = Number(c.dataset.to), from = Number(c.dataset.from || 0); if (reduce) { c.textContent = to; return; }
+      const t0 = performance.now(), dur = c.dataset.from > 0 ? 1800 : 1100;
+      const step = t => { const k = Math.min(1, (t - t0) / dur); c.textContent = Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
       requestAnimationFrame(step);
     });
   };
@@ -502,9 +503,9 @@ function storyCards(b) {
   if (fie || dfb) {
     const up = fie && fie.start > fie.best ? fie.start - fie.best : 0;
     add('cyan', 'Ranglisten', R(`<div class="st-k">FIE-Weltrangliste</div>`)
-      + (fie ? R(`<div class="st-rank">${up ? `<span class="from">${fie.start}</span>` : ''}<span class="st-big">${count(fie.best, '.')}</span></div>`, .15)
-        + R(`<div class="st-line">${up ? `<b>${fmt(up)} Plätze</b> nach vorn` : 'bester Platz im Jahr'}</div>`, .5) : '')
-      + (dfb ? R(`<div class="st-meta" style="margin-top:22px">DFB-Rangliste Senioren: bester Platz <b>${dfb.best}.</b></div>`, .9) : ''),
+      + (fie ? R(`<div class="st-rank"><span class="st-big">${count(fie.best, '.', up ? fie.start : 0)}</span></div>`, .15)
+        + R(`<div class="st-line">${up ? `von Platz ${fie.start} auf ${fie.best}: <b>${fmt(up)} Plätze</b> nach vorn` : 'bester Platz im Jahr'}</div>`, .5) : '')
+      + (dfb ? R(`<div class="st-k" style="margin-top:34px">DFB-Rangliste Senioren</div><div class="st-rank st-rank2"><span class="st-big">${count(dfb.best, '.')}</span><span class="st-unit">bester Platz</span></div>`, .9) : ''),
       { k: 'FIE-Weltrangliste', big: fie ? `${fie.best}.` : `${dfb.best}.`, lines: [up ? `${fmt(up)} Plätze nach vorn (von ${fie.start})` : '', dfb ? `DFB-Rangliste: bester Platz ${dfb.best}.` : ''] });
   }
 

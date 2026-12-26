@@ -172,14 +172,14 @@ a { color: var(--cyan); }
 }
 /* Schlusskarte (Joke): 6-7-6-7 flackert nacheinander auf, daneben zwinkert ein Smiley */
 .st-67 { display: flex; align-items: center; gap: .12em; font-size: clamp(84px, 25vw, 150px); }
-.st-67 .fl { display: inline-block; opacity: 0; animation: flick .55s ease-out var(--d) forwards; }
+.st-67 .fl { display: inline-block; opacity: 0; animation: flick .75s ease-out var(--d) forwards; }
 @keyframes flick { 0% { opacity: 0; } 15% { opacity: 1; } 28% { opacity: .15; } 42% { opacity: 1; } 55% { opacity: .35; }
   70%, 100% { opacity: 1; text-shadow: 0 0 22px var(--a), 0 0 4px #fff; } }
-.st-67 .wink { width: .82em; height: .82em; margin-left: .14em; flex: none; opacity: 0; transform: scale(.3) rotate(-20deg);
-  animation: pop .5s cubic-bezier(.3,1.6,.5,1) 2.3s forwards, tilt 3.2s ease-in-out 3s infinite; }
+.st-67 .wink { width: .9em; height: .975em; margin-left: .14em; flex: none; opacity: 0; transform: scale(.3) rotate(-20deg);
+  animation: pop .6s cubic-bezier(.3,1.6,.5,1) 4.6s forwards, tilt 3.2s ease-in-out 5.6s infinite; }
 @keyframes pop { to { opacity: 1; transform: none; } }
 @keyframes tilt { 0%, 30%, 100% { transform: none; } 8%, 20% { transform: rotate(-10deg) scale(1.04); } }
-.st-67 .eye-l { transform-box: fill-box; transform-origin: center; animation: wink 3.2s ease-in-out 3s infinite; }
+.st-67 .eye-l { transform-box: fill-box; transform-origin: center; animation: wink 3.2s ease-in-out 5.6s infinite; }
 @keyframes wink { 0%, 5%, 25%, 100% { transform: none; } 9%, 20% { transform: scaleY(.12); } }
 @media (prefers-reduced-motion: reduce) {
   .st-67 .fl, .st-67 .wink { animation: none; opacity: 1; transform: none; } .st-67 .eye-l { animation: none; transform: scaleY(.12); }
@@ -448,15 +448,25 @@ function storyCards(b) {
       <button class="st-all" data-act="all">Alles auf einen Blick ›</button></div>`, .6),
     { k: 'Rückblick', sum, type: s.type && s.type.title });
   // Schlusskarte mit Augenzwinkern (Nutzer 26.12.2026): die Zahl ist ein Witz, 6-7-6-7
-  const SMILEY = `<svg class="wink" viewBox="0 0 100 100" role="img" aria-label="zwinkernder Smiley">
-    <circle cx="50" cy="50" r="46" fill="#ffd25a" stroke="#0b0820" stroke-width="4"/>
-    <ellipse class="eye-l" cx="34" cy="40" rx="6.5" ry="9" fill="#0b0820"/><ellipse cx="66" cy="40" rx="6.5" ry="9" fill="#0b0820"/>
-    <path d="M27 60 Q50 84 73 60" fill="none" stroke="#0b0820" stroke-width="6" stroke-linecap="round"/>
-    <circle cx="24" cy="58" r="6" fill="#ff8cc6" opacity=".7"/><circle cx="76" cy="58" r="6" fill="#ff8cc6" opacity=".7"/></svg>`;
+  // Smiley mit Fechtmaske: Metallrand, Gitter vor dem Gesicht, Latz unten; Augen und Zwinkern scheinen durchs Gitter
+  const SMILEY = `<svg class="wink" viewBox="0 0 120 130" role="img" aria-label="zwinkernder Smiley mit Fechtmaske">
+    <defs><clipPath id="mfc"><ellipse cx="60" cy="56" rx="38" ry="44"/></clipPath>
+      <pattern id="mesh" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 0H5M0 0V5" stroke="#1d2230" stroke-width="1.1" opacity=".55"/></pattern></defs>
+    <path d="M24 92 Q60 132 96 92 L104 120 Q60 136 16 120 Z" fill="#f3f4f8" stroke="#b8bcc8" stroke-width="2"/>
+    <ellipse cx="60" cy="56" rx="45" ry="51" fill="#2a2f3d" stroke="#c9ccd6" stroke-width="5"/>
+    <g clip-path="url(#mfc)">
+      <ellipse cx="60" cy="56" rx="38" ry="44" fill="#ffd25a"/>
+      <ellipse class="eye-l" cx="45" cy="48" rx="6" ry="8.5" fill="#0b0820"/><ellipse cx="75" cy="48" rx="6" ry="8.5" fill="#0b0820"/>
+      <path d="M40 67 Q60 88 80 67" fill="none" stroke="#0b0820" stroke-width="5.5" stroke-linecap="round"/>
+      <circle cx="36" cy="66" r="5.5" fill="#ff8cc6" opacity=".75"/><circle cx="84" cy="66" r="5.5" fill="#ff8cc6" opacity=".75"/>
+      <rect x="0" y="0" width="120" height="120" fill="url(#mesh)"/>
+    </g>
+    <ellipse cx="60" cy="56" rx="38" ry="44" fill="none" stroke="#8e93a3" stroke-width="2"/>
+    <path d="M46 6 Q60 0 74 6" fill="none" stroke="#c9ccd6" stroke-width="5" stroke-linecap="round"/></svg>`;
   add('cyan', 'Blaue Flecken', R(`<div class="st-k" style="font-size:20px">Blaue Flecken</div>`)
-    + `<div class="st-big st-67" aria-label="6767">${[['6', .7], ['7', .95], ['6', 1.6], ['7', 1.85]]
+    + `<div class="st-big st-67" aria-label="6767">${[['6', .9], ['7', 1.35], ['6', 2.35], ['7', 2.8]]
         .map(([d, t]) => `<span class="fl" style="--d:${t}s">${d}</span>`).join('')}${SMILEY}</div>`
-    + R(`<div class="st-meta">Grobe Schätzung</div>`, 2.6),
+    + R(`<div class="st-meta">Grobe Schätzung</div>`, 3.8),
     { k: 'Blaue Flecken', big: '6767', lines: ['Grobe Schätzung'], smiley: true });
   return cards;
 }
@@ -582,6 +592,11 @@ async function shareImage(c) {
       x.fillStyle = '#0b0820'; x.beginPath(); x.ellipse(cx + r * .32, cy - r * .2, r * .13, r * .18, 0, 0, 7); x.fill();
       x.lineCap = 'round'; x.lineWidth = r * .12; x.beginPath(); x.moveTo(cx - r * .45, cy - r * .2); x.lineTo(cx - r * .19, cy - r * .2); x.stroke();
       x.beginPath(); x.moveTo(cx - r * .46, cy + r * .2); x.quadraticCurveTo(cx, cy + r * .68, cx + r * .46, cy + r * .2); x.stroke();
+      // Fechtmaske: Gitter übers Gesicht, Metallrand
+      x.save(); x.beginPath(); x.arc(cx, cy, r * .96, 0, 7); x.clip(); x.strokeStyle = 'rgba(29,34,48,.5)'; x.lineWidth = 2;
+      for (let k = -r; k <= r; k += r / 9) { x.beginPath(); x.moveTo(cx + k, cy - r); x.lineTo(cx + k, cy + r); x.stroke();
+        x.beginPath(); x.moveTo(cx - r, cy + k); x.lineTo(cx + r, cy + k); x.stroke(); }
+      x.restore(); x.strokeStyle = '#c9ccd6'; x.lineWidth = r * .14; x.beginPath(); x.arc(cx, cy, r * 1.04, 0, 7); x.stroke();
     }
     y += s * .82 + 40;
     if (im.unit) { x.font = '800 90px "Barlow Condensed"'; x.fillText(im.unit, 90, y + 70); y += 120; }

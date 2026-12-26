@@ -180,7 +180,7 @@ a { color: var(--cyan); }
   .st-card { padding-top: calc(max(10px, env(safe-area-inset-top)) + 56px); padding-bottom: calc(max(16px, env(safe-area-inset-bottom)) + 70px); }
   .st-big { font-size: clamp(80px, 26vw, 140px); } .st-unit { font-size: 32px; } .st-line { font-size: 18px; margin-top: 10px; }
   .st-meta { font-size: 14px; } .st-flags { font-size: 26px; } .st-ring { width: 120px; height: 120px; }
-  .st-sum b { font-size: 32px; } .st-sum div { padding: 8px 10px; } .st-sum { gap: 8px; } .st-months { height: 90px; }
+  .st-sum b { font-size: 27px; } .st-sum div { padding: 5px 10px; border-radius: 12px; } .st-sum { gap: 6px; margin-top: 10px; } .st-sum span { font-size: 12px; } .st-sum .wide b { font-size: 24px; } .st-months { height: 90px; }
 }
 /* Schlusskarte (Joke): 6-7-6-7 flackert nacheinander auf, daneben zwinkert ein Smiley */
 .st-67 { display: flex; align-items: center; gap: 0; font-size: clamp(84px, 25vw, 150px); }
@@ -505,8 +505,8 @@ function storyCards(b) {
     add('cyan', 'Ranglisten', R(`<div class="st-k">FIE-Weltrangliste</div>`)
       + (fie ? R(`<div class="st-rank"><span class="st-big">${count(fie.best, '.', up ? fie.start : 0)}</span></div>`, .15)
         + R(`<div class="st-line">${up ? `von Platz ${fie.start} auf ${fie.best}: <b>${fmt(up)} Plätze</b> nach vorn` : 'bester Platz im Jahr'}</div>`, .5) : '')
-      + (dfb ? R(`<div class="st-k" style="margin-top:34px">DFB-Rangliste Senioren</div><div class="st-rank st-rank2"><span class="st-big">${count(dfb.best, '.')}</span><span class="st-unit">bester Platz</span></div>`, .9) : ''),
-      { k: 'FIE-Weltrangliste', big: fie ? `${fie.best}.` : `${dfb.best}.`, lines: [up ? `${fmt(up)} Plätze nach vorn (von ${fie.start})` : '', dfb ? `DFB-Rangliste: bester Platz ${dfb.best}.` : ''] });
+      + (dfb ? R(`<div class="st-k" style="margin-top:34px">DFB-Rangliste Senioren</div><div class="st-rank st-rank2"><span class="st-big">${count(dfb.best, '.')}</span><span class="st-unit">bester Platz</span></div>${dfb.end != null && dfb.end !== dfb.best ? `<div class="st-meta">aktuell Platz <b>${dfb.end}.</b></div>` : ''}`, .9) : ''),
+      { k: 'FIE-Weltrangliste', big: fie ? `${fie.best}.` : `${dfb.best}.`, lines: [up ? `${fmt(up)} Plätze nach vorn (von ${fie.start})` : '', dfb ? `DFB-Rangliste: bester Platz ${dfb.best}.${dfb.end != null && dfb.end !== dfb.best ? ` (aktuell ${dfb.end}.)` : ''}` : ''] });
   }
 
   const bm = s.best_month, maxB = Math.max(...s.months.map(m => m[1]), 1);
@@ -536,7 +536,8 @@ function storyCards(b) {
   cards[cards.length - 1].run = runDigits;
 
   const sum = [[s.trips.length, 'Turniere'], [s.countries.length, 'Länder'], [s.wins, 'Siege'], [fmt(s.hits_for), 'Treffer'],
-    [s.medals.length, 'Medaillen'], [fie ? `${fie.best}.` : '–', 'Weltrangliste']];
+    [s.medals.length, 'Medaillen'], [s.opponents || '–', 'Gegnerinnen'], [fie ? `${fie.best}.` : '–', 'Weltrangliste'],
+    [dfb && dfb.end != null ? `${dfb.end}.` : '–', 'DFB-Rangliste aktuell']];
   add('violet', 'Zusammenfassung', R(`<div class="st-k">Das war ${year}</div>`)
     + R(`<div class="st-sum">${sum.map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join('')}
       ${s.type ? `<div class="wide"><b>${esc(s.type.title)}</b><span>Fecht-Typ</span></div>` : ''}</div>`, .2)
@@ -630,7 +631,7 @@ async function shareImage(c) {
     x.fillText(l.trim(), X, y); return y + lh; };
   x.textBaseline = 'alphabetic';
   x.font = '700 34px Inter'; x.fillStyle = 'rgba(255,255,255,.8)'; x.fillText(`ELLAS FECHT-JAHR ${year}`.split('').join(String.fromCharCode(8202)), 90, 170);
-  let y = 620;
+  let y = im.sum ? 500 : 620;
   if (im.hero) {
     const img = await new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = im.hero; });
     if (img) {
@@ -663,11 +664,12 @@ async function shareImage(c) {
     y = oy + MAP.H * k + 60;
   }
   if (im.sum) {
-    im.sum.forEach(([v, l], i) => { const cx = 90 + (i % 2) * 460, cy = y + 40 + Math.floor(i / 2) * 250;
-      x.fillStyle = 'rgba(255,255,255,.1)'; x.beginPath(); x.roundRect(cx, cy, 440, 220, 36); x.fill();
-      x.fillStyle = acc; x.font = '800 120px "Barlow Condensed"'; x.fillText(String(v), cx + 34, cy + 130);
-      x.fillStyle = 'rgba(255,255,255,.85)'; x.font = '500 38px Inter'; x.fillText(l, cx + 34, cy + 186); });
-    y += 40 + 3 * 250 + 40;
+    const rows = Math.ceil(im.sum.length / 2);
+    im.sum.forEach(([v, l], i) => { const cx = 90 + (i % 2) * 460, cy = y + 40 + Math.floor(i / 2) * 215;
+      x.fillStyle = 'rgba(255,255,255,.1)'; x.beginPath(); x.roundRect(cx, cy, 440, 195, 36); x.fill();
+      x.fillStyle = acc; x.font = '800 110px "Barlow Condensed"'; x.fillText(String(v), cx + 34, cy + 115);
+      x.fillStyle = 'rgba(255,255,255,.85)'; x.font = '500 34px Inter'; x.fillText(l, cx + 34, cy + 166); });
+    y += 40 + rows * 215 + 30;
     if (im.type) { x.fillStyle = '#fff'; fit(im.type, 'italic 800 #px "Barlow Condensed"', W - 180, 120); x.fillText(im.type, 90, y + 80); y += 160; }
     wrap(`Prost auf ${year + 1}!`, y + 40, '500 44px Inter', 60, 'rgba(255,255,255,.85)');
   } else {

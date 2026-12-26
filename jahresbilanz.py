@@ -130,7 +130,9 @@ def fecht_typ(s):
     n = max(s["bouts"], 1)
     gold_team = [m for m in s["medals"] if m.get("team") and m.get("place") == 1]
     dm = gold_team and all(m["name"].startswith("Deutsche") for m in gold_team)
-    gold_team_text = f'{len(gold_team)}× {"Deutsche Meisterin" if dm else "Gold"} mit der Mannschaft'
+    klassen = [k for k in ("U20", "U23", "Senioren") if any(k in m["name"] for m in gold_team)]
+    gold_team_text = f'{len(gold_team)}× {"Deutsche Meisterin" if dm else "Gold"} mit der Mannschaft' \
+        + (f' ({" und ".join(klassen)})' if klassen else '')
     cand = [
         (s["wins"] / n * 1.4, "Die Siegerin", f'{round(100 * s["wins"] / n)} % ihrer Gefechte gewonnen'),
         (len(gold_team) * .6, "Die Teamplayerin", gold_team_text),

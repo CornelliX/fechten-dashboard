@@ -175,7 +175,7 @@ a { color: var(--cyan); }
 .st-67 .fl { display: inline-block; opacity: 0; animation: flick .75s ease-out var(--d) forwards; }
 @keyframes flick { 0% { opacity: 0; } 15% { opacity: 1; } 28% { opacity: .15; } 42% { opacity: 1; } 55% { opacity: .35; }
   70%, 100% { opacity: 1; text-shadow: 0 0 22px var(--a), 0 0 4px #fff; } }
-.st-67 .wink { width: .9em; height: .975em; margin-left: .14em; flex: none; opacity: 0; transform: scale(.3) rotate(-20deg);
+.st-67 .wink { width: .9em; height: 1.125em; margin-left: .14em; flex: none; opacity: 0; transform: scale(.3) rotate(-20deg);
   animation: pop .6s cubic-bezier(.3,1.6,.5,1) 4.6s forwards, tilt 3.2s ease-in-out 5.6s infinite; }
 @keyframes pop { to { opacity: 1; transform: none; } }
 @keyframes tilt { 0%, 30%, 100% { transform: none; } 8%, 20% { transform: rotate(-10deg) scale(1.04); } }
@@ -345,6 +345,31 @@ const BG = {
 const BGC = { pink: ['#ff4fa3', '#3a0b52'], cyan: ['#138ea8', '#0b2a4f'], gold: ['#c98a12', '#4a1f0b'], lime: ['#3d8f1c', '#0b3a2a'], violet: ['#7a3cff', '#2a0f4f'] };
 const ACC = { pink: '#ff8cc6', cyan: '#3ce3ff', gold: '#ffd25a', lime: '#b6ff5c', violet: '#c9a8ff' };
 
+// Smiley mit Florett-Maske: schwarzes Gitter, weißer Polsterrand, Silber-Latz (Florett-Lamé)
+const smileySvg = (zu) => `<svg class="wink" viewBox="0 0 120 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="zwinkernder Smiley mit Fechtmaske">
+  <defs>
+    <clipPath id="mfc"><path d="M60 13C89 13 97 34 96 58C95 82 81 98 60 100C39 98 25 82 24 58C23 34 31 13 60 13Z"/></clipPath>
+    <pattern id="mesh" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 .6H5M.6 0V5" stroke="#0d0f15" stroke-width="1.25"/></pattern>
+    <radialGradient id="dome" cx=".4" cy=".35" r=".7"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="lame" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8d929e"/><stop offset=".35" stop-color="#eef0f4"/><stop offset=".6" stop-color="#b3b8c3"/><stop offset="1" stop-color="#7c818d"/></linearGradient>
+  </defs>
+  <path d="M22 88Q60 122 98 88L112 138Q60 154 8 138Z" fill="url(#lame)" stroke="#5d626e" stroke-width="2"/>
+  <path d="M17 128Q60 142 103 128" fill="none" stroke="#5d626e" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <path d="M60 4C99 4 108 32 106 59C104 90 85 109 60 111C35 109 16 90 14 59C12 32 21 4 60 4Z" fill="#f6f7fa" stroke="#9aa0ad" stroke-width="2.5"/>
+  <g clip-path="url(#mfc)">
+    <rect width="120" height="120" fill="#ffd25a"/>
+    ${zu ? '<path d="M37 49H53" stroke="#0b0820" stroke-width="5" stroke-linecap="round"/>' : '<ellipse class="eye-l" cx="45" cy="49" rx="6.5" ry="9" fill="#0b0820"/>'}
+    <ellipse cx="75" cy="49" rx="6.5" ry="9" fill="#0b0820"/>
+    <path d="M40 69Q60 90 80 69" fill="none" stroke="#0b0820" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="35" cy="68" r="5.5" fill="#ff8cc6" opacity=".8"/><circle cx="85" cy="68" r="5.5" fill="#ff8cc6" opacity=".8"/>
+    <rect width="120" height="120" fill="url(#mesh)" opacity=".8"/>
+    <rect width="120" height="120" fill="url(#dome)"/>
+    <path d="M30 40C34 22 48 16 62 16C50 22 40 30 36 46Z" fill="url(#shine)"/>
+  </g>
+  <path d="M60 13C89 13 97 34 96 58C95 82 81 98 60 100C39 98 25 82 24 58C23 34 31 13 60 13Z" fill="none" stroke="#2a2e39" stroke-width="3"/>
+  <path d="M38 6Q60 -1 82 6" fill="none" stroke="#2a2e39" stroke-width="4" stroke-linecap="round"/></svg>`;
+
 function storyCards(b) {
   const s = b.story, N = s.bouts, pct = N ? Math.round(100 * s.wins / N) : 0, w = b.top_win;
   const R = (h, d = 0) => `<div class="rise" style="animation-delay:${d}s">${h}</div>`;
@@ -449,20 +474,7 @@ function storyCards(b) {
     { k: 'Rückblick', sum, type: s.type && s.type.title });
   // Schlusskarte mit Augenzwinkern (Nutzer 26.12.2026): die Zahl ist ein Witz, 6-7-6-7
   // Smiley mit Fechtmaske: Metallrand, Gitter vor dem Gesicht, Latz unten; Augen und Zwinkern scheinen durchs Gitter
-  const SMILEY = `<svg class="wink" viewBox="0 0 120 130" role="img" aria-label="zwinkernder Smiley mit Fechtmaske">
-    <defs><clipPath id="mfc"><ellipse cx="60" cy="56" rx="38" ry="44"/></clipPath>
-      <pattern id="mesh" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 0H5M0 0V5" stroke="#1d2230" stroke-width="1.1" opacity=".55"/></pattern></defs>
-    <path d="M24 92 Q60 132 96 92 L104 120 Q60 136 16 120 Z" fill="#f3f4f8" stroke="#b8bcc8" stroke-width="2"/>
-    <ellipse cx="60" cy="56" rx="45" ry="51" fill="#2a2f3d" stroke="#c9ccd6" stroke-width="5"/>
-    <g clip-path="url(#mfc)">
-      <ellipse cx="60" cy="56" rx="38" ry="44" fill="#ffd25a"/>
-      <ellipse class="eye-l" cx="45" cy="48" rx="6" ry="8.5" fill="#0b0820"/><ellipse cx="75" cy="48" rx="6" ry="8.5" fill="#0b0820"/>
-      <path d="M40 67 Q60 88 80 67" fill="none" stroke="#0b0820" stroke-width="5.5" stroke-linecap="round"/>
-      <circle cx="36" cy="66" r="5.5" fill="#ff8cc6" opacity=".75"/><circle cx="84" cy="66" r="5.5" fill="#ff8cc6" opacity=".75"/>
-      <rect x="0" y="0" width="120" height="120" fill="url(#mesh)"/>
-    </g>
-    <ellipse cx="60" cy="56" rx="38" ry="44" fill="none" stroke="#8e93a3" stroke-width="2"/>
-    <path d="M46 6 Q60 0 74 6" fill="none" stroke="#c9ccd6" stroke-width="5" stroke-linecap="round"/></svg>`;
+  const SMILEY = smileySvg(false);
   add('cyan', 'Blaue Flecken', R(`<div class="st-k" style="font-size:20px">Blaue Flecken</div>`)
     + `<div class="st-big st-67" aria-label="6767">${[['6', .9], ['7', 1.35], ['6', 2.35], ['7', 2.8]]
         .map(([d, t]) => `<span class="fl" style="--d:${t}s">${d}</span>`).join('')}${SMILEY}</div>`
@@ -587,16 +599,9 @@ async function shareImage(c) {
     const s = fit(im.big, 'italic 800 #px "Barlow Condensed"', im.smiley ? W - 520 : W - 180, 380);
     x.fillStyle = '#fff'; x.fillText(im.big, X === 90 ? 84 : X, y + s * .82);
     if (im.smiley) {  // zwinkernder Smiley rechts neben der Zahl
-      const r = s * .36, cx = 84 + x.measureText(im.big).width + r + 30, cy = y + s * .5;
-      x.fillStyle = '#ffd25a'; x.strokeStyle = '#0b0820'; x.lineWidth = r * .08; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fill(); x.stroke();
-      x.fillStyle = '#0b0820'; x.beginPath(); x.ellipse(cx + r * .32, cy - r * .2, r * .13, r * .18, 0, 0, 7); x.fill();
-      x.lineCap = 'round'; x.lineWidth = r * .12; x.beginPath(); x.moveTo(cx - r * .45, cy - r * .2); x.lineTo(cx - r * .19, cy - r * .2); x.stroke();
-      x.beginPath(); x.moveTo(cx - r * .46, cy + r * .2); x.quadraticCurveTo(cx, cy + r * .68, cx + r * .46, cy + r * .2); x.stroke();
-      // Fechtmaske: Gitter übers Gesicht, Metallrand
-      x.save(); x.beginPath(); x.arc(cx, cy, r * .96, 0, 7); x.clip(); x.strokeStyle = 'rgba(29,34,48,.5)'; x.lineWidth = 2;
-      for (let k = -r; k <= r; k += r / 9) { x.beginPath(); x.moveTo(cx + k, cy - r); x.lineTo(cx + k, cy + r); x.stroke();
-        x.beginPath(); x.moveTo(cx - r, cy + k); x.lineTo(cx + r, cy + k); x.stroke(); }
-      x.restore(); x.strokeStyle = '#c9ccd6'; x.lineWidth = r * .14; x.beginPath(); x.arc(cx, cy, r * 1.04, 0, 7); x.stroke();
+      const h = s * 1.05, w = h * .8, sx = 84 + x.measureText(im.big).width + 30;
+      const img = new Image(); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(smileySvg(true));
+      await img.decode().catch(() => {}); try { x.drawImage(img, sx, y + s * .45 - h / 2, w, h); } catch {}
     }
     y += s * .82 + 40;
     if (im.unit) { x.font = '800 90px "Barlow Condensed"'; x.fillText(im.unit, 90, y + 70); y += 120; }

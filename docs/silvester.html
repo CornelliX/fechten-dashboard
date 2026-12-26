@@ -170,6 +170,20 @@ a { color: var(--cyan); }
   .st-meta { font-size: 14px; } .st-flags { font-size: 26px; } .st-ring { width: 120px; height: 120px; }
   .st-sum b { font-size: 32px; } .st-sum div { padding: 8px 10px; } .st-sum { gap: 8px; } .st-months { height: 90px; }
 }
+/* Schlusskarte (Joke): 6-7-6-7 flackert nacheinander auf, daneben zwinkert ein Smiley */
+.st-67 { display: flex; align-items: center; gap: .12em; font-size: clamp(84px, 25vw, 150px); }
+.st-67 .fl { display: inline-block; opacity: 0; animation: flick .55s ease-out var(--d) forwards; }
+@keyframes flick { 0% { opacity: 0; } 15% { opacity: 1; } 28% { opacity: .15; } 42% { opacity: 1; } 55% { opacity: .35; }
+  70%, 100% { opacity: 1; text-shadow: 0 0 22px var(--a), 0 0 4px #fff; } }
+.st-67 .wink { width: .82em; height: .82em; margin-left: .14em; flex: none; opacity: 0; transform: scale(.3) rotate(-20deg);
+  animation: pop .5s cubic-bezier(.3,1.6,.5,1) 2.3s forwards, tilt 3.2s ease-in-out 3s infinite; }
+@keyframes pop { to { opacity: 1; transform: none; } }
+@keyframes tilt { 0%, 30%, 100% { transform: none; } 8%, 20% { transform: rotate(-10deg) scale(1.04); } }
+.st-67 .eye-l { transform-box: fill-box; transform-origin: center; animation: wink 3.2s ease-in-out 3s infinite; }
+@keyframes wink { 0%, 5%, 25%, 100% { transform: none; } 9%, 20% { transform: scaleY(.12); } }
+@media (prefers-reduced-motion: reduce) {
+  .st-67 .fl, .st-67 .wink { animation: none; opacity: 1; transform: none; } .st-67 .eye-l { animation: none; transform: scaleY(.12); }
+}
 @media (min-width: 700px) { .st-card { left: 50%; width: 480px; transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) {
   .rise { animation: none; opacity: 1; transform: none; }   .st-ring .val, .st-months i, .st-months i b { transition: none; }
@@ -433,6 +447,18 @@ function storyCards(b) {
     + R(`<div class="st-line" style="margin-top:16px">Prost auf <b>${year + 1}</b>! 🥂
       <button class="st-all" data-act="all">Alles auf einen Blick ›</button></div>`, .6),
     { k: 'Rückblick', sum, type: s.type && s.type.title });
+  // Schlusskarte mit Augenzwinkern (Nutzer 26.12.2026): die Zahl ist ein Witz, 6-7-6-7
+  const SMILEY = `<svg class="wink" viewBox="0 0 100 100" role="img" aria-label="zwinkernder Smiley">
+    <circle cx="50" cy="50" r="46" fill="#ffd25a" stroke="#0b0820" stroke-width="4"/>
+    <ellipse class="eye-l" cx="34" cy="40" rx="6.5" ry="9" fill="#0b0820"/><ellipse cx="66" cy="40" rx="6.5" ry="9" fill="#0b0820"/>
+    <path d="M27 60 Q50 84 73 60" fill="none" stroke="#0b0820" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="24" cy="58" r="6" fill="#ff8cc6" opacity=".7"/><circle cx="76" cy="58" r="6" fill="#ff8cc6" opacity=".7"/></svg>`;
+  add('cyan', 'Blaue Flecken', R(`<div class="st-k">Und zum Schluss</div>`)
+    + R(`<div class="st-line" style="margin-top:6px">Blaue Flecken aus Training und Turnieren:</div>`, .2)
+    + `<div class="st-big st-67" aria-label="6767">${[['6', .7], ['7', .95], ['6', 1.6], ['7', 1.85]]
+        .map(([d, t]) => `<span class="fl" style="--d:${t}s">${d}</span>`).join('')}${SMILEY}</div>`
+    + R(`<div class="st-meta">Gezählt von der Familie. Ganz grob geschätzt.</div>`, 2.6),
+    { k: 'Und zum Schluss', big: '6767', lines: ['Blaue Flecken aus Training und Turnieren 😉'], smiley: true });
   return cards;
 }
 
@@ -549,8 +575,16 @@ async function shareImage(c) {
     if (im.type) { x.fillStyle = '#fff'; fit(im.type, 'italic 800 #px "Barlow Condensed"', W - 180, 120); x.fillText(im.type, 90, y + 80); y += 160; }
     wrap(`Prost auf ${year + 1}!`, y + 40, '500 44px Inter', 60, 'rgba(255,255,255,.85)');
   } else {
-    const s = fit(im.big, 'italic 800 #px "Barlow Condensed"', W - 180, 380);
-    x.fillStyle = '#fff'; x.fillText(im.big, X === 90 ? 84 : X, y + s * .82); y += s * .82 + 40;
+    const s = fit(im.big, 'italic 800 #px "Barlow Condensed"', im.smiley ? W - 520 : W - 180, 380);
+    x.fillStyle = '#fff'; x.fillText(im.big, X === 90 ? 84 : X, y + s * .82);
+    if (im.smiley) {  // zwinkernder Smiley rechts neben der Zahl
+      const r = s * .36, cx = 84 + x.measureText(im.big).width + r + 30, cy = y + s * .5;
+      x.fillStyle = '#ffd25a'; x.strokeStyle = '#0b0820'; x.lineWidth = r * .08; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fill(); x.stroke();
+      x.fillStyle = '#0b0820'; x.beginPath(); x.ellipse(cx + r * .32, cy - r * .2, r * .13, r * .18, 0, 0, 7); x.fill();
+      x.lineCap = 'round'; x.lineWidth = r * .12; x.beginPath(); x.moveTo(cx - r * .45, cy - r * .2); x.lineTo(cx - r * .19, cy - r * .2); x.stroke();
+      x.beginPath(); x.moveTo(cx - r * .46, cy + r * .2); x.quadraticCurveTo(cx, cy + r * .68, cx + r * .46, cy + r * .2); x.stroke();
+    }
+    y += s * .82 + 40;
     if (im.unit) { x.font = '800 90px "Barlow Condensed"'; x.fillText(im.unit, 90, y + 70); y += 120; }
     y += 30;
     for (const l of im.lines.filter(Boolean)) y = wrap(l, y + 20, '500 48px Inter', 64, 'rgba(255,255,255,.9)') + 10;

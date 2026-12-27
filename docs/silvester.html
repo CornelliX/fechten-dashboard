@@ -504,9 +504,9 @@ function storyCards(b) {
     const up = fie && fie.start > fie.best ? fie.start - fie.best : 0;
     add('cyan', 'Ranglisten', R(`<div class="st-k">FIE-Weltrangliste</div>`)
       + (fie ? R(`<div class="st-rank"><span class="st-big">${count(fie.best, '.', up ? fie.start : 0)}</span></div>`, .15)
-        + R(`<div class="st-line">${up ? `von Platz ${fie.start} auf ${fie.best}: <b>${fmt(up)} Plätze</b> nach vorn` : 'bester Platz im Jahr'}</div>`, .5) : '')
-      + (dfb ? R(`<div class="st-k" style="margin-top:34px">DFB-Rangliste Senioren</div><div class="st-rank st-rank2"><span class="st-big">${count(dfb.best, '.')}</span><span class="st-unit">bester Platz</span></div>${dfb.end != null && dfb.end !== dfb.best ? `<div class="st-meta">aktuell Platz <b>${dfb.end}.</b></div>` : ''}`, .9) : ''),
-      { k: 'FIE-Weltrangliste', big: fie ? `${fie.best}.` : `${dfb.best}.`, lines: [up ? `${fmt(up)} Plätze nach vorn (von ${fie.start})` : '', dfb ? `DFB-Rangliste: bester Platz ${dfb.best}.${dfb.end != null && dfb.end !== dfb.best ? ` (aktuell ${dfb.end}.)` : ''}` : ''] });
+        + R(`<div class="st-line">${up ? `von Platz ${fie.start} auf ${fie.best}:<br><span style="white-space:nowrap"><b>${fmt(up)} Plätze</b> nach vorn</span>` : 'bester Platz im Jahr'}</div>`, .5) : '')
+      + (dfb ? R(`<div class="st-k" style="margin-top:34px">DFB-Rangliste Senioren</div><div class="st-rank st-rank2"><span class="st-big">${count(dfb.best, '.')}</span><span class="st-unit">bester Platz</span></div>${dfb.end != null && dfb.end !== dfb.best ? `<div class="st-meta">aktuell Platz <b>${dfb.end}</b></div>` : ''}`, .9) : ''),
+      { k: 'FIE-Weltrangliste', big: fie ? `${fie.best}.` : `${dfb.best}.`, lines: [up ? `${fmt(up)} Plätze nach vorn (von ${fie.start})` : '', dfb ? `DFB-Rangliste: bester Platz ${dfb.best}.${dfb.end != null && dfb.end !== dfb.best ? ` (aktuell Platz ${dfb.end})` : ''}` : ''] });
   }
 
   const bm = s.best_month, maxB = Math.max(...s.months.map(m => m[1]), 1);

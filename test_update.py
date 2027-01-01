@@ -428,6 +428,15 @@ assert not next(c for c in d if c["text"].startswith("Neuer Termin")).get("ella"
 out = mail_output([{"text": "Neues\nErgebnis: T", "url": "https://x/a b"}])
 assert out.startswith("send=true\nsubject=Ella: Neues Ergebnis: T\nbody<<EOF_") and "• Neues Ergebnis: T\n  https://x/ab" in out, out
 assert "subject=Ella: 2 Neuigkeiten" in mail_output([{"text": "a"}, {"text": "b"}])
+# Abgesagt (fie_status "Nicht relevant"): gewinnt gegen eine noch bestehende FIE-Meldung, News ohne Mail an alle
+from update import event_status, withdrawn
+NO = {"fie_status": {"171": "Nicht relevant"}}
+SIN = {"key": "fie-171", "fie_id": 171, "name": "Weltcup Singapore", "date": "2027-01-15", "entered": True}
+assert event_status(SIN, NO) == "Nicht relevant" and event_status(SIN, {}) == "Gemeldet (FIE)"
+assert withdrawn(SIN, NO) and not withdrawn(SIN, {})
+d = diff({"results": [], "events": [dict(SIN, status="Voranmeldung (Ophardt)")]},
+         {"name": "Ella Gamke", "results": [], "events": [dict(SIN, status="Nicht relevant")]})
+assert [(c["text"], c.get("ella")) for c in d] == [("Weltcup Singapore: Ella nimmt nicht teil", None)], d
 # 11. Nationale Gefechte aus Ophardt-Protokollen: Pool-Matrix lesen (beide Seiten der Zelle), Freilose/Mannschaft/Degen
 #     und FIE-Überschneidungen nicht zählen, Datum und Platz aus manual.json haben Vorrang, Jahresbilanz zählt mit
 from ophardt_gefechte import parse_pool_row, pool_bouts, cell_score

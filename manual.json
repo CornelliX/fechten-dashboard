@@ -73,9 +73,9 @@
     ]
   },
   "fie_status": {
-    "_hinweis": "Ophardt-Meldestatus für FIE-Turniere, Schlüssel = FIE-Turnier-ID. Sobald Ella in der FIE-Meldeliste steht, zeigt das Dashboard automatisch 'Gemeldet (FIE)'.",
+    "_hinweis": "Ophardt-Meldestatus für FIE-Turniere, Schlüssel = FIE-Turnier-ID. Sobald Ella in der FIE-Meldeliste steht, zeigt das Dashboard automatisch 'Gemeldet (FIE)'. Nimmt Ella nicht teil: 'Nicht relevant' eintragen, dann verschwindet das Turnier aus Dashboard und Kalender, auch wenn die Meldung noch besteht.",
     "131": "Voranmeldung (Ophardt)",
-    "171": "Voranmeldung (Ophardt)",
+    "171": "Nicht relevant",
     "156": "Nicht gemeldet"
   },
   "fie_times": {

@@ -771,8 +771,13 @@ def program_days(c):
 
 # ---------- Zusammenbau ----------
 
+def withdrawn(ev, manual):
+    """Ella nimmt nicht teil: manual.json fie_status "Nicht relevant" (Dashboard und Kalender blenden das Turnier aus)."""
+    return manual.get("fie_status", {}).get(str(ev["fie_id"])) == "Nicht relevant"
+
+
 def event_status(ev, manual):
-    if ev.get("entered"):
+    if ev.get("entered") and not withdrawn(ev, manual):  # Absage gewinnt, auch wenn die FIE-Meldung noch besteht
         return "Gemeldet (FIE)"
     return manual.get("fie_status", {}).get(str(ev["fie_id"]), "Keine Meldung bekannt")
 
@@ -858,6 +863,7 @@ def build_state(cfg, manual, old, today, fetchers=None):
         return fencingtv_slug(e, tv_slugs or [], fie_tv.get(str(e["fie_id"])))
 
     all_events = [dict({k: v for k, v in e.items() if k != "tv"}, status=event_status(e, manual),
+                       **({"entered": False} if withdrawn(e, manual) else {}),
                        **({"team": fie_team[str(e["fie_id"])]} if fie_team.get(str(e["fie_id"])) else {}),
                        **time_fields(fie_times.get(str(e["fie_id"]))), **({"tv": t} if (t := tv(e)) else {}),
                        **pool_override(fie_pool.get(str(e["fie_id"]))),
@@ -1075,7 +1081,9 @@ def diff(old, new):
             add(f"Neuer Termin: {e['name']} ({dmy(e['date'])}), {e.get('status')}", e.get("url"),
                 ella=str(e.get("status") or "").startswith("Gemeldet"))
             continue
-        if o.get("status") != e.get("status"):
+        if o.get("status") != e.get("status") and e.get("status") == "Nicht relevant":
+            add(f"{e['name']}: Ella nimmt nicht teil", e.get("url"))  # nur Feed, keine Mail an alle
+        elif o.get("status") != e.get("status"):
             add(f"{e['name']}: {o.get('status')} → {e.get('status')}", e.get("url"), ella=True)
         if o.get("date") != e.get("date"):
             add(f"{e['name']} verschoben: {dmy(o['date'])} → {dmy(e['date'])}", e.get("url"))
